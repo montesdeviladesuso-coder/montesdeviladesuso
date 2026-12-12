@@ -145,7 +145,7 @@ window.MV_DATA = (function () {
     { img: 'g-cabezo', b: T('Social', 'Social', 'Community'), n: T('O Cabezo e a presa dos Préans', 'O Cabezo y la presa de Os Préans', 'O Cabezo and Os Préans dam'), sci: '', d: T('O monte tamén é para estar.', 'El monte también es para estar.', 'The forest is also for spending time.'), m: T('Área de lecer (2003), presa de regadío e Centro Cultural: o que o monte devolve á parroquia.', 'Área recreativa (2003), presa de riego y Centro Cultural: lo que el monte devuelve a la parroquia.', 'Leisure area (2003), irrigation dam and Cultural Centre: what the forest gives back to the parish.') }
   ];
 
-  var aldea = ['Eirado', 'Igrexa', 'Fonte do Xardín', 'Costa', 'Panorámicas', 'Barrio de Serraseca', 'Escaleiras de Serraseca', 'O Cabezo', 'Muíño de Salero', 'Cabalos da Groba', 'Danzantes', 'Praia de Foz', 'Tenda do Serrallo', 'Porto dos Barcos', 'O Lugar', 'Sobreiras do Faro', 'Cano dos Mouros', 'Porto Senín', 'Fonte de Colón', 'Finca Moreiras', 'Miradores do canón do Broi'];
+  var aldea = ['Eirado', 'Igrexa', 'Fonte do Xardín', 'Costa', 'Panorámicas', 'Barrio de Serraseca', 'Escaleiras de Serraseca', 'O Cabezo', 'Muíño de Salero', 'Cabalos da Groba', 'Danzantes', 'A Foz', 'Sartaxes', 'Tenda do Serrallo', 'Porto dos Barcos', 'O Lugar', 'Sobreiras do Faro', 'Cano dos Mouros', 'Porto Senín', 'Fonte de Colón', 'Finca Moreiras', 'Miradores do canón do Broi'];
 
   return { timeline: timeline, cuarteis: cuarteis, especies: especies, cats: cats, icons: ICON, works: works, layers: layers, places: places, routes: routes, gallery: gallery, aldea: aldea };
 })();
