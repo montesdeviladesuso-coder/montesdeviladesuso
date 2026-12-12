@@ -445,7 +445,75 @@
     if (openPlaceId) openPlace(openPlaceId);
     renderGallery(); lastIdx = -1;
     renderRoutes();
+    renderIrdi();
     var b = $('.burger'); if (b) b.setAttribute('aria-label', tr(b.getAttribute('aria-expanded') === 'true' ? 'menu.close' : 'menu.open'));
+  }
+
+  /* ---------- 9b. Risco de incendios (IRDI diario, Concello de Oia) ----------
+     data/irdi.json xérase cada día con tools/irdi.py (GitHub Actions)
+     a partir de mediorural.xunta.gal. Se falta ou está vello, dise. */
+  var IRDI_LEVELS = [
+    { id: 'baixo', i: '<12', t: { gl: 'Baixo', es: 'Bajo', en: 'Low' } },
+    { id: 'moderado', i: '12–24', t: { gl: 'Moderado', es: 'Moderado', en: 'Moderate' } },
+    { id: 'alto', i: '24–38', t: { gl: 'Alto', es: 'Alto', en: 'High' } },
+    { id: 'moi-alto', i: '38–50', t: { gl: 'Moi alto', es: 'Muy alto', en: 'Very high' } },
+    { id: 'extremo', i: '≥50', t: { gl: 'Extremo', es: 'Extremo', en: 'Extreme' } }
+  ];
+  var IRDI_TXT = {
+    upd: { gl: 'Actualizado o ', es: 'Actualizado el ', en: 'Updated ' },
+    old: { gl: 'Último dato dispoñible: ', es: 'Último dato disponible: ', en: 'Latest available: ' },
+    none: { gl: 'Non puidemos cargar o índice de hoxe. Consúltao na fonte oficial.', es: 'No pudimos cargar el índice de hoy. Consúltalo en la fuente oficial.', en: 'We could not load today’s index. Check the official source.' },
+    d: { gl: 'Índice IRDI en Oia', es: 'Índice IRDI en Oia', en: 'IRDI index in Oia' },
+    na: { gl: 'Consultar', es: 'Consultar', en: 'Check' }
+  };
+  var irdi = null, irdiFailed = false;
+  var IRDI_DAYS = { gl: ['domingo', 'luns', 'martes', 'mércores', 'xoves', 'venres', 'sábado'], es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+  var IRDI_MONTHS = { gl: ['xaneiro', 'febreiro', 'marzo', 'abril', 'maio', 'xuño', 'xullo', 'agosto', 'setembro', 'outubro', 'novembro', 'decembro'], es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'], en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] };
+  function irdiWhen(d, short) {
+    var l = IRDI_DAYS[lang] ? lang : 'gl', M = IRDI_MONTHS[l][d.getMonth()], day = d.getDate();
+    var hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    if (short) return l === 'en' ? M.slice(0, 3) + ' ' + day : day + ' ' + M.slice(0, 3) + '.';
+    if (l === 'en') return IRDI_DAYS.en[d.getDay()] + ', ' + M + ' ' + day + ', ' + hm;
+    return IRDI_DAYS[l][d.getDay()] + ', ' + day + ' de ' + M + (l === 'gl' ? ', ás ' : ', a las ') + hm;
+  }
+  function irdiDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s || '');
+    return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null;
+  }
+  function renderIrdi() {
+    var box = $('#irdi'); if (!box) return;
+    var lv = irdi && IRDI_LEVELS.filter(function (x) { return x.id === irdi.nivel; })[0];
+    var d = lv && irdiDate(irdi.actualizado);
+    // Vello: máis de 36 h dende a actualización da Xunta (hora de Galicia ≈ local).
+    var stale = !d || (Date.now() - d.getTime()) > 36 * 3600 * 1000;
+    $('#irdi-scale').innerHTML = IRDI_LEVELS.map(function (x) {
+      var cur = lv && x.id === lv.id;
+      return '<li class="irdi__lv irdi--' + x.id + (cur ? ' is-current' : '') + '"' + (cur ? ' aria-current="true"' : '') + '><span>' + esc(L(x.t)) + '</span><small>' + esc(x.i) + '</small></li>';
+    }).join('');
+    var ess = $('#irdi-ess');
+    ['baixo', 'moderado', 'alto', 'moi-alto', 'extremo'].forEach(function (id) { box.classList.remove('irdi--' + id); ess.classList.remove('irdi--' + id); });
+    box.classList.toggle('is-stale', !!lv && stale);
+    if (lv) {
+      var when = irdiWhen(d);
+      box.classList.add('irdi--' + lv.id); ess.classList.add('irdi--' + lv.id);
+      $('#irdi-v').textContent = L(lv.t);
+      $('#irdi-i').textContent = 'IRDI ' + lv.i;
+      $('#irdi-upd').textContent = L(stale ? IRDI_TXT.old : IRDI_TXT.upd) + when + '.';
+      $('#irdi-ess-v').textContent = L(lv.t);
+      $('#irdi-ess-d').textContent = L(IRDI_TXT.d) + ' · ' + irdiWhen(d, true) + (stale ? ' ⚠' : '');
+    } else if (irdiFailed) {
+      $('#irdi-v').textContent = '—';
+      $('#irdi-i').textContent = '';
+      $('#irdi-upd').textContent = L(IRDI_TXT.none);
+      $('#irdi-ess-v').textContent = L(IRDI_TXT.na);
+    }
+  }
+  function loadIrdi() {
+    if (!$('#irdi') || !window.fetch) return;
+    fetch('data/irdi.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { irdi = j; renderIrdi(); })
+      .catch(function () { irdiFailed = true; renderIrdi(); });
   }
 
   /* ---------- 10. Bucle de scroll ---------- */
@@ -615,6 +683,7 @@
   initMap();
   initGallery();
   renderAldea();
+  loadIrdi();
   if (lang !== 'gl') applyLang(lang, false);
   observeReveal(document);
   tablist($('.nav > .lang'), function (t, user) { if (user && t.dataset.lang !== lang) applyLang(t.dataset.lang, true); });

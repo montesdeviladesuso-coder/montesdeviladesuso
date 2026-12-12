@@ -68,7 +68,7 @@ Todo o que vai entre `{{chaves}}` é un **marcador**: non se inventou ningunha c
 grep -rn "{{" index.html js/
 ```
 
-Principais: `{{n_comuneiros}}`, `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{{orde_do_dia}}`, `{{data_xornada}}`, `{{estado_risco}}`, `{{titulo_aviso}}`, PDFs (`{{estatutos}}`, `{{plan_ordenacion}}`, `{{acta}}`, `{{memoria}}`, `{{formulario_alta}}`, `{{ruta_r1…r4}}`), `{{lat, lon}}` das paraxes, `{{km}}`/`{{dificultade}}` das rutas, descricións de petróglifos, Silla do Rei Sol, Festival do Rei Sol, emprego e certificación, e enlaces legais do footer.
+Principais: `{{n_comuneiros}}`, `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{{orde_do_dia}}`, `{{data_xornada}}`, `{{titulo_aviso}}`, PDFs (`{{estatutos}}`, `{{plan_ordenacion}}`, `{{acta}}`, `{{memoria}}`, `{{formulario_alta}}`, `{{ruta_r1…r4}}`), `{{lat, lon}}` das paraxes, `{{km}}`/`{{dificultade}}` das rutas, descricións de petróglifos, Silla do Rei Sol, Festival do Rei Sol, emprego e certificación, e enlaces legais do footer.
 
 ### Datos a revisar pola comunidade
 
@@ -78,6 +78,27 @@ Principais: `{{n_comuneiros}}`, `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{
 - **Certificación PEFC/FSC 2023** levaba «?» no orixinal → marcado ◌.
 - O **mapa é un esquema non xeorreferenciado**: as posicións en `js/data.js` (`places[].x/y`) son orientativas. Cando haxa coordenadas, poñelas no campo `coords` e/ou substituír o SVG por un mapa real (Leaflet/MapLibre + teselas do IGN/PNOA). A lista accesible xa recolle toda a información.
 - A **cartografía de zonas húmidas** (shapefile `InventarioZonasHumidas`) do cartafol non se usou directamente: o mapa de turbeiras pode xerarse dela.
+
+## Risco de incendios diario (IRDI · Oia)
+
+O nivel de risco que se ve no cartón «Risco de incendios» do inicio e en «Avisos» vén do **Índice de Risco Diario de Incendio (IRDI)** que publica a Xunta en <https://mediorural.xunta.gal/gl/temas/defensa-monte/irdi>, fila do **Concello de Oia**.
+
+- `tools/irdi.py` (só biblioteca estándar de Python) le a táboa, colle a fila de Oia e escribe `data/irdi.json` (`nivel`, `indice`, `actualizado`…). Se a fonte falla ou cambia de formato, sae con erro **sen tocar** o JSON anterior.
+- O servidor da Xunta non envía o certificado intermedio; por iso vai en `tools/certs/` (GlobalSign RSA OV SSL CA 2018, válido ata 2028) e engádese á verificación TLS (nunca se desactiva).
+- `js/main.js` carga `data/irdi.json` e pinta a escala Baixo · Moderado · Alto · Moi alto · Extremo nos tres idiomas. Se o dato ten máis de 36 h avisa de que pode non estar ao día; se non carga, remite á fonte oficial.
+- `.github/workflows/irdi.yml` execútase **cada día ás 09:23 e 12:47 UTC** (e a man en *Actions → IRDI diario → Run workflow*): actualiza o JSON, fai commit e publica en Firebase Hosting.
+
+### Activar a publicación automática (unha soa vez)
+
+1. Google Cloud Console do proxecto `montesdeviladesuso-959a9` → *IAM e administración → Contas de servizo → Crear conta de servizo* (p. ex. `github-irdi`).
+2. Darlle o rol **Administrador de Firebase Hosting** (*Firebase Hosting Admin*).
+3. Na conta creada → *Claves → Engadir clave → JSON*. Descárgase un ficheiro.
+4. GitHub → repositorio → *Settings → Secrets and variables → Actions → New repository secret*: nome `FIREBASE_SERVICE_ACCOUNT`, valor = contido completo do JSON. Despois borra o ficheiro do teu ordenador.
+5. *Actions → IRDI diario → Run workflow* para probalo.
+
+Sen o segredo, o workflow segue gardando o dato no repositorio pero non publica (deixa un aviso).
+
+Proba local: `python3 -I tools/irdi.py && python3 -m http.server 8000`.
 
 ## Substituír as imaxes
 

@@ -177,8 +177,8 @@
     </a>
     <a class="ess ess--warn" href="#avisos" style="--i:2" data-reveal>
       <span class="ess__k" data-i18n="ess.lumes.k">Risco de incendios</span>
-      <strong data-i18n="ess.lumes.v">{{estado_risco}}</strong>
-      <span class="ess__d" data-i18n="ess.lumes.d">Consulta as normas de queimas e uso do lume no monte.</span>
+      <strong class="irdi-v" id="irdi-ess"><span class="irdi-dot" aria-hidden="true"></span><span id="irdi-ess-v" data-i18n="ess.lumes.v">Índice diario</span></strong>
+      <span class="ess__d" id="irdi-ess-d" data-i18n="ess.lumes.d">Consulta as normas de queimas e uso do lume no monte.</span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
     <a class="ess" href="#documentos" style="--i:3" data-reveal>
@@ -439,6 +439,11 @@
         </article>
         <article class="notice" data-reveal style="--i:2">
           <p class="notice__k" data-i18n="av.lume">Época de risco de incendios</p>
+          <div class="irdi" id="irdi" aria-live="polite">
+            <p class="irdi__today"><span data-i18n="irdi.hoxe">Hoxe en Oia</span> <strong id="irdi-v">—</strong> <small id="irdi-i"></small></p>
+            <ol class="irdi__scale" id="irdi-scale"></ol>
+            <p class="irdi__meta"><span id="irdi-upd"></span> <a href="https://mediorural.xunta.gal/gl/temas/defensa-monte/irdi" target="_blank" rel="noopener" data-i18n="irdi.fonte">Fonte: IRDI, Xunta de Galicia</a></p>
+          </div>
           <p data-i18n="av.lumeP">Antes de calquera queima, comproba o índice de risco diario e solicita autorización. Prohibido facer lume no monte fóra das zonas habilitadas.</p>
         </article>
       </div>

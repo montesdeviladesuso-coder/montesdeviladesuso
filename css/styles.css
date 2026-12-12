@@ -442,6 +442,22 @@ main, .nav__links { transition: opacity .25s; }
 .doc:hover { border-color: var(--green); transform: translateX(4px); }
 .doc small { color: var(--ink-soft); font-weight: 700; font-size: .75rem; }
 
+/* IRDI · índice de risco diario de incendios (Xunta) */
+.irdi { --lv: #CFE0EA; margin: 14px 0 16px; }
+.irdi--baixo { --lv: #A9CBE8; } .irdi--moderado { --lv: #A8D5B5; } .irdi--alto { --lv: #F1DC86; } .irdi--moi-alto { --lv: #F2B98A; } .irdi--extremo { --lv: #E99A9A; }
+.irdi__today { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: 0 0 10px; color: var(--ink-soft); }
+.irdi__today strong { font-family: var(--f-display); font-weight: 450; font-size: 1.5rem; color: var(--ink); padding: 0 12px; border-radius: 999px; background: var(--lv); }
+.irdi__today small { font-size: .8rem; font-weight: 700; color: var(--ink-soft); }
+.irdi__scale { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.irdi__lv { display: flex; flex-direction: column; gap: 2px; padding: 8px 6px 6px; border-radius: 8px; background: color-mix(in srgb, var(--lv) 35%, transparent); font-size: .72rem; line-height: 1.15; color: var(--ink-soft); border-top: 4px solid var(--lv); transition: transform .5s var(--ease), background .5s; }
+.irdi__lv small { font-size: .68rem; opacity: .8; }
+.irdi__lv.is-current { background: var(--lv); color: var(--ink); font-weight: 700; transform: translateY(-3px); box-shadow: 0 6px 16px -8px rgba(31, 59, 51, .5); }
+.irdi__meta { margin: 10px 0 0 !important; font-size: .82rem; color: var(--ink-soft); }
+.irdi__meta a { color: var(--accent-ink); }
+.irdi.is-stale .irdi__meta span { color: #8A4F25; font-weight: 700; }
+.irdi-v { display: inline-flex; align-items: center; gap: 10px; }
+.irdi-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--lv, var(--warn)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--lv, var(--warn)) 35%, transparent); flex: none; }
+
 /* ---------- 15. Contacto e footer ---------- */
 .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
