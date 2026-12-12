@@ -1,0 +1,110 @@
+# montesdeviladesuso.gal — «O monte que respira»
+
+Web institucional e veciñal da **Comunidade de Montes Veciñais en Man Común de Viladesuso** (San Miguel de Viladesuso, Oia, Baixo Miño, Pontevedra).
+HTML + CSS + JS vanilla, sen dependencias nin build. Contidos tirados do cartafol `PÁXINA WEB` da comunidade.
+
+```
+montesdeviladesuso/
+├─ index.html          ← estrutura e textos en galego (data-i18n)
+├─ css/styles.css      ← tokens, compoñentes, seccións e movemento reducido
+├─ js/config.js        ← CONFIG: interruptores de cada efecto
+├─ js/data.js          ← datos estruturados (liña do tempo, cifras, mapa, galería, rutas) en GL/ES/EN
+├─ js/i18n.js          ← dicionarios ES e EN (+ textos de JS en GL)
+├─ js/main.js          ← todos os efectos e interaccións, comentado por seccións
+├─ img/                ← ILUSTRACIÓNS SVG PROVISIONAIS (substituír por fotos)
+├─ fonts/              ← Fraunces, Karla, Caveat (woff2, SIL OFL, autoaloxadas)
+└─ docs/               ← PDFs descargables (estatutos, actas, plan… pendentes)
+```
+
+## Probar en local
+
+```bash
+cd montesdeviladesuso && python3 -m http.server 8000
+```
+
+Abrir <http://localhost:8000>. Para despregar basta con subir o cartafol a calquera hosting estático.
+
+## Mapa de seccións ↔ cartafol de contidos
+
+| Web | Cartafol orixinal |
+|---|---|
+| Hero | `0.-PORTADA` |
+| A comunidade + liña do tempo | `1.-A NOSA HISTORIA` |
+| O monte (imaxe a pantalla completa) + cifras | `2.-O NOSO MONTE` |
+| Galería horizontal «O noso patrimonio» + mapa | `3.-O NOSO PATRIMONIO` (natural, cultural, social) |
+| Que facemos | `4.-QUE FACEMOS` + historia |
+| Coñécenos camiñando (rutas) | `5.-COÑÉCENOS` |
+| A aldea | `6.-A ALDEA` |
+| Contacto | `7.-CONTACTA` |
+
+## Activar / desactivar efectos (`js/config.js`)
+
+| Flag | Efecto |
+|---|---|
+| `intro` | Néboa + anel de crecemento (1 vez por sesión, `sessionStorage` `mv-intro`) |
+| `introFallbackMs` | Tempo máximo antes de amosar o contido (3200 ms) |
+| `windCanvas`, `windCount` | Follas e trazos de vento no hero (pausa fóra de vista) |
+| `reveal`, `split`, `glowText` | Aparicións escalonadas, titulares por palabras, texto que se ilumina |
+| `expandImage` | Imaxe «O monte» que pasa de tarxeta a pantalla completa (220vh) |
+| `hGallery` | Galería horizontal fixada (en móbil sempre é carrusel con `scroll-snap`) |
+| `marquee`, `parallax`, `drawLines`, `counters` | Banda de especies, parallax, sendeiros SVG, contadores |
+| `magnetic`, `tilt` | Botóns magnéticos e tarxetas 3D |
+| `fabBubbleMs` | Bocadillo do botón flotante (0 = nunca) |
+| `activeNotices` | 0 oculta o punto palpitante de «Avisos» no menú |
+| `defaultLang` | `gl` · `es` · `en` |
+
+## `prefers-reduced-motion`
+
+- O script en liña do `<head>` non activa a intro.
+- `main.js` calcula `motion = false` e todos os flags de movemento quedan anulados (canvas, parallax, split, marquesiña, contadores, tilt, magnéticos).
+- O bloque final de `styles.css` deixa todo **visible e estático**: sen animacións, galería como carrusel normal, imaxe «O monte» xa aberta, liñas debuxadas.
+- Se o usuario cambia a preferencia, a páxina recárgase.
+
+## Marcadores de datos pendentes
+
+Todo o que vai entre `{{chaves}}` é un **marcador**: non se inventou ningunha cifra nin topónimo. Buscar con:
+
+```bash
+grep -rn "{{" index.html js/
+```
+
+Principais: `{{n_comuneiros}}`, `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{{orde_do_dia}}`, `{{data_xornada}}`, `{{estado_risco}}`, `{{titulo_aviso}}`, PDFs (`{{estatutos}}`, `{{plan_ordenacion}}`, `{{acta}}`, `{{memoria}}`, `{{formulario_alta}}`, `{{ruta_r1…r4}}`), `{{lat, lon}}` das paraxes, `{{km}}`/`{{dificultade}}` das rutas, descricións de petróglifos, Silla do Rei Sol, Festival do Rei Sol, emprego e certificación, e enlaces legais do footer.
+
+### Datos a revisar pola comunidade
+
+- **EPIN das Sobreiras do Faro:** o texto de patrimonio di **2011**, a lista da historia di **2007**. Na web figura 2011 marcado con ◌ (por confirmar).
+- **Superficie:** «O monte en datos» di **503 ha** (cabida); «O noso monte» di «arredor de 505 ha». Úsase 503.
+- **Sobreiral:** «aproximadamente 7 ha» (texto) e 8,7 ha (inventario 2020). Úsanse os dous no seu contexto.
+- **Certificación PEFC/FSC 2023** levaba «?» no orixinal → marcado ◌.
+- O **mapa é un esquema non xeorreferenciado**: as posicións en `js/data.js` (`places[].x/y`) son orientativas. Cando haxa coordenadas, poñelas no campo `coords` e/ou substituír o SVG por un mapa real (Leaflet/MapLibre + teselas do IGN/PNOA). A lista accesible xa recolle toda a información.
+- A **cartografía de zonas húmidas** (shapefile `InventarioZonasHumidas`) do cartafol non se usou directamente: o mapa de turbeiras pode xerarse dela.
+
+## Substituír as imaxes
+
+As imaxes de `img/` son **ilustracións SVG provisionais** (o ZIP non incluía fotografías). Para cada unha, usar `<picture>`:
+
+```html
+<picture>
+  <source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 50vw">
+  <source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw">
+  <img src="img/hero-1600.jpg" alt="…" width="1600" height="1100" loading="lazy">
+</picture>
+```
+
+Na galería, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`).
+
+## Idiomas (GL / ES / EN)
+
+- O **galego** está escrito directamente no HTML. Cada texto traducible leva `data-i18n="clave"` (ou `data-i18n-alt` / `data-i18n-aria`).
+- **ES** e **EN** están en `js/i18n.js` coas mesmas claves; os datos dinámicos levan `T(gl, es, en)` en `js/data.js`.
+- O idioma escollido gárdase en `localStorage` (`mv-lang`); o cambio fai un fundido curto de opacidade sen mover o layout.
+- **Engadir un idioma:** novo obxecto en `I18N`, botón `<button role="tab" data-lang="xx">` no menú (e no menú móbil), e terceiro/cuarto argumento nos `T()`.
+- Para SEO, considerar no futuro versións estáticas por idioma (`/es/`, `/en/`) con `hreflang`.
+
+## Accesibilidade
+
+Foco visible propio, «saltar ao contido», pastillas como `tablist` con frechas ←→/Inicio/Fin, mapa con puntos enfocables (Intro/Espazo) e lista alternativa completa, `aria-live` en toasts e contador da galería, `aria-label` no selo, botón flotante e controis. Cores de texto e CTA axustadas a contraste AA (`--accent-ink`, `--link-ink`).
+
+## Créditos
+
+Textos: CMVMC de Viladesuso. Tipografías: Fraunces (Undercase Type), Karla (Jonny Pinhorn), Caveat (Impallari Type) — SIL Open Font License, vía Fontsource.

@@ -1,0 +1,134 @@
+/* =================================================================
+   DATA · Contidos estruturados (GL / ES / EN)
+   Fonte: cartafol "PÁXINA WEB" da comunidade (portada, historia,
+   o monte en datos, patrimonio, rutas, aldea, contacto).
+   ⚠️ Os valores {{entre_chaves}} son marcadores: substituílos cando
+   a comunidade facilite o dato. Non inventar cifras nin toponimia.
+   ================================================================= */
+window.MV_DATA = (function () {
+  var T = function (gl, es, en) { return { gl: gl, es: es || gl, en: en || es || gl }; };
+
+  /* ---------- Liña do tempo ("aneis de crecemento") ----------
+     key: fito principal · fire: lume · tbc: data por confirmar   */
+  var timeline = [
+    { y: '1983', k: 'key', t: T('Declaración como Monte Veciñal en Man Común (Xurado Provincial de Montes, 28 de xaneiro).', 'Declaración como Monte Vecinal en Mano Común (Jurado Provincial de Montes, 28 de enero).', 'Declared a Community-Owned Commons Forest (Provincial Forest Jury, 28 January).') },
+    { y: '1984', k: 'key', t: T('Primeira xunta reitora, asemblearia, con 39 comuneiros.', 'Primera junta rectora, asamblearia, con 39 comuneros.', 'First governing board, chosen in assembly, with 39 commoners.') },
+    { y: '1988–89', t: T('Construción do refuxio da Fonte do Toxo.', 'Construcción del refugio de la Fonte do Toxo.', 'Fonte do Toxo shelter built.') },
+    { y: '1996', t: T('Edición de material didáctico sobre o monte.', 'Edición de material didáctico sobre el monte.', 'Educational materials about the forest published.') },
+    { y: '1998', t: T('Primeiro plan de ordenación do monte.', 'Primer plan de ordenación del monte.', 'First forest management plan.') },
+    { y: '2000', t: T('Casa de montes.', 'Casa de montes.', 'Community forest house.') },
+    { y: '2003', t: T('Área de lecer O Cabezo.', 'Área recreativa O Cabezo.', 'O Cabezo picnic and leisure area.') },
+    { y: '2006', k: 'fire', t: T('Incendio: arden 495 ha. Despois, as riadas.', 'Incendio: arden 495 ha. Después, las riadas.', 'Wildfire: 495 ha burned, followed by floods.') },
+    { y: '2009–18', t: T('Plan de ordenación 2009–2018.', 'Plan de ordenación 2009–2018.', 'Management plan 2009–2018.') },
+    { y: '2011', k: 'key tbc', t: T('Sobreiras do Faro: primeiro Espazo Privado de Interese Natural (EPIN) de Galicia.', 'Sobreiras do Faro: primer Espacio Privado de Interés Natural (EPIN) de Galicia.', 'Sobreiras do Faro: Galicia’s first Private Area of Natural Interest (EPIN).') },
+    { y: '2017', t: T('Formación Senlleira no Catálogo galego de árbores senlleiras.', 'Formación Singular en el Catálogo gallego de árboles singulares.', 'Listed as a “Singular Formation” in the Galician catalogue of notable trees.') },
+    { y: '2020–29', k: 'key', t: T('Plan de ordenación vixente: catro cuarteis.', 'Plan de ordenación vigente: cuatro cuarteles.', 'Current management plan: four management units.') },
+    { y: '2021', t: T('Fin do convenio-consorcio forestal: xestión plena da comunidade.', 'Fin del convenio-consorcio forestal: gestión plena de la comunidad.', 'End of the state forestry agreement: full community management.') },
+    { y: '2023', k: 'tbc', t: T('Certificación forestal PEFC/FSC en grupo.', 'Certificación forestal PEFC/FSC en grupo.', 'Group PEFC/FSC forest certification.') },
+    { y: '2025', t: T('Convenio de custodia do territorio.', 'Convenio de custodia del territorio.', 'Land stewardship agreement.') }
+  ];
+
+  /* ---------- O monte en cifras: barras apiladas ---------- */
+  var cuarteis = [
+    { v: 269.99, c: '#5E9E7E', t: T('Cuartel 001 · Madeireiro / pasto', 'Cuartel 001 · Maderero / pasto', 'Unit 001 · Timber / grazing') },
+    { v: 151.36, c: '#8FC7A6', t: T('Cuartel 002 · Protector / produtor', 'Cuartel 002 · Protector / productor', 'Unit 002 · Protection / production') },
+    { v: 15.38, c: '#E3D3B5', t: T('Cuartel 003 · Pasto / madeireiro', 'Cuartel 003 · Pasto / maderero', 'Unit 003 · Pasture / timber') },
+    { v: 66.95, c: '#A6CBE0', t: T('Cuartel 004 · Faixas de biomasa e prevención de incendios', 'Cuartel 004 · Fajas de biomasa y prevención de incendios', 'Unit 004 · Firebreaks and biomass management') }
+  ];
+  var especies = [
+    { v: 280.64, c: '#5E9E7E', t: T('Piñeiro (bravo e insigne)', 'Pino (pinaster y radiata)', 'Pine (maritime and Monterey)') },
+    { v: 93.55, c: '#A6CBE0', t: T('Eucalipto', 'Eucalipto', 'Eucalyptus') },
+    { v: 8.7, c: '#8FC7A6', t: T('Sobreiras', 'Alcornoques', 'Cork oaks') },
+    { v: 5.64, c: '#BCE0C9', t: T('Outras frondosas', 'Otras frondosas', 'Other broadleaves') },
+    { v: 0.3, c: '#D3E6F0', t: T('Acacia e ciprés', 'Acacia y ciprés', 'Acacia and cypress') }
+  ];
+
+  /* ---------- Que facemos ---------- */
+  var cats = [
+    { id: 'all', t: T('Todo', 'Todo', 'All') },
+    { id: 'xestion', t: T('Xestión forestal', 'Gestión forestal', 'Forest management') },
+    { id: 'lumes', t: T('Prevención de incendios', 'Prevención de incendios', 'Fire prevention') },
+    { id: 'biodiv', t: T('Biodiversidade', 'Biodiversidad', 'Biodiversity') },
+    { id: 'patrimonio', t: T('Patrimonio', 'Patrimonio', 'Heritage') },
+    { id: 'madeira', t: T('Madeira', 'Madera', 'Timber') },
+    { id: 'educacion', t: T('Educación e cultura', 'Educación y cultura', 'Education & culture') }
+  ];
+  var ICON = {
+    xestion: '<path d="M24 6l10 16h-6l8 12H12l8-12h-6z M24 34v8"/>',
+    lumes: '<path d="M24 42c-8 0-13-5-13-12 0-8 7-11 8-20 5 4 6 8 6 12 2-2 3-4 3-7 5 4 9 9 9 15 0 7-5 12-13 12z"/>',
+    biodiv: '<path d="M10 38C10 20 22 10 40 10c0 18-10 30-28 30z M10 38L28 20"/>',
+    patrimonio: '<path d="M6 38h36 M10 38l4-14h20l4 14 M14 24l4-8h12l4 8"/>',
+    madeira: '<path d="M8 30l22-22 6 6-22 22z M30 8l4-2 8 8-2 4 M10 40h28"/>',
+    educacion: '<path d="M6 16l18-8 18 8-18 8z M12 19v10c4 4 20 4 24 0V19 M42 16v12"/>'
+  };
+  var works = [
+    { c: 'xestion', t: T('Plan de ordenación 2020–2029', 'Plan de ordenación 2020–2029', 'Management plan 2020–2029'), d: T('O monte divídese en catro cuarteis con usos definidos: madeira, protección do solo e dos xacementos, pasto e rede de prevención de incendios.', 'El monte se divide en cuatro cuarteles con usos definidos: madera, protección del suelo y de los yacimientos, pasto y red de prevención de incendios.', 'The forest is divided into four units with defined uses: timber, soil and site protection, grazing and a fire-prevention network.') },
+    { c: 'xestion', t: T('Gandaría extensiva ordenada', 'Ganadería extensiva ordenada', 'Managed extensive grazing'), d: T('285 ha inscritas no Rexistro de terreos forestais de pastoreo. O gando queda fóra dos peches de plantación e rexeneración.', '285 ha inscritas en el Registro de terrenos forestales de pastoreo. El ganado queda fuera de los cercados de plantación y regeneración.', '285 ha in the public register of forest grazing land. Livestock is kept out of planting and regeneration enclosures.') },
+    { c: 'xestion', t: T('Emprego no rural', 'Empleo en el rural', 'Rural jobs'), d: T('Os traballos do monte xeran emprego local. {{detalle_emprego}}', 'Los trabajos del monte generan empleo local. {{detalle_emprego}}', 'Forest work creates local jobs. {{detalle_emprego}}') },
+    { c: 'lumes', t: T('Rede de faixas de biomasa', 'Red de fajas de biomasa', 'Biomass firebreak network'), d: T('67 ha de faixas, devasas e áreas cortalumes, 41,8 km de pistas e sendeiros e puntos de auga para chegar a tempo.', '67 ha de fajas, cortafuegos y áreas cortafuegos, 41,8 km de pistas y senderos y puntos de agua para llegar a tiempo.', '67 ha of fuel breaks and firebreaks, 41.8 km of tracks and paths, and water points to arrive in time.') },
+    { c: 'lumes', t: T('Despois de 2006', 'Después de 2006', 'After 2006'), d: T('O incendio queimou 495 ha e as riadas levaron solo. Dende entón, a pendente e a erosión marcan cada decisión de xestión.', 'El incendio quemó 495 ha y las riadas arrastraron suelo. Desde entonces, la pendiente y la erosión marcan cada decisión de gestión.', 'The fire burned 495 ha and floods washed soil away. Since then, slope and erosion shape every management decision.') },
+    { c: 'biodiv', t: T('Sobreiras do Faro', 'Sobreiras do Faro', 'Sobreiras do Faro cork oaks'), d: T('Uns 7 ha de sobreiral: o bosque de carácter mediterráneo máis occidental de Europa. EPIN e Formación Senlleira.', 'Unas 7 ha de alcornocal: el bosque de carácter mediterráneo más occidental de Europa. EPIN y Formación Singular.', 'About 7 ha of cork oak woodland: Europe’s westernmost Mediterranean-type forest. EPIN and Singular Formation.') },
+    { c: 'biodiv', t: T('Turbeiras da Groba', 'Turberas de A Groba', 'A Groba peat bogs'), d: T('Zonas húmidas de alto valor, con brezais húmidos e plantas como a drosera. Coidámolas como esponxas do monte.', 'Zonas húmedas de alto valor, con brezales húmedos y plantas como la drosera. Las cuidamos como esponjas del monte.', 'High-value wetlands with wet heath and plants such as sundew. We look after them as the forest’s sponges.') },
+    { c: 'biodiv', t: T('Do eucalipto ás frondosas', 'Del eucalipto a las frondosas', 'From eucalyptus to native broadleaves'), d: T('No cuartel protector cortamos eucalipto e plantamos frondosas autóctonas para protexer solo, auga e paisaxe.', 'En el cuartel protector cortamos eucalipto y plantamos frondosas autóctonas para proteger suelo, agua y paisaje.', 'In the protection unit we fell eucalyptus and plant native broadleaves to protect soil, water and landscape.') },
+    { c: 'patrimonio', t: T('Protección da mámoa', 'Protección de la mámoa', 'Protecting the burial mound'), d: T('Franxa de protección de 40 m arredor do túmulo da Cruz do Pau, libre de arborado dende 2020.', 'Franja de protección de 40 m alrededor del túmulo de Cruz do Pau, libre de arbolado desde 2020.', 'A 40 m protection strip around the Cruz do Pau mound, kept clear of trees since 2020.') },
+    { c: 'patrimonio', t: T('Muíños, fontes e camiños', 'Molinos, fuentes y caminos', 'Mills, springs and paths'), d: T('Restauramos muíños e fontes, melloramos camiños e alumeado e construímos a presa de regadío dos Préans.', 'Restauramos molinos y fuentes, mejoramos caminos y alumbrado y construimos la presa de riego de Os Préans.', 'We restore mills and springs, improve paths and lighting, and built the Os Préans irrigation dam.') },
+    { c: 'madeira', t: T('Madeira de calidade', 'Madera de calidad', 'Quality timber'), d: T('O cuartel 001 (270 ha) produce madeira compatible co pasto, a paisaxe e o lecer. Os ingresos volven á parroquia.', 'El cuartel 001 (270 ha) produce madera compatible con el pasto, el paisaje y el ocio. Los ingresos vuelven a la parroquia.', 'Unit 001 (270 ha) produces timber alongside grazing, landscape and leisure. Income returns to the parish.') },
+    { c: 'madeira', t: T('Certificación forestal', 'Certificación forestal', 'Forest certification'), d: T('Xestión certificada PEFC/FSC en grupo. {{estado_certificacion}}', 'Gestión certificada PEFC/FSC en grupo. {{estado_certificacion}}', 'Group PEFC/FSC certified management. {{estado_certificacion}}') },
+    { c: 'educacion', t: T('Centro Cultural de Viladesuso', 'Centro Cultural de Viladesuso', 'Viladesuso Cultural Centre'), d: T('Un espazo para a veciñanza: asembleas, actividades e memoria da parroquia.', 'Un espacio para el vecindario: asambleas, actividades y memoria de la parroquia.', 'A space for neighbours: assemblies, activities and parish memory.') },
+    { c: 'educacion', t: T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'), d: T('{{descricion_festival}}', '{{descricion_festival}}', '{{descricion_festival}}') },
+    { c: 'educacion', t: T('Custodia do territorio', 'Custodia del territorio', 'Land stewardship'), d: T('Dende 2025, un convenio de custodia para coidar os valores naturais con apoio técnico e voluntariado.', 'Desde 2025, un convenio de custodia para cuidar los valores naturales con apoyo técnico y voluntariado.', 'Since 2025, a stewardship agreement to care for natural values with technical support and volunteers.') }
+  ];
+
+  /* ---------- Mapa esquemático ----------
+     x/y: posición no esquema 1000×640 (NON xeorreferenciada).
+     coords: substituír por "lat, lon" reais da cartografía.        */
+  var layers = [
+    { id: 'natural', c: '#5E9E7E', t: T('Natureza', 'Naturaleza', 'Nature') },
+    { id: 'cultural', c: '#B07A4E', t: T('Patrimonio cultural', 'Patrimonio cultural', 'Cultural heritage') },
+    { id: 'social', c: '#5F93AE', t: T('Uso social', 'Uso social', 'Community use') },
+    { id: 'rutas', c: '#1F3B33', t: T('Rutas', 'Rutas', 'Trails') }
+  ];
+  var places = [
+    { id: 'sobreiras', l: 'natural', x: 430, y: 380, n: 'Sobreiras do Faro', d: T('Sobreiral de ~7 ha nos montes do Faro e Pousiño, no canón do Broi. EPIN e Formación Senlleira.', 'Alcornocal de ~7 ha en los montes de Faro y Pousiño, en el cañón del Broi. EPIN y Formación Singular.', 'About 7 ha of cork oaks on Faro and Pousiño hills, in the Broi gorge. EPIN and Singular Formation.') },
+    { id: 'miradores', l: 'natural', x: 340, y: 320, n: 'Miradores do canón do Broi', d: T('Vistas sobre o canón e o Atlántico.', 'Vistas sobre el cañón y el Atlántico.', 'Views over the gorge and the Atlantic.') },
+    { id: 'turbeiras', l: 'natural', x: 810, y: 250, n: 'Turbeiras da Groba', d: T('Zonas húmidas e brezais húmidos nas chairas altas.', 'Zonas húmedas y brezales húmedos en las llanuras altas.', 'Wetlands and wet heath on the high plateaus.') },
+    { id: 'acordo', l: 'cultural', x: 640, y: 92, n: 'Pedra do Acordo', d: T('Onde se xuntan Viladesuso, Burgueira e Belesar, no lindeiro de Baiona e Oia. Aquí a xente reuníase para decidir.', 'Donde se juntan Viladesuso, Burgueira y Belesar, en el límite de Baiona y Oia. Aquí la gente se reunía para decidir.', 'Where Viladesuso, Burgueira and Belesar meet, on the Baiona–Oia boundary. People gathered here to decide.') },
+    { id: 'mamoa', l: 'cultural', x: 730, y: 150, n: 'Mámoa da Cruz do Pau', d: T('Túmulo neolítico de 13,9 × 15,6 m, con 5 ortostatos visibles e unha pedra con 5 coviñas.', 'Túmulo neolítico de 13,9 × 15,6 m, con 5 ortostatos visibles y una piedra con 5 cazoletas.', 'Neolithic mound, 13.9 × 15.6 m, with 5 visible orthostats and a stone with 5 cup marks.') },
+    { id: 'cano', l: 'cultural', x: 530, y: 245, n: 'Cano dos Mouros', d: T('Castro sobre un outeiro rochoso, con foxo e parapeto con muralla. Bo estado de conservación.', 'Castro sobre un otero rocoso, con foso y parapeto con muralla. Buen estado de conservación.', 'Iron Age hillfort on a rocky knoll, with ditch, rampart and wall. Well preserved.') },
+    { id: 'petro', l: 'cultural', x: 600, y: 430, n: 'Petróglifos (Arieiro, Danzantes)', d: T('Gravados rupestres. {{descricion_petroglifos}}', 'Grabados rupestres. {{descricion_petroglifos}}', 'Rock carvings. {{descricion_petroglifos}}') },
+    { id: 'reisol', l: 'cultural', x: 700, y: 350, n: 'Silla do Rei Sol', d: T('{{descricion_silla_rei_sol}}', '{{descricion_silla_rei_sol}}', '{{descricion_silla_rei_sol}}') },
+    { id: 'lobado', l: 'social', x: 770, y: 450, n: 'Refuxio Outeiro do Lobado', d: T('Refuxio de monte. {{descricion}}', 'Refugio de monte. {{descricion}}', 'Mountain shelter. {{descricion}}') },
+    { id: 'toxo', l: 'social', x: 650, y: 530, n: 'Refuxio da Fonte do Toxo', d: T('Construído en 1988–89 pola comunidade.', 'Construido en 1988–89 por la comunidad.', 'Built by the community in 1988–89.') },
+    { id: 'cabezo', l: 'social', x: 300, y: 520, n: 'Área de lecer O Cabezo', d: T('Zona de lecer aberta en 2003.', 'Zona recreativa abierta en 2003.', 'Leisure area opened in 2003.') },
+    { id: 'preans', l: 'social', x: 480, y: 545, n: 'Presa de regadío dos Préans', d: T('Presa para o regadío da veciñanza.', 'Presa para el riego del vecindario.', 'Irrigation dam for local farms.') },
+    { id: 'casetas', l: 'social', x: 880, y: 380, n: 'Casetas das Veigas e do Niño do Corvo', d: T('Patrimonio forestal: antigas casetas do monte.', 'Patrimonio forestal: antiguas casetas del monte.', 'Forest heritage: old forest huts.') },
+    { id: 'aldea', l: 'social', x: 170, y: 470, n: 'Viladesuso (aldea)', d: T('Camiño da Igrexa 7, Os Loureiros. Sede da comunidade.', 'Camiño da Igrexa 7, Os Loureiros. Sede de la comunidad.', 'Camiño da Igrexa 7, Os Loureiros. Community seat.') }
+  ];
+  /* Rutas: percorridos esquemáticos entre puntos (ids) */
+  var routes = [
+    { id: 'r1', via: ['aldea', 'cabezo', 'miradores', 'sobreiras'], n: T('Ruta Sobreiras do Faro', 'Ruta Sobreiras do Faro', 'Sobreiras do Faro trail'), s: T('Dende a aldea', 'Desde la aldea', 'From the village'), c: '#5E9E7E' },
+    { id: 'r2', via: ['cano', 'sobreiras'], n: T('Ruta Sobreiras do Faro II', 'Ruta Sobreiras do Faro II', 'Sobreiras do Faro trail II'), s: T('Dende Cano dos Mouros', 'Desde Cano dos Mouros', 'From Cano dos Mouros'), c: '#8FC7A6' },
+    { id: 'r3', via: ['acordo', 'mamoa', 'cano', 'petro', 'reisol'], n: T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), s: T('Mámoas, castro e petróglifos', 'Mámoas, castro y petroglifos', 'Mounds, hillfort and rock art'), c: '#B07A4E' },
+    { id: 'r4', via: ['turbeiras', 'casetas', 'lobado', 'toxo'], n: T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), s: T('Polas chairas altas', 'Por las llanuras altas', 'Across the high plateaus'), c: '#5F93AE' }
+  ];
+
+  /* ---------- Galería de patrimonio ---------- */
+  var gallery = [
+    { img: 'g-sobreiras', b: T('Natural', 'Natural', 'Natural'), n: 'Sobreiras do Faro', sci: 'Quercus suber · 9330', d: T('O bosque mediterráneo máis occidental de Europa.', 'El bosque mediterráneo más occidental de Europa.', 'Europe’s westernmost Mediterranean forest.'), m: T('Antes pasto e esquilmo; os maiores lembran xogar ao agocho entre os poucos pés illados. O abandono dos usos e o tempo fixeron o resto. O barrio máis próximo chámase O Sobral.', 'Antes pasto y esquilmo; los mayores recuerdan jugar al escondite entre los pocos pies aislados. El abandono de los usos y el tiempo hicieron el resto. El barrio más próximo se llama O Sobral.', 'Once pasture and bedding-litter ground; elders remember playing hide-and-seek among a few lone trees. Time and abandoned uses did the rest. The nearest hamlet is called O Sobral.') },
+    { img: 'g-carballeira', b: T('Natural', 'Natural', 'Natural'), n: T('Carballeiras', 'Robledales', 'Oak woods'), sci: 'Quercus robur · 9230', d: T('Carballeiras galaico-portuguesas.', 'Robledales galaico-portugueses.', 'Galician-Portuguese oak woods.'), m: T('Hábitat de interese comunitario (Directiva 92/43/CEE). Bosques de substratos ácidos que imos recuperando onde antes houbo eucalipto.', 'Hábitat de interés comunitario (Directiva 92/43/CEE). Bosques de sustratos ácidos que vamos recuperando donde antes hubo eucalipto.', 'Habitat of Community interest (Directive 92/43/EEC). Acid-soil woodland we are restoring where eucalyptus once grew.') },
+    { img: 'g-uceiras', b: T('Natural', 'Natural', 'Natural'), n: T('Uceiras e toxais', 'Brezales y tojales', 'Heath and gorse'), sci: 'Erica, Ulex · 4030 / 4090', d: T('Matogueira atlántica de solos ácidos.', 'Matorral atlántico de suelos ácidos.', 'Atlantic scrub on acid soils.'), m: T('Formacións arbustivas densas de uces, toxos e xestas. Refuxio de insectos, réptiles e aves.', 'Formaciones arbustivas densas de brezos, tojos y retamas. Refugio de insectos, reptiles y aves.', 'Dense heather, gorse and broom scrub. Shelter for insects, reptiles and birds.') },
+    { img: 'g-turbeiras', b: T('Natural', 'Natural', 'Natural'), n: T('Turbeiras da Groba', 'Turberas de A Groba', 'A Groba peat bogs'), sci: 'Drosera, Erica tetralix · 7140', d: T('Brañas e brezais húmidos nas chairas altas.', 'Turberas y brezales húmedos en las llanuras altas.', 'Bogs and wet heath on the high plateaus.'), m: T('Solos encharcados onde viven plantas insectívoras como a drosera. Gardan auga e carbono.', 'Suelos encharcados donde viven plantas insectívoras como la drosera. Guardan agua y carbono.', 'Waterlogged soils home to insect-eating plants like sundew. They store water and carbon.') },
+    { img: 'g-rochedos', b: T('Natural', 'Natural', 'Natural'), n: T('Rochedos silíceos', 'Roquedos silíceos', 'Granite outcrops'), sci: 'Sedum, Sempervivum · 8220 / 8230', d: T('Vida pioneira sobre a pedra.', 'Vida pionera sobre la piedra.', 'Pioneer life on bare rock.'), m: T('Plantas crasas, liques e musgos que colonizan as fendas. Aquí viven endemismos de distribución moi restrinxida.', 'Plantas crasas, líquenes y musgos que colonizan las grietas. Aquí viven endemismos de distribución muy restringida.', 'Succulents, lichens and mosses colonise the cracks, including very localised endemics.') },
+    { img: 'g-broi', b: T('Natural', 'Natural', 'Natural'), n: T('Canón do río Broi', 'Cañón del río Broi', 'Broi river gorge'), sci: '', d: T('A forte pendente que abraza o noso monte.', 'La fuerte pendiente que abraza nuestro monte.', 'The steep slope that cradles our forest.'), m: T('Por iso o cuartel protector: solo, auga e diversidade antes que a produción.', 'Por eso el cuartel protector: suelo, agua y diversidad antes que la producción.', 'Hence the protection unit: soil, water and diversity before production.') },
+    { img: 'g-pedra-acordo', b: T('Cultural', 'Cultural', 'Cultural'), n: 'Pedra do Acordo', sci: '', d: T('Onde a xente se xuntaba para decidir.', 'Donde la gente se juntaba para decidir.', 'Where people met to decide.'), m: T('No lindeiro de Baiona e Oia, onde se xuntan Viladesuso, Burgueira e Belesar, con Mougás moi preto. Ao leste, o monte Foral da Groba; ao sur, A Cruz de Pao.', 'En el límite de Baiona y Oia, donde se juntan Viladesuso, Burgueira y Belesar, con Mougás muy cerca. Al este, el monte Foral de A Groba; al sur, A Cruz de Pao.', 'On the Baiona–Oia boundary where Viladesuso, Burgueira and Belesar meet, near Mougás. East lies Foral da Groba; south, A Cruz de Pao.') },
+    { img: 'g-mamoa', b: T('Cultural', 'Cultural', 'Cultural'), n: 'Mámoa da Cruz do Pau', sci: T('Neolítico', 'Neolítico', 'Neolithic'), d: T('Túmulo funerario de 15 m de diámetro.', 'Túmulo funerario de 15 m de diámetro.', 'Burial mound 15 m across.'), m: T('Cinco ortostatos visibles, restos de coiraza e, a 5 m ao oeste, unha pedra con cinco coviñas. Protexida cunha franxa de 40 m.', 'Cinco ortostatos visibles, restos de coraza y, a 5 m al oeste, una piedra con cinco cazoletas. Protegida con una franja de 40 m.', 'Five visible orthostats, remains of a stone cairn and, 5 m west, a stone with five cup marks. Protected by a 40 m strip.') },
+    { img: 'g-castro', b: T('Cultural', 'Cultural', 'Cultural'), n: 'Cano dos Mouros', sci: T('Castro', 'Castro', 'Hillfort'), d: T('Asentamento castrexo sobre un outeiro.', 'Asentamiento castreño sobre un otero.', 'Iron Age settlement on a knoll.'), m: T('Foxo ao norte, oeste e sur, parapeto con muralla e entrada polo noroeste. A pista do cume corta o foxo polo norte.', 'Foso al norte, oeste y sur, parapeto con muralla y entrada por el noroeste. La pista de la cumbre corta el foso por el norte.', 'Ditch to the north, west and south, a walled rampart and a north-west entrance. The summit track cuts the ditch.') },
+    { img: 'g-petroglifos', b: T('Cultural', 'Cultural', 'Cultural'), n: T('Petróglifos', 'Petroglifos', 'Rock art'), sci: 'Arieiro · Danzantes', d: T('Gravados na pedra do monte.', 'Grabados en la piedra del monte.', 'Carvings in the hillside rock.'), m: T('{{descricion_petroglifos}}', '{{descricion_petroglifos}}', '{{descricion_petroglifos}}') },
+    { img: 'g-rei-sol', b: T('Cultural', 'Cultural', 'Cultural'), n: 'Silla do Rei Sol', sci: '', d: T('Lugar de lenda e de festa.', 'Lugar de leyenda y de fiesta.', 'A place of legend and celebration.'), m: T('{{descricion_silla_rei_sol}}', '{{descricion_silla_rei_sol}}', '{{descricion_silla_rei_sol}}') },
+    { img: 'g-cabezo', b: T('Social', 'Social', 'Community'), n: T('O Cabezo e a presa dos Préans', 'O Cabezo y la presa de Os Préans', 'O Cabezo and Os Préans dam'), sci: '', d: T('O monte tamén é para estar.', 'El monte también es para estar.', 'The forest is also for spending time.'), m: T('Área de lecer (2003), presa de regadío e Centro Cultural: o que o monte devolve á parroquia.', 'Área recreativa (2003), presa de riego y Centro Cultural: lo que el monte devuelve a la parroquia.', 'Leisure area (2003), irrigation dam and Cultural Centre: what the forest gives back to the parish.') }
+  ];
+
+  var aldea = ['Eirado', 'Igrexa', 'Fonte do Xardín', 'Costa', 'Panorámicas', 'Barrio de Serraseca', 'Escaleiras de Serraseca', 'O Cabezo', 'Muíño de Salero', 'Cabalos da Groba', 'Danzantes', 'Praia de Foz', 'Tenda do Serrallo', 'Porto dos Barcos', 'O Lugar', 'Sobreiras do Faro', 'Cano dos Mouros', 'Porto Senín', 'Fonte de Colón', 'Finca Moreiras', 'Miradores do canón do Broi'];
+
+  return { timeline: timeline, cuarteis: cuarteis, especies: especies, cats: cats, icons: ICON, works: works, layers: layers, places: places, routes: routes, gallery: gallery, aldea: aldea };
+})();

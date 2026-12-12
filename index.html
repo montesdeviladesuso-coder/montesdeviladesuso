@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comunidade de Montes Veciñais en Man Común de Viladesuso · Oia</title>
+<meta name="description" content="Casa dixital da Comunidade de Montes Veciñais en Man Común de Viladesuso (Oia, Baixo Miño): o noso monte, a nosa historia, o patrimonio e como participar.">
+<meta name="theme-color" content="#F5F9F6">
+<link rel="canonical" href="https://montesdeviladesuso.gal/">
+<meta property="og:title" content="Montes de Viladesuso · O monte é de todos">
+<meta property="og:description" content="503 ha de monte veciñal en man común na Serra da Groba (Oia).">
+<meta property="og:image" content="img/hero.svg">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<!-- Marca de "JS activo" + decisión da intro antes do primeiro pintado (evita parpadeo) -->
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('mv-intro') === '1'; } catch (e) {}
+    if (!reduce && !seen) d.classList.add('intro-on');
+  })();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#contido" data-i18n="skip">Saltar ao contido</a>
+
+<!-- ============================================================
+     0 · INTRO "a néboa que se abre"
+     ============================================================ -->
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="intro__fog intro__fog--a" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <filter id="fogA" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".008 .02" numOctaves="3" seed="4"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.45"/>
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <rect width="800" height="600" filter="url(#fogA)"/>
+  </svg>
+  <svg class="intro__fog intro__fog--b" viewBox="0 0 800 600" preserveAspectRatio="none">
+    <filter id="fogB" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="2" seed="11"/>
+      <feColorMatrix values="0 0 0 0 .93  0 0 0 0 .97  0 0 0 0 .98  0 0 0 1.5 -.5"/>
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <rect width="800" height="600" filter="url(#fogB)"/>
+  </svg>
+  <div class="intro__mark">
+    <svg class="rings" viewBox="0 0 200 200" width="132" height="132">
+      <path pathLength="1" d="M100 22c44 1 79 32 78 77 0 46-35 80-79 79-44-1-77-34-77-79 1-44 34-78 78-77z"/>
+      <path pathLength="1" d="M101 46c30 0 54 24 53 55-1 29-25 51-55 51-29-1-52-24-51-53 1-30 24-53 53-53z"/>
+      <path pathLength="1" d="M99 72c16 0 29 12 29 28 0 16-13 29-29 28-15 0-27-13-26-28 0-16 11-28 26-28z"/>
+    </svg>
+    <p class="intro__name">Montes de Viladesuso</p>
+  </div>
+  <svg class="intro__path" viewBox="0 0 1000 40" preserveAspectRatio="none"><path pathLength="1" d="M0 28 C 200 8, 320 36, 500 20 S 820 6, 1000 22"/></svg>
+</div>
+
+<!-- Barra de progreso de lectura con "compás" -->
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span><span class="progress__dot"></span></div>
+
+<!-- ============================================================
+     MENÚ
+     ============================================================ -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#inicio" aria-label="Montes de Viladesuso, inicio">
+    <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 4c9 0 16 7 16 16s-7 16-16 16S4 29 4 20 11 4 20 4z"/><path d="M20 10c6 0 10 4 10 10s-4 10-10 10-10-4-10-10 4-10 10-10z"/><path d="M20 15.5c2.6 0 4.5 2 4.5 4.5s-2 4.5-4.5 4.5-4.5-2-4.5-4.5 2-4.5 4.5-4.5z"/></g></svg>
+    <span>Montes de <b>Viladesuso</b></span>
+  </a>
+  <nav class="nav__links" aria-label="Principal">
+    <ul class="pill-group" data-pill="nav">
+      <li><a href="#comunidade" data-i18n="nav.comunidade">A comunidade</a></li>
+      <li><a href="#monte" data-i18n="nav.monte">O monte</a></li>
+      <li><a href="#facemos" data-i18n="nav.facemos">Que facemos</a></li>
+      <li><a href="#mapa" data-i18n="nav.mapa">Mapa</a></li>
+      <li><a href="#patrimonio" data-i18n="nav.patrimonio">Patrimonio</a></li>
+      <li><a href="#participa" data-i18n="nav.participa">Participa</a></li>
+      <li><a href="#avisos" class="has-dot"><span data-i18n="nav.avisos">Avisos</span> <span class="live-dot" aria-hidden="true"></span><span class="sr-only" data-i18n="nav.avisosSr">(hai avisos activos)</span></a></li>
+      <li><a href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="lang pill-group" role="tablist" aria-label="Idioma / Language" data-pill="lang">
+    <button role="tab" aria-selected="true" data-lang="gl">GL</button>
+    <button role="tab" aria-selected="false" data-lang="es" tabindex="-1">ES</button>
+    <button role="tab" aria-selected="false" data-lang="en" tabindex="-1">EN</button>
+  </div>
+  <button class="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú" data-i18n-aria="menu.open"><span></span><span></span></button>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <ul>
+    <li style="--i:0"><a href="#comunidade" data-i18n="nav.comunidade">A comunidade</a></li>
+    <li style="--i:1"><a href="#monte" data-i18n="nav.monte">O monte</a></li>
+    <li style="--i:2"><a href="#facemos" data-i18n="nav.facemos">Que facemos</a></li>
+    <li style="--i:3"><a href="#mapa" data-i18n="nav.mapa">Mapa</a></li>
+    <li style="--i:4"><a href="#patrimonio" data-i18n="nav.patrimonio">Patrimonio</a></li>
+    <li style="--i:5"><a href="#participa" data-i18n="nav.participa">Participa</a></li>
+    <li style="--i:6"><a href="#avisos" data-i18n="nav.avisos">Avisos</a></li>
+    <li style="--i:7"><a href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
+  </ul>
+  <div class="lang lang--mobile" aria-label="Idioma">
+    <button data-lang="gl" aria-pressed="true">GL</button><button data-lang="es" aria-pressed="false">ES</button><button data-lang="en" aria-pressed="false">EN</button>
+  </div>
+</div>
+
+<main id="contido">
+
+<!-- ============================================================
+     1 · HERO "o monte á vista"
+     ============================================================ -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <canvas class="hero__wind" id="wind" aria-hidden="true"></canvas>
+
+  <div class="hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow" data-reveal style="--i:0"><span data-i18n="hero.eyebrow">Comunidade de Montes Veciñais en Man Común · Viladesuso, Oia</span></p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="line"><span data-i18n="hero.l1">O monte</span></span>
+        <span class="line"><span data-i18n="hero.l2">é de todos.</span></span>
+        <span class="line"><em data-i18n="hero.l3">Coidámolo entre todos.</em></span>
+      </h1>
+      <p class="hero__lead" data-reveal style="--i:3" data-i18n="hero.lead">Somos a veciñanza comuneira da parroquia de San Miguel de Viladesuso. Xestionamos e coidamos 503 hectáreas de monte na Serra da Groba, mirando ao Atlántico. Esta é a nosa casa dixital: para dar a coñecer e pór en valor o patrimonio natural, histórico e cultural do noso monte veciñal.</p>
+      <div class="hero__ctas" data-reveal style="--i:4">
+        <a class="btn btn--solid magnetic" href="#participa"><span data-i18n="cta.join">Faite comuneiro/a</span></a>
+        <a class="btn btn--ghost magnetic" href="#monte"><span data-i18n="cta.know">Coñece o monte</span></a>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <figure class="hero__img" data-speed=".92">
+        <!-- SUBSTITUÍR: fotografía do monte con néboa ou luz de mañá. Usar <picture> con AVIF/WebP + srcset -->
+        <img src="img/hero.svg" alt="Ilustración provisional: ladeiras con piñeiros e néboa sobre o Atlántico na Serra da Groba" width="1600" height="1100" fetchpriority="high" data-i18n-alt="hero.alt">
+      </figure>
+
+      <ul class="tags" data-speed="1.06" aria-label="Datos do monte" data-i18n-aria="hero.tagsAria">
+        <li class="tag" style="--i:0;--x:-6%;--y:8%"><span data-i18n="tag.ha">503 ha en man común</span></li>
+        <li class="tag" style="--i:1;--x:62%;--y:-4%"><span data-i18n="tag.sobreiras">Sobreiras do Faro · EPIN</span></li>
+        <li class="tag" style="--i:2;--x:70%;--y:46%"><span data-i18n="tag.mamoa">Mámoa · Neolítico</span></li>
+        <li class="tag" style="--i:3;--x:-10%;--y:62%"><span data-i18n="tag.rede">41,8 km de pistas e sendeiros</span></li>
+        <li class="tag" style="--i:4;--x:30%;--y:88%"><span data-i18n="tag.desde">Monte veciñal dende 1983</span></li>
+        <li class="tag" style="--i:5;--x:66%;--y:80%"><span data-i18n="tag.broi">Canón do río Broi</span></li>
+        <li class="tag" style="--i:6;--x:4%;--y:34%"><span data-i18n="tag.castro">Cano dos Mouros · castro</span></li>
+      </ul>
+
+      <div class="seal" data-speed="1.1" role="img" aria-label="Selo: Comunidade de Montes, Viladesuso, Oia" data-i18n-aria="seal.aria">
+        <svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true">
+          <defs><path id="sealPath" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+          <circle cx="100" cy="100" r="94" fill="rgba(251,253,252,.7)"/>
+          <text><textPath href="#sealPath" startOffset="0">COMUNIDADE DE MONTES · VILADESUSO · OIA · </textPath></text>
+          <g fill="none" stroke="#5E9E7E" stroke-width="1.5" stroke-linecap="round" transform="translate(100 100)">
+            <path d="M0-30v60M0-14l-14-10M0-4l14-10M0 8l-16-10M0 18l16-10"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tarxetas "o esencial" -->
+  <div class="essentials">
+    <a class="ess" href="#avisos" style="--i:0" data-reveal>
+      <span class="ess__k" data-i18n="ess.asemblea.k">Próxima asemblea</span>
+      <strong>{{data_asemblea}}</strong>
+      <span class="ess__d"><span data-i18n="ess.asemblea.d">{{hora}} · {{lugar}} · Orde do día: {{resumo}}</span></span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="ess" href="#avisos" style="--i:1" data-reveal>
+      <span class="ess__k" data-i18n="ess.xornada.k">Xornada de plantación</span>
+      <strong>{{data_xornada}}</strong>
+      <span class="ess__d" data-i18n="ess.xornada.d">Plantamos frondosas onde antes houbo eucalipto. Apúntate por correo.</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="ess ess--warn" href="#avisos" style="--i:2" data-reveal>
+      <span class="ess__k" data-i18n="ess.lumes.k">Risco de incendios</span>
+      <strong data-i18n="ess.lumes.v">{{estado_risco}}</strong>
+      <span class="ess__d" data-i18n="ess.lumes.d">Consulta as normas de queimas e uso do lume no monte.</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="ess" href="#documentos" style="--i:3" data-reveal>
+      <span class="ess__k" data-i18n="ess.memoria.k">Memoria do monte</span>
+      <strong data-i18n="ess.memoria.v">Última acta (PDF)</strong>
+      <span class="ess__d" data-i18n="ess.memoria.d">Contas, acordos e traballos do ano, ao alcance de todos.</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <a class="scroll-cue" href="#comunidade"><span class="scroll-cue__line" aria-hidden="true"></span><span data-i18n="hero.scroll">baixa ao monte</span></a>
+</section>
+
+<svg class="trail" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M0 30 C 160 6, 300 56, 460 30 S 760 6, 900 34 S 1100 50, 1200 24"/></svg>
+
+<!-- ============================================================
+     2 · A COMUNIDADE (quen somos + historia)
+     ============================================================ -->
+<section class="section" id="comunidade" aria-labelledby="com-title">
+  <div class="wrap">
+    <p class="kicker hand" data-i18n="com.kicker">quen somos</p>
+    <h2 class="h2" id="com-title" data-split data-i18n="com.title">Que é un monte veciñal en man común?</h2>
+
+    <p class="glow-text" data-glow data-i18n="com.glow">Un monte veciñal en man común non é do Concello nin do Estado, nin de ningunha persoa en particular: é da veciñanza da parroquia, en conxunto. É unha propiedade privada comunitaria, inalienable, inembargable, indivisible e imprescritible: non se pode vender, nin embargar, nin repartir, nin perder co paso do tempo. Decidimos en asemblea, entre todas as casas comuneiras, e unha xunta reitora elixida executa os acordos e dá conta deles.</p>
+
+    <div class="cols">
+      <div class="col" data-reveal style="--i:0">
+        <h3 class="h3" data-i18n="com.h.orixe">Unha historia de uso común</h3>
+        <p data-i18n="com.p.orixe">A historia do monte veciñal de Viladesuso non difire moito da da maioría dos montes veciñais de Galicia. Dende tempos inmemoriais foi aproveitado en común polas familias do lugar, cun uso principalmente agrícola e gandeiro: esquilmo para as cortes, leña, pasto.</p>
+      </div>
+      <div class="col" data-reveal style="--i:1">
+        <h3 class="h3" data-i18n="com.h.loita">A recuperación</h3>
+        <p data-i18n="com.p.loita">Dende mediados dos anos sesenta a veciñanza comezou a reclamar a propiedade dos montes usurpados durante a ditadura. Foi unha loita pola recuperación dun patrimonio natural que pertence á veciñanza comuneira.</p>
+      </div>
+      <div class="col" data-reveal style="--i:2">
+        <h3 class="h3" data-i18n="com.h.hoxe">A asemblea e a xunta reitora</h3>
+        <p data-i18n="com.p.hoxe">O 28 de xaneiro de 1983 o Xurado Provincial de Montes de Pontevedra declarou o monte de Viladesuso Monte Veciñal en Man Común. A finais de 1984 constituíuse, de forma asemblearia, a primeira xunta reitora, con 39 comuneiros.</p>
+      </div>
+    </div>
+
+    <!-- Liña do tempo (aneis de crecemento) -->
+    <h3 class="h3 timeline__title" data-reveal data-i18n="com.tl">Os nosos aneis de crecemento</h3>
+    <ol class="timeline" id="timeline" aria-label="Liña do tempo da comunidade"></ol>
+    <p class="note" data-i18n="com.tlNote">As datas marcadas con ◌ están pendentes de confirmar pola comunidade.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     3 · O NOSO MONTE — imaxe que se expande a pantalla completa
+     ============================================================ -->
+<section class="expand" id="monte" aria-labelledby="monte-title">
+  <div class="expand__sticky">
+    <figure class="expand__frame">
+      <!-- SUBSTITUÍR: panorámica aérea da Serra da Groba co canón do Broi e o mar -->
+      <img src="img/monte.svg" alt="Ilustración provisional: panorámica da Serra da Groba co canón do río Broi baixando cara ao mar" data-i18n-alt="monte.alt" loading="lazy" width="2400" height="1300">
+    </figure>
+    <div class="expand__copy">
+      <p class="kicker hand light" data-i18n="monte.kicker">o noso monte</p>
+      <h2 class="h1" id="monte-title" data-i18n="monte.title">Serra da Groba, de cara ao Atlántico</h2>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="monte-sub">
+  <div class="wrap wrap--narrow">
+    <h2 class="sr-only" id="monte-sub" data-i18n="monte.sub">Descrición do monte</h2>
+    <p class="lead" data-reveal data-i18n="monte.p1">Composto polos montes da Groba, Faro e Pousiño, o noso monte abrangue arredor de 503 hectáreas. Orientado ao Atlántico, ten unha forte pendente que abraza o canón do río Broi e remata, arriba, en dúas grandes chairas preto dos cumios da Groba e do Alto de Corroubel.</p>
+    <p data-reveal style="--i:1" data-i18n="monte.p2">A orografía e a erosión —agravadas polo incendio de 2006 e as riadas posteriores— marcan a nosa xestión: buscamos un monte sostible e multifuncional. Por iso o Plan de ordenación divide o monte en catro cuarteis, cada un co seu uso principal.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     4 · O MONTE EN CIFRAS
+     ============================================================ -->
+<section class="section section--alt" id="cifras" aria-labelledby="cifras-title">
+  <div class="wrap">
+    <p class="kicker hand" data-i18n="cif.kicker">o monte en cifras</p>
+    <h2 class="h2" id="cifras-title" data-split data-i18n="cif.title">Contas claras, monte vivo</h2>
+
+    <div class="stats">
+      <div class="stat" data-reveal style="--i:0"><strong><span class="count" data-to="503">503</span> <small>ha</small></strong><span data-i18n="cif.s1">de monte veciñal (cabida)</span></div>
+      <div class="stat" data-reveal style="--i:1"><strong><span class="count" data-to="388.76" data-dec="2">388,76</span> <small>ha</small></strong><span data-i18n="cif.s2">arboradas (77 %)</span></div>
+      <div class="stat" data-reveal style="--i:2"><strong><span class="count" data-to="41.8" data-dec="1">41,8</span> <small>km</small></strong><span data-i18n="cif.s3">de pistas, vías de saca e sendeiros</span></div>
+      <div class="stat" data-reveal style="--i:3"><strong><span class="count" data-to="285">285</span> <small>ha</small></strong><span data-i18n="cif.s4">no Rexistro de terreos de pastoreo</span></div>
+      <div class="stat" data-reveal style="--i:4"><strong><span class="count" data-to="1983" data-plain>1983</span></strong><span data-i18n="cif.s5">declaración como monte veciñal</span></div>
+      <div class="stat" data-reveal style="--i:5"><strong><span class="ph">{{n_comuneiros}}</span></strong><span data-i18n="cif.s6">casas comuneiras hoxe (39 na primeira xunta, 1984)</span></div>
+    </div>
+
+    <div class="bars">
+      <figure class="bar-fig" data-reveal>
+        <figcaption><span data-i18n="cif.cuarteis">Usos do monte por cuarteis</span> <small data-i18n="cif.src">(Plan de ordenación 2020–2029)</small></figcaption>
+        <div class="stack" id="stack-cuarteis" role="img"></div>
+        <ul class="legend" id="legend-cuarteis"></ul>
+      </figure>
+      <figure class="bar-fig" data-reveal style="--i:1">
+        <figcaption><span data-i18n="cif.especies">Superficie arborada por especie</span> <small data-i18n="cif.src2">(Inventario 2020)</small></figcaption>
+        <div class="stack" id="stack-especies" role="img"></div>
+        <ul class="legend" id="legend-especies"></ul>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Banda de palabras -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marquee">
+    <span>piñeiro bravo · sobreira · carballo · toxo · uz · xesta · fento · breixo · drosera · musgo · liques · </span><span>piñeiro bravo · sobreira · carballo · toxo · uz · xesta · fento · breixo · drosera · musgo · liques · </span>
+  </div>
+</div>
+
+<!-- ============================================================
+     5 · QUE FACEMOS (filtro con pastilla)
+     ============================================================ -->
+<section class="section" id="facemos" aria-labelledby="fac-title">
+  <div class="wrap">
+    <p class="kicker hand" data-i18n="fac.kicker">que facemos</p>
+    <h2 class="h2" id="fac-title" data-split data-i18n="fac.title">O traballo de todos os días no monte</h2>
+    <p class="intro-p" data-reveal data-i18n="fac.intro">Ordenamos o monte con plan, prevemos os lumes, recuperamos frondosas, protexemos o patrimonio e devolvemos á parroquia o que o monte xera.</p>
+
+    <div class="filter pill-group" role="tablist" aria-label="Filtrar liñas de traballo" data-pill="filter" data-i18n-aria="fac.aria" id="filter"></div>
+    <div class="work-grid" id="work-grid" aria-live="polite"></div>
+  </div>
+</section>
+
+<svg class="trail" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M0 20 C 200 50, 340 4, 520 30 S 820 56, 980 24 S 1140 10, 1200 30"/></svg>
+
+<!-- ============================================================
+     6 · O MONTE NO MAPA (mapa ↔ lista)
+     ============================================================ -->
+<section class="section" id="mapa" aria-labelledby="map-title">
+  <div class="wrap">
+    <p class="kicker hand" data-i18n="map.kicker">o monte no mapa</p>
+    <h2 class="h2" id="map-title" data-split data-i18n="map.title">Paraxes, patrimonio e rutas</h2>
+    <div class="map-head">
+      <p class="intro-p" data-i18n="map.intro">Esquema orientativo (non a escala) do monte e da contorna. As coordenadas están pendentes de incorporar desde a cartografía da comunidade.</p>
+      <div class="pill-group seg" role="tablist" aria-label="Vista" data-pill="mapview" id="mapview">
+        <button role="tab" aria-selected="true" aria-controls="map-panel" id="tab-map" data-view="map" data-i18n="map.vMap">Mapa</button>
+        <button role="tab" aria-selected="false" aria-controls="list-panel" id="tab-list" data-view="list" tabindex="-1" data-i18n="map.vList">Lista</button>
+      </div>
+    </div>
+    <div class="map-layers" id="map-layers" role="group" aria-label="Capas"></div>
+
+    <div class="map-wrap">
+      <div class="map-panel shimmer" id="map-panel" role="tabpanel" aria-labelledby="tab-map">
+        <svg id="mapsvg" viewBox="0 0 1000 640" role="img" aria-label="Mapa esquemático do monte de Viladesuso. A mesma información está na vista de lista." data-i18n-aria="map.aria"></svg>
+        <div class="map-card" id="map-card" hidden></div>
+      </div>
+      <div class="list-panel" id="list-panel" role="tabpanel" aria-labelledby="tab-list" hidden>
+        <ul class="place-list" id="place-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     7 · GALERÍA HORIZONTAL FIXADA — O NOSO PATRIMONIO
+     ============================================================ -->
+<section class="hgallery" id="patrimonio" aria-labelledby="pat-title">
+  <div class="hgallery__sticky">
+    <div class="hgallery__head wrap">
+      <div>
+        <p class="kicker hand" data-i18n="pat.kicker">o noso patrimonio</p>
+        <h2 class="h2" id="pat-title" data-i18n="pat.title">Natural, cultural e social</h2>
+      </div>
+      <div class="hgallery__meta">
+        <span class="counter" id="g-counter" aria-live="polite">01/12</span>
+        <span class="g-progress" aria-hidden="true"><span id="g-progress"></span></span>
+      </div>
+    </div>
+    <div class="hgallery__track" id="g-track" tabindex="0" aria-label="Galería de patrimonio: desprázate en horizontal" data-i18n-aria="pat.aria"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     8 · A ALDEA + COÑÉCENOS (rutas)
+     ============================================================ -->
+<section class="section section--alt" id="aldea" aria-labelledby="aldea-title">
+  <div class="wrap aldea">
+    <div class="aldea__copy">
+      <p class="kicker hand" data-i18n="ald.kicker">a aldea</p>
+      <h2 class="h2" id="aldea-title" data-split data-i18n="ald.title">Recunchos da parroquia</h2>
+      <p data-reveal data-i18n="ald.p">O monte non se entende sen a aldea que o coida. Do Eirado á praia de Foz, estes son algúns dos lugares de Viladesuso que paga a pena coñecer con calma.</p>
+      <ul class="chips" id="chips"></ul>
+    </div>
+    <figure class="aldea__img" data-reveal style="--i:1">
+      <img src="img/aldea.svg" alt="Ilustración provisional: casas da aldea de Viladesuso entre o monte e o mar" loading="lazy" width="1600" height="1000" data-i18n-alt="ald.alt">
+    </figure>
+  </div>
+
+  <div class="wrap routes" id="rutas">
+    <h3 class="h3" data-reveal data-i18n="rut.title">Coñécenos camiñando</h3>
+    <div class="route-grid" id="route-grid"></div>
+    <p class="note" data-i18n="rut.topo">Tamén: capa de toponimia do monte ({{enlace_capa_toponimia}}).</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     9 · COMO FACERSE COMUNEIRO/A
+     ============================================================ -->
+<section class="section" id="participa" aria-labelledby="part-title">
+  <div class="wrap">
+    <p class="kicker hand" data-i18n="part.kicker">participa</p>
+    <h2 class="h2" id="part-title" data-split data-i18n="part.title">Como facerse comuneiro ou comuneira</h2>
+    <p class="intro-p" data-reveal data-i18n="part.intro">A condición de comuneiro/a está ligada á veciñanza da parroquia de Viladesuso, con casa aberta e residencia habitual, segundo a lei de montes veciñais e os nosos estatutos. Se vives aquí, este monte tamén é teu.</p>
+
+    <ol class="steps">
+      <svg class="steps__line" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M60 60 C 220 10, 300 110, 500 60 S 800 10, 940 60"/></svg>
+      <li class="step" data-reveal style="--i:0">
+        <span class="step__n">01</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h20l8 8v24H10z M30 8v8h8 M16 24h16 M16 30h16 M16 36h10"/></svg>
+        <h3 class="h3" data-i18n="part.s1">Coñece a comunidade</h3>
+        <p data-i18n="part.s1p">Le os estatutos e a última memoria. Pregúntanos o que queiras: non hai preguntas parvas sobre o monte.</p>
+      </li>
+      <li class="step" data-reveal style="--i:1">
+        <span class="step__n">02</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V18L24 7l16 11v22z M19 40V28h10v12"/></svg>
+        <h3 class="h3" data-i18n="part.s2">Solicita a alta</h3>
+        <p data-i18n="part.s2p">Cubre o formulario e achega a documentación que acredite a veciñanza. A xunta reitora revisa a solicitude e a asemblea toma coñecemento.</p>
+        <a class="link dl" href="docs/{{formulario_alta}}.pdf" data-toast="toast.dl" data-i18n="part.dl">Descargar formulario de alta</a>
+      </li>
+      <li class="step" data-reveal style="--i:2">
+        <span class="step__n">03</span>
+        <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40V18 M24 26c-8 0-12-5-12-12 7 0 12 4 12 12z M24 22c0-8 5-12 12-12 0 7-4 12-12 12z M14 40h20"/></svg>
+        <h3 class="h3" data-i18n="part.s3">Participa</h3>
+        <p data-i18n="part.s3p">Ven ás asembleas, ás xornadas de traballo e de plantación, e axúdanos a decidir o futuro do monte.</p>
+      </li>
+    </ol>
+    <div class="center" data-reveal><a class="btn btn--solid magnetic" href="mailto:comunidademontesviladesuso@gmail.com?subject=Alta%20como%20comuneiro%2Fa"><span data-i18n="cta.join">Faite comuneiro/a</span></a></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     10 · XUNTAS, ACTAS E AVISOS
+     ============================================================ -->
+<section class="section section--alt" id="avisos" aria-labelledby="av-title">
+  <div class="wrap">
+    <p class="kicker hand" data-i18n="av.kicker">transparencia</p>
+    <h2 class="h2" id="av-title" data-split data-i18n="av.title">Xuntas, actas e avisos</h2>
+
+    <div class="av-grid">
+      <article class="live" data-reveal aria-labelledby="live-title">
+        <div class="live__img">
+          <img src="img/g-broi.svg" alt="" loading="lazy">
+          <span class="scan" aria-hidden="true"></span>
+        </div>
+        <div class="live__body">
+          <p class="live__status"><span class="pulse pulse--warn" aria-hidden="true"></span> <span data-i18n="av.live">Aviso vixente</span></p>
+          <h3 class="h3" id="live-title" data-i18n="av.liveT">{{titulo_aviso}}</h3>
+          <p data-i18n="av.liveP">Exemplo: corta programada no {{cantón}}, peche temporal da pista de {{pista}} do {{data_inicio}} ao {{data_fin}}. Respecta a sinalización.</p>
+        </div>
+      </article>
+
+      <div class="av-side">
+        <article class="notice" data-reveal style="--i:1">
+          <p class="notice__k"><span class="pulse" aria-hidden="true"></span> <span data-i18n="av.conv">Asemblea convocada</span></p>
+          <h3 class="h3">{{data_asemblea}} · {{hora}}</h3>
+          <p>{{lugar}} — <span data-i18n="av.od">Orde do día</span>: {{orde_do_dia}}</p>
+        </article>
+        <article class="notice" data-reveal style="--i:2">
+          <p class="notice__k" data-i18n="av.lume">Época de risco de incendios</p>
+          <p data-i18n="av.lumeP">Antes de calquera queima, comproba o índice de risco diario e solicita autorización. Prohibido facer lume no monte fóra das zonas habilitadas.</p>
+        </article>
+      </div>
+    </div>
+
+    <h3 class="h3" id="documentos" data-reveal data-i18n="av.docs">Documentos</h3>
+    <ul class="docs" data-reveal>
+      <li><a class="doc" href="docs/{{estatutos}}.pdf"><span data-i18n="doc.est">Estatutos da comunidade</span><small>PDF</small></a></li>
+      <li><a class="doc" href="docs/{{plan_ordenacion}}.pdf"><span data-i18n="doc.plan">Plan de ordenación 2020–2029 (resumo)</span><small>PDF</small></a></li>
+      <li><a class="doc" href="docs/{{acta}}.pdf"><span data-i18n="doc.acta">Última acta de asemblea</span><small>{{data}}</small></a></li>
+      <li><a class="doc" href="docs/{{memoria}}.pdf"><span data-i18n="doc.mem">Memoria anual</span><small>{{ano}}</small></a></li>
+      <li><a class="doc" href="docs/DOG-2023-inventario-zonas-humidas.pdf"><span data-i18n="doc.zh">Inventario de zonas húmidas de Galicia (DOG, 13/03/2023)</span><small>PDF</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================
+     11 · CONTACTO
+     ============================================================ -->
+<section class="section" id="contacto" aria-labelledby="con-title">
+  <div class="wrap contact">
+    <div>
+      <p class="kicker hand" data-i18n="con.kicker">contacta</p>
+      <h2 class="h2" id="con-title" data-split data-i18n="con.title">Falamos?</h2>
+      <p data-reveal data-i18n="con.p">Para calquera cuestión sobre o monte, a comunidade ou as actividades, escríbenos.</p>
+      <p class="mail" data-reveal style="--i:1">
+        <a class="link big" href="mailto:comunidademontesviladesuso@gmail.com">comunidademontesviladesuso@gmail.com</a>
+        <button class="btn btn--small copy" data-copy="comunidademontesviladesuso@gmail.com" data-toast="toast.mail"><span data-i18n="con.copy">Copiar correo</span></button>
+      </p>
+      <address data-reveal style="--i:2">
+        C.M.V.M.C. Viladesuso<br>
+        Camiño da Igrexa 7, Os Loureiros<br>
+        36309 Viladesuso · Oia (Pontevedra)
+      </address>
+    </div>
+    <figure class="contact__map" data-reveal style="--i:1">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Localización: Viladesuso, Oia, no Baixo Miño, entre Baiona e A Guarda" data-i18n-aria="con.mapAria">
+        <rect width="400" height="300" rx="24" fill="#E7F1EC"/>
+        <path d="M0 0h120c-10 40 20 70 0 110s10 80-10 120 0 50 10 70H0z" fill="#D3E6F0"/>
+        <path d="M120 0c-10 40 20 70 0 110s10 80-10 120 0 50 10 70" fill="none" stroke="#A6CBE0" stroke-width="2"/>
+        <path d="M150 300c20-60 80-90 140-110s90-60 110-80" fill="none" stroke="#BCE0C9" stroke-width="18" stroke-linecap="round"/>
+        <g font-family="Karla, sans-serif" font-size="13" fill="#4A665C">
+          <text x="170" y="40">Baiona ↑</text><text x="170" y="285">A Guarda ↓</text><text x="20" y="160" fill="#5F93AE">Atlántico</text>
+          <text x="250" y="130" font-size="12">Serra da Groba</text>
+        </g>
+        <circle cx="170" cy="150" r="9" fill="#5E9E7E"/><circle cx="170" cy="150" r="18" fill="none" stroke="#5E9E7E" class="ping"/>
+        <text x="186" y="155" font-family="Fraunces, serif" font-size="17" fill="#1F3B33">Viladesuso</text>
+      </svg>
+      <figcaption data-i18n="con.mapCap">Esquema de situación. Engadir enlace a mapa oficial ({{url_mapa}}).</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <p class="footer__brand">Comunidade de Montes Veciñais en Man Común de Viladesuso</p>
+      <p data-i18n="foot.loc">Parroquia de San Miguel de Viladesuso · Concello de Oia · Baixo Miño · Pontevedra</p>
+    </div>
+    <ul>
+      <li><a class="link" href="#comunidade" data-i18n="nav.comunidade">A comunidade</a></li>
+      <li><a class="link" href="#monte" data-i18n="nav.monte">O monte</a></li>
+      <li><a class="link" href="#patrimonio" data-i18n="nav.patrimonio">Patrimonio</a></li>
+      <li><a class="link" href="#participa" data-i18n="nav.participa">Participa</a></li>
+    </ul>
+    <ul>
+      <li><a class="link" href="{{aviso_legal}}" data-i18n="foot.legal">Aviso legal</a></li>
+      <li><a class="link" href="{{privacidade}}" data-i18n="foot.priv">Privacidade</a></li>
+      <li><a class="link" href="{{cookies}}" data-i18n="foot.cookies">Cookies (esta web non usa cookies)</a></li>
+      <li><a class="link" href="{{accesibilidade}}" data-i18n="foot.a11y">Accesibilidade</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer__credits">
+    <p><span data-i18n="foot.cred">Textos: CMVMC de Viladesuso. Ilustracións provisionais pendentes de substituír por fotografías da comunidade. Tipografías Fraunces, Karla e Caveat (SIL OFL).</span> © <span id="year">2026</span></p>
+  </div>
+</footer>
+
+<!-- Botón flotante de contacto -->
+<div class="fab">
+  <div class="fab__bubble" id="fab-bubble" role="status" hidden>
+    <span data-i18n="fab.bubble">Tes dúbidas sobre o monte? Escríbenos.</span>
+    <button class="fab__close" aria-label="Pechar aviso" data-i18n-aria="fab.close">×</button>
+  </div>
+  <a class="fab__btn" href="mailto:comunidademontesviladesuso@gmail.com" aria-label="Escribir á comunidade por correo electrónico" data-i18n-aria="fab.aria">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+    <span class="fab__label" data-i18n="fab.label">Escríbenos</span>
+  </a>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
