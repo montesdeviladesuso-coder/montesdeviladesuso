@@ -519,9 +519,9 @@
   }
 
   /* ---------- 10. Bucle de scroll ---------- */
-  var sY = -1, lastY = window.scrollY, marqX = 0, marqDir = 1, marqBoost = 0, sealRot = 0, marqVisible = true;
+  var sY = -1, lastY = window.scrollY, marqX = 0, marqDir = 1, marqBoost = 0, marqVisible = true;
   var nav = $('#nav'), prog = $('.progress'), marq = $('#marquee');
-  var speedEls = $$('[data-speed]'), seal = $('.seal'), expand = $('.expand'), frame = $('.expand__frame'), ecopy = $('.expand__copy');
+  var speedEls = $$('[data-speed]'), expand = $('.expand'), frame = $('.expand__frame'), ecopy = $('.expand__copy');
   var lines = $$('.trail, .steps__line'), glowEl = $('[data-glow]');
   var sections = $$('main section[id]');
   var navLinks = $$('.nav__links a');
@@ -587,7 +587,6 @@
       marq.style.transform = 'translate3d(' + marqX.toFixed(1) + 'px,0,0)';
     }
     /* selo: xira só e un pouco máis co scroll */
-    if (motion && seal) { sealRot += .08 + Math.abs(dy) * .12; seal.style.setProperty('--rot', sealRot.toFixed(2) + 'deg'); }
     requestAnimationFrame(loop);
   }
   if (marq && 'IntersectionObserver' in window) new IntersectionObserver(function (e) { marqVisible = e[0].isIntersecting; }).observe(marq);
