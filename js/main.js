@@ -432,7 +432,7 @@
         '<svg viewBox="0 0 200 70" aria-hidden="true"><path d="' + smoothPath(norm) + '" fill="none" stroke="' + r.c + '" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>' +
         norm.map(function (p) { return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#fff" stroke="' + r.c + '" stroke-width="2"/>'; }).join('') + '</svg>' +
         '<h4>' + esc(L(r.n)) + '</h4><p>' + esc(L(r.s)) + '</p><span class="meta">' + esc(tr('ui.km')) + '</span>' +
-        '<p><a class="link" href="docs/{{ruta_' + r.id + '}}.pdf">' + esc(tr('ui.pdf')) + '</a> · <a class="link" href="#mapa" data-route-focus="' + r.id + '">' + esc(tr('ui.seeMap')) + '</a></p></article>';
+        '<p><a class="link" href="rutas/' + r.slug + '.html">' + esc(tr('ui.pdf')) + '</a> · <a class="link" href="#mapa" data-route-focus="' + r.id + '">' + esc(tr('ui.seeMap')) + '</a></p></article>';
     }).join('');
     observeReveal($('#route-grid'));
   }

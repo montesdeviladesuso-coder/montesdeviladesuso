@@ -51,7 +51,7 @@ window.I18N = {
     'fab.bubble': '¿Tienes dudas sobre el monte? Escríbenos.', 'fab.close': 'Cerrar aviso', 'fab.aria': 'Escribir a la comunidad por correo electrónico', 'fab.label': 'Escríbenos',
     /* textos de JS */
     'toast.coords': 'Coordenadas copiadas', 'toast.mail': 'Correo copiado', 'toast.dl': 'Descargando el formulario de alta…', 'toast.nocoords': 'Coordenadas pendientes de incorporar',
-    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Cerrar', 'ui.more': 'ver más', 'ui.seeMap': 'Ver en el mapa', 'ui.pdf': 'Ruta (PDF)', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
+    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Cerrar', 'ui.more': 'ver más', 'ui.seeMap': 'Ver en el mapa', 'ui.pdf': 'Ver la ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
   },
   en: {
     'skip': 'Skip to content',
@@ -97,12 +97,12 @@ window.I18N = {
     'foot.loc': 'Parish of San Miguel de Viladesuso · Oia · Baixo Miño · Pontevedra, Galicia', 'foot.legal': 'Legal notice', 'foot.priv': 'Privacy', 'foot.cookies': 'Cookies (this site uses none)', 'foot.a11y': 'Accessibility', 'foot.cred': 'Texts: Viladesuso commons community. Placeholder illustrations to be replaced with the community’s photographs. Fraunces, Karla and Caveat typefaces (SIL OFL).',
     'fab.bubble': 'Questions about the forest? Write to us.', 'fab.close': 'Dismiss', 'fab.aria': 'Email the community', 'fab.label': 'Write to us',
     'toast.coords': 'Coordinates copied', 'toast.mail': 'Email copied', 'toast.dl': 'Downloading the membership form…', 'toast.nocoords': 'Coordinates not yet available',
-    'ui.copyCoords': 'Copy coordinates', 'ui.close': 'Close', 'ui.more': 'see more', 'ui.seeMap': 'See on map', 'ui.pdf': 'Trail (PDF)', 'ui.layer': 'Layer', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Open details for', 'ui.layers': 'Layers'
+    'ui.copyCoords': 'Copy coordinates', 'ui.close': 'Close', 'ui.more': 'see more', 'ui.seeMap': 'See on map', 'ui.pdf': 'See the trail', 'ui.layer': 'Layer', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Open details for', 'ui.layers': 'Layers'
   },
   /* Textos de JS en galego (o resto do galego está no HTML) */
   gl: {
     'menu.open': 'Abrir menú', 'menu.close': 'Pechar menú',
     'toast.coords': 'Coordenadas copiadas', 'toast.mail': 'Correo copiado', 'toast.dl': 'Descargando o formulario de alta…', 'toast.nocoords': 'Coordenadas pendentes de incorporar',
-    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Pechar', 'ui.more': 'ver máis', 'ui.seeMap': 'Ver no mapa', 'ui.pdf': 'Ruta (PDF)', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
+    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Pechar', 'ui.more': 'ver máis', 'ui.seeMap': 'Ver no mapa', 'ui.pdf': 'Ver a ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
   }
 };

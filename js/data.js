@@ -106,10 +106,22 @@ window.MV_DATA = (function () {
   ];
   /* Rutas: percorridos esquemáticos entre puntos (ids) */
   var routes = [
-    { id: 'r1', via: ['aldea', 'cabezo', 'miradores', 'sobreiras'], n: T('Ruta Sobreiras do Faro', 'Ruta Sobreiras do Faro', 'Sobreiras do Faro trail'), s: T('Dende a aldea', 'Desde la aldea', 'From the village'), c: '#5E9E7E' },
-    { id: 'r2', via: ['cano', 'sobreiras'], n: T('Ruta Sobreiras do Faro II', 'Ruta Sobreiras do Faro II', 'Sobreiras do Faro trail II'), s: T('Dende Cano dos Mouros', 'Desde Cano dos Mouros', 'From Cano dos Mouros'), c: '#8FC7A6' },
-    { id: 'r3', via: ['acordo', 'mamoa', 'cano', 'petro', 'reisol'], n: T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), s: T('Mámoas, castro e petróglifos', 'Mámoas, castro y petroglifos', 'Mounds, hillfort and rock art'), c: '#B07A4E' },
-    { id: 'r4', via: ['turbeiras', 'casetas', 'lobado', 'toxo'], n: T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), s: T('Polas chairas altas', 'Por las llanuras altas', 'Across the high plateaus'), c: '#5F93AE' }
+    { id: 'r1', slug: 'sobreiras-do-faro', img: 'g-sobreiras', via: ['aldea', 'cabezo', 'miradores', 'sobreiras'], c: '#5E9E7E',
+      n: T('Ruta Sobreiras do Faro', 'Ruta Sobreiras do Faro', 'Sobreiras do Faro trail'), s: T('Dende a aldea', 'Desde la aldea', 'From the village'),
+      i: T('Saímos da aldea e subimos ao monte a pé, como se fixo sempre, ata o sobreiral do Faro: o bosque de carácter mediterráneo máis occidental de Europa, no canón do río Broi.', 'Salimos de la aldea y subimos al monte a pie, como se hizo siempre, hasta el alcornocal del Faro: el bosque de carácter mediterráneo más occidental de Europa, en el cañón del río Broi.', 'We leave the village and climb the hill on foot, as people always have, to the Faro cork oak wood: Europe’s westernmost Mediterranean-type forest, in the Broi river gorge.'),
+      see: [0, 5, 11] },
+    { id: 'r2', slug: 'sobreiras-do-faro-ii', img: 'g-castro', via: ['cano', 'sobreiras'], c: '#8FC7A6',
+      n: T('Ruta Sobreiras do Faro II', 'Ruta Sobreiras do Faro II', 'Sobreiras do Faro trail II'), s: T('Dende Cano dos Mouros', 'Desde Cano dos Mouros', 'From Cano dos Mouros'),
+      i: T('A variante curta: comeza no castro de Cano dos Mouros, sobre o seu outeiro rochoso, e baixa cara ao sobreiral polo monte.', 'La variante corta: empieza en el castro de Cano dos Mouros, sobre su otero rocoso, y baja hacia el alcornocal por el monte.', 'The short variant: it starts at the Cano dos Mouros hillfort, on its rocky knoll, and heads down through the forest to the cork oaks.'),
+      see: [8, 0, 4] },
+    { id: 'r3', slug: 'ruta-patrimonial', img: 'g-mamoa', via: ['acordo', 'mamoa', 'cano', 'petro', 'reisol'], c: '#B07A4E',
+      n: T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), s: T('Mámoas, castro e petróglifos', 'Mámoas, castro y petroglifos', 'Mounds, hillfort and rock art'),
+      i: T('Miles de anos de presenza humana nun só percorrido: a Pedra do Acordo, onde a xente se xuntaba para decidir; a mámoa neolítica da Cruz do Pau; o castro de Cano dos Mouros e os petróglifos.', 'Miles de años de presencia humana en un solo recorrido: la Pedra do Acordo, donde la gente se juntaba para decidir; la mámoa neolítica de Cruz do Pau; el castro de Cano dos Mouros y los petroglifos.', 'Thousands of years of human presence on one walk: the Pedra do Acordo, where people met to decide; the Neolithic mound at Cruz do Pau; the Cano dos Mouros hillfort and the rock carvings.'),
+      see: [6, 7, 8, 9, 10] },
+    { id: 'r4', slug: 'ruta-na-groba', img: 'g-turbeiras', via: ['turbeiras', 'casetas', 'lobado', 'toxo'], c: '#5F93AE',
+      n: T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), s: T('Polas chairas altas', 'Por las llanuras altas', 'Across the high plateaus'),
+      i: T('Arriba, preto dos cumios da Groba e do Alto de Corroubel, o monte ábrese en chairas de turbeiras e uceiras. Unha ruta de horizonte, refuxios e casetas do monte.', 'Arriba, cerca de las cumbres de A Groba y del Alto de Corroubel, el monte se abre en llanuras de turberas y brezales. Una ruta de horizonte, refugios y casetas del monte.', 'Up high, near the summits of A Groba and Alto de Corroubel, the forest opens into plateaus of peat bog and heath. A trail of wide horizons, shelters and old forest huts.'),
+      see: [3, 2, 4] }
   ];
 
   /* ---------- Galería de patrimonio ---------- */
