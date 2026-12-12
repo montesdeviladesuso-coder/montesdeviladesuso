@@ -75,7 +75,7 @@ Principais: `{{n_comuneiros}}`, `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{
 - **EPIN das Sobreiras do Faro:** o texto de patrimonio di **2011**, a lista da historia di **2007**. Na web figura 2011 marcado con ◌ (por confirmar).
 - **Superficie:** «O monte en datos» di **503 ha** (cabida); «O noso monte» di «arredor de 505 ha». Úsase 503.
 - **Sobreiral:** «aproximadamente 7 ha» (texto) e 8,7 ha (inventario 2020). Úsanse os dous no seu contexto.
-- **Certificación PEFC/FSC 2023** levaba «?» no orixinal → marcado ◌.
+- **Certificación PEFC/FSC 2023** levaba «?» no orixinal → marcado ◌ na historia. O buscador PEFC (buscador-montes.pefc.es) dá **alta o 01/04/2022**, 503,91 ha, entidade Garural S.L.U.; o FSC non está comprobado.
 - O **mapa é un esquema non xeorreferenciado**: as posicións en `js/data.js` (`places[].x/y`) son orientativas. Cando haxa coordenadas, poñelas no campo `coords` e/ou substituír o SVG por un mapa real (Leaflet/MapLibre + teselas do IGN/PNOA). A lista accesible xa recolle toda a información.
 - A **cartografía de zonas húmidas** (shapefile `InventarioZonasHumidas`) do cartafol non se usou directamente: o mapa de turbeiras pode xerarse dela.
 

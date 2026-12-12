@@ -326,6 +326,8 @@ main, .nav__links { transition: opacity .25s; }
 .work .ico { width: 44px; height: 44px; margin-bottom: 18px; }
 .work h3 { font-size: 1.3rem; }
 .work p { color: var(--ink-soft); font-size: .98rem; margin: 0; }
+.work p.work__link { margin-top: 10px; font-size: .9rem; }
+.work__link a { color: var(--accent-ink); position: relative; z-index: 2; }
 .work .cat { display: inline-block; margin-top: 16px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
 .ico { fill: none; stroke: var(--green-deep); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 

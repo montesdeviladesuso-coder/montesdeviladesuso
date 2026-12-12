@@ -220,7 +220,9 @@
     grid.innerHTML = list.map(function (w, i) {
       return '<article class="work' + (anim ? ' enter' : '') + '" style="--i:' + i + '">' +
         '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">' + D.icons[w.c] + '</svg>' +
-        '<h3>' + esc(L(w.t)) + '</h3><p>' + esc(L(w.d)) + '</p><span class="cat">' + esc(catName(w.c)) + '</span></article>';
+        '<h3>' + esc(L(w.t)) + '</h3><p>' + esc(L(w.d)) + '</p>' +
+        (w.u ? '<p class="work__link"><a class="link" href="' + esc(w.u) + '" target="_blank" rel="noopener">' + esc(L(w.ul)) + ' ↗</a></p>' : '') +
+        '<span class="cat">' + esc(catName(w.c)) + '</span></article>';
     }).join('');
   }
   function initFilter() {
