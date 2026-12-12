@@ -15,7 +15,8 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=20261212j">
+<link rel="preload" as="image" href="img/logo-320.webp">
+<link rel="stylesheet" href="css/styles.css?v=20261212k">
 <!-- Marca de "JS activo" + decisión da intro antes do primeiro pintado (evita parpadeo) -->
 <script>
   (function () {
@@ -53,11 +54,10 @@
     <rect width="800" height="600" filter="url(#fogB)"/>
   </svg>
   <div class="intro__mark">
-    <svg class="rings" viewBox="0 0 200 200" width="132" height="132">
-      <path pathLength="1" d="M100 22c44 1 79 32 78 77 0 46-35 80-79 79-44-1-77-34-77-79 1-44 34-78 78-77z"/>
-      <path pathLength="1" d="M101 46c30 0 54 24 53 55-1 29-25 51-55 51-29-1-52-24-51-53 1-30 24-53 53-53z"/>
-      <path pathLength="1" d="M99 72c16 0 29 12 29 28 0 16-13 29-29 28-15 0-27-13-26-28 0-16 11-28 26-28z"/>
-    </svg>
+    <div class="intro__logo">
+      <svg class="rings" viewBox="0 0 200 200" width="160" height="160"><path pathLength="1" d="M100 4c53 0 96 43 96 96s-43 96-96 96S4 153 4 100 47 4 100 4z"/></svg>
+      <img src="img/logo-320.webp" width="136" height="136" alt="">
+    </div>
     <p class="intro__name">Montes de Viladesuso</p>
   </div>
   <svg class="intro__path" viewBox="0 0 1000 40" preserveAspectRatio="none"><path pathLength="1" d="M0 28 C 200 8, 320 36, 500 20 S 820 6, 1000 22"/></svg>
@@ -537,9 +537,9 @@
 
 <svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
 
-<script src="js/config.js?v=20261212j"></script>
-<script src="js/data.js?v=20261212j"></script>
+<script src="js/config.js?v=20261212k"></script>
+<script src="js/data.js?v=20261212k"></script>
 <script src="js/i18n.js"></script>
-<script src="js/main.js?v=20261212j"></script>
+<script src="js/main.js?v=20261212k"></script>
 </body>
 </html>
