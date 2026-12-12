@@ -24,7 +24,7 @@ window.MV_DATA = (function () {
     { y: '2017', t: T('Formación Senlleira no Catálogo galego de árbores senlleiras.', 'Formación Singular en el Catálogo gallego de árboles singulares.', 'Listed as a “Singular Formation” in the Galician catalogue of notable trees.') },
     { y: '2020–29', k: 'key', t: T('Plan de ordenación vixente: catro cuarteis.', 'Plan de ordenación vigente: cuatro cuarteles.', 'Current management plan: four management units.') },
     { y: '2021', t: T('Fin do convenio-consorcio forestal: xestión plena da comunidade.', 'Fin del convenio-consorcio forestal: gestión plena de la comunidad.', 'End of the state forestry agreement: full community management.') },
-    { y: '2023', k: 'tbc', t: T('Certificación forestal PEFC/FSC en grupo.', 'Certificación forestal PEFC/FSC en grupo.', 'Group PEFC/FSC forest certification.') },
+    { y: '2022', t: T('Certificación forestal PEFC en grupo: o monte entra no certificado o 1 de abril.', 'Certificación forestal PEFC en grupo: el monte entra en el certificado el 1 de abril.', 'Group PEFC forest certification: the forest joins the certificate on 1 April.') },
     { y: '2025', t: T('Convenio de custodia do territorio.', 'Convenio de custodia del territorio.', 'Land stewardship agreement.') }
   ];
 
@@ -77,7 +77,7 @@ window.MV_DATA = (function () {
       d: T('Xestión forestal sostible certificada PEFC en grupo (certificado GFA-PEFC-FM/COC-500456, licenza PEFC/14-22-00032), válido ata o 28/01/2029. Monte «Viladesuso»: 503,91 ha, alta o 01/04/2022. Entidade solicitante: Garural S.L.U.; certificadora: GFA Certification GmbH.',
            'Gestión forestal sostenible certificada PEFC en grupo (certificado GFA-PEFC-FM/COC-500456, licencia PEFC/14-22-00032), válido hasta el 28/01/2029. Monte «Viladesuso»: 503,91 ha, alta el 01/04/2022. Entidad solicitante: Garural S.L.U.; certificadora: GFA Certification GmbH.',
            'PEFC group-certified sustainable forest management (certificate GFA-PEFC-FM/COC-500456, licence PEFC/14-22-00032), valid until 28/01/2029. “Viladesuso” forest: 503.91 ha, registered on 01/04/2022. Applicant: Garural S.L.U.; certification body: GFA Certification GmbH.'),
-      u: 'docs/PEFC-superficie-certificada-Viladesuso.pdf', ul: T('Informe PEFC (PDF, 12/12/2026)', 'Informe PEFC (PDF, 12/12/2026)', 'PEFC report (PDF, 12/12/2026)'),
+      u: 'https://drive.google.com/file/d/16z3JnoS7aNcRr3DxE-j7ZmTLp47pP9pQ/view?usp=sharing', ul: T('Informe PEFC (PDF, 12/12/2026)', 'Informe PEFC (PDF, 12/12/2026)', 'PEFC report (PDF, 12/12/2026)'),
       u2: 'https://buscador-montes.pefc.es/', ul2: T('Buscador PEFC', 'Buscador PEFC', 'PEFC finder') },
     { c: 'educacion', t: T('Centro Cultural de Viladesuso', 'Centro Cultural de Viladesuso', 'Viladesuso Cultural Centre'), d: T('Un espazo para a veciñanza: asembleas, actividades e memoria da parroquia.', 'Un espacio para el vecindario: asambleas, actividades y memoria de la parroquia.', 'A space for neighbours: assemblies, activities and parish memory.') },
     { c: 'educacion', t: T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'), d: T('{{descricion_festival}}', '{{descricion_festival}}', '{{descricion_festival}}') },
