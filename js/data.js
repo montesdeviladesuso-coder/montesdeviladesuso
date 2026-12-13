@@ -111,7 +111,7 @@ window.MV_DATA = (function () {
   ];
   /* Rutas: percorridos esquemáticos entre puntos (ids) */
   var routes = [
-    { id: 'r1', slug: 'sobreiras-do-faro', img: 'g-sobreiras.webp', via: ['aldea', 'cabezo', 'miradores', 'sobreiras'], c: '#5E9E7E',
+    { id: 'r1', slug: 'sobreiras-do-faro', img: 'r-sobreiras.webp', via: ['aldea', 'cabezo', 'miradores', 'sobreiras'], c: '#5E9E7E',
       n: T('Ruta Sobreiras do Faro', 'Ruta Sobreiras do Faro', 'Sobreiras do Faro trail'), s: T('Dende a aldea', 'Desde la aldea', 'From the village'),
       i: T('Saímos da aldea e subimos ao monte a pé, como se fixo sempre, ata o sobreiral do Faro: o bosque de carácter mediterráneo máis occidental de Europa, no canón do río Broi.', 'Salimos de la aldea y subimos al monte a pie, como se hizo siempre, hasta el alcornocal del Faro: el bosque de carácter mediterráneo más occidental de Europa, en el cañón del río Broi.', 'We leave the village and climb the hill on foot, as people always have, to the Faro cork oak wood: Europe’s westernmost Mediterranean-type forest, in the Broi river gorge.'),
       see: [0, 5, 11] },
