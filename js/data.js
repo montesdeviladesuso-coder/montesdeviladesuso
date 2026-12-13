@@ -11,8 +11,8 @@ window.MV_DATA = (function () {
   /* ---------- Liña do tempo ("aneis de crecemento") ----------
      key: fito principal · fire: lume · tbc: data por confirmar   */
   var timeline = [
-    { y: '1983', k: 'key', t: T('Declaración como Monte Veciñal en Man Común (Xurado Provincial de Montes, 28 de xaneiro).', 'Declaración como Monte Vecinal en Mano Común (Jurado Provincial de Montes, 28 de enero).', 'Declared a Community-Owned Commons Forest (Provincial Forest Jury, 28 January).'),
-      u: 'https://drive.google.com/file/d/1EUQMP3ALSvSxjLCB6d0piEppgQ_I1YPe/view?usp=sharing', ul: T('Ver a declaración (PDF)', 'Ver la declaración (PDF)', 'See the declaration (PDF, in Galician/Spanish)') },
+    { y: '1983', k: 'key', t: T('Declarado Monte Veciñal en Man Común.', 'Declarado Monte Vecinal en Mano Común.', 'Declared a Community-Owned Commons Forest.'),
+      u: 'https://drive.google.com/file/d/1EUQMP3ALSvSxjLCB6d0piEppgQ_I1YPe/view?usp=sharing', ul: T('Declaración (PDF)', 'Declaración (PDF)', 'Declaration (PDF)') },
     { y: '1984', k: 'key', t: T('Primeira xunta reitora, asemblearia, con 39 comuneiros.', 'Primera junta rectora, asamblearia, con 39 comuneros.', 'First governing board, chosen in assembly, with 39 commoners.') },
     { y: '1988–89', t: T('Construción do refuxio da Fonte do Toxo.', 'Construcción del refugio de la Fonte do Toxo.', 'Fonte do Toxo shelter built.') },
     { y: '1996', t: T('Edición de material didáctico sobre o monte.', 'Edición de material didáctico sobre el monte.', 'Educational materials about the forest published.') },
