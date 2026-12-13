@@ -452,6 +452,10 @@ main, .nav__links { transition: opacity .25s; }
 .doc:hover { border-color: var(--green); transform: translateX(4px); }
 .doc small { color: var(--ink-soft); font-weight: 700; font-size: .75rem; }
 
+.com-fig { margin: clamp(32px, 5vw, 56px) auto clamp(36px, 5vw, 64px); max-width: 760px; text-align: center; }
+.com-fig img { display: block; width: 100%; height: auto; border-radius: var(--r-l); background: #fff; box-shadow: var(--shadow); }
+.com-fig figcaption { margin-top: 14px; font-size: .95rem; color: var(--ink-soft); }
+
 /* IRDI · índice de risco diario de incendios (Xunta) */
 .irdi { --lv: #CFE0EA; margin: 14px 0 16px; }
 .irdi--baixo { --lv: #A9CBE8; } .irdi--moderado { --lv: #A8D5B5; } .irdi--alto { --lv: #F1DC86; } .irdi--moi-alto { --lv: #F2B98A; } .irdi--extremo { --lv: #E99A9A; }
