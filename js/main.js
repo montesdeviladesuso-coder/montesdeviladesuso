@@ -410,7 +410,8 @@
   }
   function renderTimeline() {
     $('#timeline').innerHTML = D.timeline.map(function (t) {
-      return '<li class="tl ' + (t.k || '') + '"><b>' + t.y + '</b><span>' + esc(L(t.t)) + '</span></li>';
+      return '<li class="tl ' + (t.k || '') + '"><b>' + t.y + '</b><span>' + esc(L(t.t)) + '</span>' +
+        (t.u ? '<a class="link tl__link" href="' + esc(t.u) + '" target="_blank" rel="noopener">' + esc(L(t.ul)) + ' ↗</a>' : '') + '</li>';
     }).join('');
   }
   function renderStack(id, legendId, rows) {
