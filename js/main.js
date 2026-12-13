@@ -24,6 +24,8 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var clamp = function (v, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a || 0, v)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // Imaxes: nome sen extensión = ilustración .svg; con extensión (p. ex. .webp) = fotografía
+  var imgFile = function (n) { return /\.[a-z0-9]+$/i.test(n) ? n : n + '.svg'; };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
@@ -348,7 +350,7 @@
     tr_.innerHTML = D.gallery.map(function (g, i) {
       var name = L(g.n), more = L(g.m);
       return '<figure class="gcard" data-i="' + i + '">' +
-        '<img src="img/' + g.img + '.svg" alt="" loading="lazy" width="900" height="1100">' +
+        '<img src="img/' + imgFile(g.img) + '" alt="" loading="lazy" width="900" height="1100">' +
         '<span class="gcard__badge">' + esc(L(g.b)) + '</span>' +
         '<figcaption class="gcard__panel"><h3>' + esc(name) + '</h3>' + (L(g.sci) ? '<span class="sci">' + esc(L(g.sci)) + '</span>' : '') +
         '<p>' + esc(L(g.d)) + '</p><div class="gcard__more" id="gm-' + i + '"><p>' + esc(more) + '</p></div>' +
