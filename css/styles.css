@@ -185,7 +185,7 @@ main, .nav__links { transition: opacity .25s; }
   transition: background .4s, border-color .4s, backdrop-filter .4s;
 }
 .nav.glass { background: rgba(245, 249, 246, .75); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom-color: rgba(31, 59, 51, .08); }
-.nav__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--f-display); font-size: 1.1rem; white-space: nowrap; }
+.nav__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--f-display); font-size: 1.3rem; white-space: nowrap; }
 /* Cabeceira: logo grande arriba, reducido ao baixar */
 .nav { transition: background .4s, border-color .4s, backdrop-filter .4s, height .45s var(--ease); }
 .nav:not(.glass) { height: 92px; }
@@ -538,7 +538,7 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 }
 @media (max-width: 560px) {
   .essentials, .work-grid, .route-grid, .stats { grid-template-columns: 1fr; }
-  .nav__brand span { font-size: .95rem; }
+  .nav__brand span { font-size: 1.1rem; }
   .filter { width: 100%; }
 }
 
