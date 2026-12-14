@@ -176,7 +176,7 @@
 
   /* ---------- 2b. Patrimonio social (social/<slug>.html) ---------- */
   var SOCIAL = [
-    { id: 'centro-cultural-de-viladesuso', img: null, ph: 'photo',
+    { id: 'centro-cultural-de-viladesuso', img: 's-centro-cultural.webp', ph: 'photo',
       n: T('Centro Cultural de Viladesuso', 'Centro Cultural de Viladesuso', 'Viladesuso Cultural Centre'),
       s: T('Casa común da parroquia', 'Casa común de la parroquia', 'The parish’s shared home'),
       card: T('Asembleas, cultura, festas, formación e a Casa do Maior.', 'Asambleas, cultura, fiestas, formación y la Casa do Maior.', 'Assemblies, culture, celebrations, courses and the Casa do Maior.'),
