@@ -24,9 +24,9 @@
 
   /* ---------- 1. Textos de interface ---------- */
   var UI = {
-    gl: { crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
-    es: { crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
-    en: { crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
+    gl: { galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber máis', close: 'Pechar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
+    es: { galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber más', close: 'Cerrar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
+    en: { galT: 'Gallery', vidT: 'Video', linksT: 'Find out more', close: 'Close', enlarge: 'Enlarge photo', crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
   };
   var u = function (k) { return (UI[lang] || UI.gl)[k]; };
 
@@ -92,7 +92,18 @@
               T('A existencia destes exemplares, o abandono dos usos tradicionais, a escasa intervención humana e o paso do tempo deron orixe a unha formación natural cun marcado e excepcional carácter mediterráneo.',
                 'La existencia de estos ejemplares, el abandono de los usos tradicionales, la escasa intervención humana y el paso del tiempo dieron origen a una formación natural de marcado y excepcional carácter mediterráneo.',
                 'Those surviving trees, the end of traditional uses, little human intervention and the passage of time gave rise to a natural formation of marked and exceptional Mediterranean character.')] }
-      ] },
+      ],
+      gal: [
+        ['es-bosque', 800, 530, T('O interior do sobreiral', 'El interior del alcornocal', 'Inside the cork-oak wood')],
+        ['es-tronco', 600, 800, T('Tronco dunha sobreira cuberto de musgo', 'Tronco de un alcornoque cubierto de musgo', 'Moss-covered cork-oak trunk')],
+        ['es-solpor', 600, 800, T('Unha sobreira na ladeira do monte', 'Un alcornoque en la ladera del monte', 'A cork oak on the hillside')],
+        ['es-xilbarbeira', 800, 600, T('Xilbarbeira (Ruscus aculeatus) no sotobosque', 'Rusco (Ruscus aculeatus) en el sotobosque', 'Butcher’s broom (Ruscus aculeatus) in the understorey')],
+        ['es-torbisco', 600, 800, T('Torbisco (Daphne gnidium)', 'Torvisco (Daphne gnidium)', 'Flax-leaved daphne (Daphne gnidium)')],
+        ['es-sinais', 800, 600, T('Sinais da ruta: Sobreiras do Faro e O Sobral', 'Señales de la ruta: Sobreiras do Faro y O Sobral', 'Trail signs: Sobreiras do Faro and O Sobral')]
+      ],
+      video: { id: 'OKi-RBmsoZY', t: T('As Sobreiras do Faro', 'Las Sobreiras do Faro', 'The Sobreiras do Faro') },
+      links: [[T('Ruta Máxica de Oia (Concello de Oia)', 'Ruta Mágica de Oia (Concello de Oia)', 'Ruta Máxica de Oia (Oia Council)'), 'https://guia.concellodeoia.es/es/ruta-magica-de-oia']]
+    },
     { id: 'habitats-de-interese-comunitario', img: 'g-uceiras.webp', soon: false,
       n: T('Hábitats naturais de interese comunitario', 'Hábitats naturales de interés comunitario', 'Natural habitats of Community interest'),
       s: T('Directiva Hábitats da Unión Europea', 'Directiva Hábitats de la Unión Europea', 'EU Habitats Directive'),
@@ -314,6 +325,49 @@
       '</div></section>';
   }
 
+  function galHtml(g) {
+    return '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal">' +
+      g.map(function (x, i) {
+        return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + '"><a href="../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
+          '<img src="../img/' + x[0] + '.webp" alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
+      }).join('') + '</div></div></section>';
+  }
+  function vidHtml(v) {
+    return '<section class="section section--alt"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('vidT')) + '</h2>' +
+      '<div class="e-video" data-reveal><iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '" title="' + esc(L(v.t)) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
+      '<p class="e-links" data-reveal><a class="link" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">YouTube ↗</a></p></div></section>';
+  }
+  function linksHtml(l) {
+    return '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('linksT')) + '</h2><p class="e-links e-links--big" data-reveal>' +
+      l.map(function (x) { return '<a class="btn btn--small" href="' + x[1] + '" target="_blank" rel="noopener">' + esc(L(x[0])) + ' <span class="arrow-i" aria-hidden="true">↗</span></a>'; }).join(' ') + '</p></div></section>';
+  }
+  /* Visor de fotos (dialog nativo) */
+  var lb = null, lbI = 0;
+  function lbShow(i) {
+    var g = page.gal; lbI = (i + g.length) % g.length; var x = g[lbI];
+    lb.querySelector('img').src = '../img/' + x[0] + '-xl.webp'; lb.querySelector('img').alt = L(x[3]);
+    lb.querySelector('figcaption').textContent = L(x[3]) + '  ·  ' + (lbI + 1) + ' / ' + g.length;
+  }
+  function lbOpen(i) {
+    if (!lb) {
+      lb = document.createElement('dialog'); lb.className = 'e-lb';
+      lb.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button class="e-lb__x" type="button">×</button><button class="e-lb__p" type="button" aria-label="‹">‹</button><button class="e-lb__n" type="button" aria-label="›">›</button>';
+      document.body.appendChild(lb);
+      lb.querySelector('.e-lb__x').onclick = function () { lb.close(); };
+      lb.querySelector('.e-lb__p').onclick = function () { lbShow(lbI - 1); };
+      lb.querySelector('.e-lb__n').onclick = function () { lbShow(lbI + 1); };
+      lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+      lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') lbShow(lbI - 1); if (e.key === 'ArrowRight') lbShow(lbI + 1); });
+    }
+    lb.querySelector('.e-lb__x').setAttribute('aria-label', u('close'));
+    lbShow(i); lb.showModal();
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-lb]');
+    if (!a || !lb && typeof HTMLDialogElement !== 'function') return;
+    e.preventDefault(); lbOpen(+a.dataset.lb);
+  });
+
   function render() {
     root.lang = lang;
     var p = isHub ? HUB : page;
@@ -337,6 +391,9 @@
         out += '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('habList')) + '</h2><div class="e-habs">' + page.hab.map(habHtml).join('') + '</div>' +
           '<p class="e-outro" data-reveal>' + esc(L(page.outro)) + '</p></div></section>';
       }
+      if (page.gal) out += galHtml(page.gal);
+      if (page.video) out += vidHtml(page.video);
+      if (page.links) out += linksHtml(page.links);
       if (page.map && MAP) out += mapHtml();
       out += '<section class="section' + (page.map ? '' : ' section--alt') + '"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('others')) + '</h2>' +
         cards(PAGES.filter(function (x) { return x.id !== page.id; })) + '</div></section>';

@@ -687,3 +687,24 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 @media (max-width: 860px) { .e-prose { grid-template-columns: minmax(0, 1fr); } .e-ficha { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .footer__grid > * { min-width: 0; } .footer__grid a { overflow-wrap: anywhere; }
 .pat-esp { margin-top: 14px; margin-right: 8px; gap: 8px; } .pat-esp:hover .arrow-i { transform: translateX(5px); }
+
+/* Espazos: galería, vídeo e visor */
+.e-gal { columns: 3 280px; column-gap: 18px; }
+.e-gal__it { break-inside: avoid; margin: 0 0 18px; }
+.e-gal__it a { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px -18px rgba(30, 60, 50, .45); }
+.e-gal__it img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.e-gal__it a:hover img { transform: scale(1.04); }
+.e-gal__it figcaption { font-size: .86rem; color: var(--ink-soft, #5d6f67); margin-top: 8px; padding: 0 4px; }
+.e-video { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(30, 60, 50, .5); background: #1f3832; max-width: 960px; }
+.e-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.e-links--big .btn { margin: 4px 8px 4px 0; }
+.e-lb { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.e-lb::backdrop { background: rgba(18, 34, 30, .88); backdrop-filter: blur(4px); }
+.e-lb figure { margin: 0; }
+.e-lb img { display: block; max-width: 92vw; max-height: 84vh; width: auto; height: auto; border-radius: 14px; }
+.e-lb figcaption { color: #eef4f0; text-align: center; margin-top: 10px; font-size: .92rem; white-space: pre-wrap; }
+.e-lb button { position: fixed; border: 0; background: rgba(255, 255, 255, .14); color: #fff; width: 46px; height: 46px; border-radius: 50%; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.e-lb button:hover, .e-lb button:focus-visible { background: rgba(255, 255, 255, .3); }
+.e-lb__x { top: 16px; right: 16px; }
+.e-lb__p { left: 16px; top: 50%; transform: translateY(-50%); }
+.e-lb__n { right: 16px; top: 50%; transform: translateY(-50%); }
