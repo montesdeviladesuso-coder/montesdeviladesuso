@@ -102,7 +102,7 @@
         ['es-sinais', 800, 600, T('Sinais da ruta: Sobreiras do Faro e O Sobral', 'Señales de la ruta: Sobreiras do Faro y O Sobral', 'Trail signs: Sobreiras do Faro and O Sobral')]
       ],
       video: { id: 'OKi-RBmsoZY', t: T('As Sobreiras do Faro', 'Las Sobreiras do Faro', 'The Sobreiras do Faro') },
-      links: [[T('Ruta Máxica de Oia (Concello de Oia)', 'Ruta Mágica de Oia (Concello de Oia)', 'Ruta Máxica de Oia (Oia Council)'), 'https://guia.concellodeoia.es/es/ruta-magica-de-oia']]
+      links: [[T('Ruta Máxica de Oia (Concello de Oia)', 'Ruta Mágica de Oia (Concello de Oia)', 'Ruta Máxica de Oia (Oia Council)'), T('https://guia.concellodeoia.es/gl/ruta-maxica-de-oia/', 'https://guia.concellodeoia.es/es/ruta-magica-de-oia', 'https://guia.concellodeoia.es/gl/ruta-maxica-de-oia/')]]
     },
     { id: 'habitats-de-interese-comunitario', img: 'g-uceiras.webp', soon: false,
       n: T('Hábitats naturais de interese comunitario', 'Hábitats naturales de interés comunitario', 'Natural habitats of Community interest'),
@@ -339,7 +339,7 @@
   }
   function linksHtml(l) {
     return '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('linksT')) + '</h2><p class="e-links e-links--big" data-reveal>' +
-      l.map(function (x) { return '<a class="btn btn--small" href="' + x[1] + '" target="_blank" rel="noopener">' + esc(L(x[0])) + ' <span class="arrow-i" aria-hidden="true">↗</span></a>'; }).join(' ') + '</p></div></section>';
+      l.map(function (x) { return '<a class="btn btn--small" href="' + esc(L(x[1])) + '" target="_blank" rel="noopener">' + esc(L(x[0])) + ' <span class="arrow-i" aria-hidden="true">↗</span></a>'; }).join(' ') + '</p></div></section>';
   }
   /* Visor de fotos (dialog nativo) */
   var lb = null, lbI = 0;
