@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Xera espazos/<slug>.html (Patrimonio natural · Espazos naturais de alto valor).
+"""Xera espazos/<slug>.html (Patrimonio natural · Espazos naturais de alto valor)
+e social/<slug>.html (Patrimonio social).
 O contido está en js/espazos.js; aquí só se crean as páxinas.
 Uso: python3 tools/xerar-espazos.py   (dende o cartafol montesdeviladesuso/)"""
 import pathlib
@@ -12,9 +13,16 @@ PAGES = [
     ('habitats-de-interese-comunitario', 'Hábitats naturais de interese comunitario', 'Hábitats da Directiva Hábitats no monte de Viladesuso: 9330, 9230, 8230, 4030, 4020* e 7110*.'),
     ('as-burras', 'As burras', 'Espazos naturais de alto valor do monte veciñal de Viladesuso.'),
 ]
-(base / 'espazos').mkdir(exist_ok=True)
-for pid, name, desc in PAGES:
-    out = (tpl.replace('{ID}', pid).replace('{SLUG}', pid).replace('{NAME}', name)
-              .replace('{DESC}', desc.replace('"', '&quot;')))
-    (base / 'espazos' / f'{pid}.html').write_text(out, encoding='utf-8')
-    print('espazos/' + pid + '.html')
+SOCIAL = [
+    ('index', 'Patrimonio social', 'Centro Cultural, área de lecer O Cabezo e presa de regadío dos Preáns: o patrimonio social construído pola Comunidade de Montes de Viladesuso.'),
+    ('centro-cultural-de-viladesuso', 'Centro Cultural de Viladesuso', 'Equipamento polivalente da parroquia construído pola Comunidade de Montes dende arredor de 2000; acolle a Casa do Maior de Viladesuso.'),
+    ('area-de-lecer-o-cabezo', 'Área de lecer O Cabezo', 'Antigo vertedoiro recuperado pola Comunidade de Montes como zona de lecer de arredor de 1.500 m².'),
+    ('presa-de-regadio-dos-preans', 'Presa de regadío dos Preáns', 'Infraestrutura hidráulica construída pola Comunidade de Montes nos anos 90 para o regadío das terras agrícolas.'),
+]
+for folder, sec, lst in (('espazos', 'natural', PAGES), ('social', 'social', SOCIAL)):
+    (base / folder).mkdir(exist_ok=True)
+    for pid, name, desc in lst:
+        out = (tpl.replace('{ID}', pid).replace('{SLUG}', pid).replace('{DIR}', folder).replace('{SEC}', sec)
+                  .replace('{NAME}', name).replace('{DESC}', desc.replace('"', '&quot;')))
+        (base / folder / f'{pid}.html').write_text(out, encoding='utf-8')
+        print(folder + '/' + pid + '.html')

@@ -137,3 +137,7 @@ Landings en `espazos/` (índice + Humidal da Groba, Sobreiras do Faro, Hábitats
 - O contido (gl/es/en) está en `js/espazos.js`; as páxinas xéranse con `python3 tools/xerar-espazos.py` a partir de `tools/espazo.template.html`.
 - O mapa do humidal sae do Inventario de zonas húmidas de Galicia (shapefile da Xunta): elemento «Vila de Suso», IZHG 114041.01, 2,36 ha. O polígono está en `data/humidal-vila-de-suso.geojson` (WGS84) e debuxado en SVG (ETRS89 / UTM 29N).
 - Pendentes: `{{texto_humidal_da_groba}}` e `{{texto_as_burras}}` (sen texto no documento de apartados).
+
+## Patrimonio social
+
+Landings en `social/` (Centro Cultural de Viladesuso, Área de lecer O Cabezo, Presa de regadío dos Preáns). O contido está en `js/espazos.js` (bloque `SOCIAL`, activado con `data-seccion="social"`). As páxinas xéranse co mesmo `python3 tools/xerar-espazos.py`.

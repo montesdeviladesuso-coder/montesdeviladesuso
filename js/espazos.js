@@ -24,9 +24,9 @@
 
   /* ---------- 1. Textos de interface ---------- */
   var UI = {
-    gl: { crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
-    es: { crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
-    en: { crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
+    gl: { crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
+    es: { crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
+    en: { crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
   };
   var u = function (k) { return (UI[lang] || UI.gl)[k]; };
 
@@ -163,6 +163,100 @@
     i: T('Humidais, bosques e hábitats de interese comunitario do monte veciñal de Viladesuso: o que coidamos e por que é valioso.', 'Humedales, bosques y hábitats de interés comunitario del monte vecinal de Viladesuso: lo que cuidamos y por qué es valioso.', 'Wetlands, woodlands and habitats of Community interest in the Viladesuso community forest: what we look after, and why it matters.'),
     img: 'monte-1200.webp' };
 
+  /* ---------- 2b. Patrimonio social (social/<slug>.html) ---------- */
+  var SOCIAL = [
+    { id: 'centro-cultural-de-viladesuso', img: null, ph: 'photo',
+      n: T('Centro Cultural de Viladesuso', 'Centro Cultural de Viladesuso', 'Viladesuso Cultural Centre'),
+      s: T('Casa común da parroquia', 'Casa común de la parroquia', 'The parish’s shared home'),
+      card: T('Asembleas, cultura, festas, formación e a Casa do Maior.', 'Asambleas, cultura, fiestas, formación y la Casa do Maior.', 'Assemblies, culture, celebrations, courses and the Casa do Maior.'),
+      i: T('O Centro Cultural de Viladesuso é unha das principais infraestruturas de carácter social e comunitario da parroquia.',
+           'El Centro Cultural de Viladesuso es una de las principales infraestructuras de carácter social y comunitario de la parroquia.',
+           'The Viladesuso Cultural Centre is one of the parish’s main social and community facilities.'),
+      facts: [
+        [T('Construción', 'Construcción', 'Built'), T('dende arredor de 2000', 'desde alrededor de 2000', 'from around 2000')],
+        [T('Iniciativa', 'Iniciativa', 'Initiative'), T('Comunidade de Montes', 'Comunidad de Montes', 'Community forest')],
+        [T('Tipo', 'Tipo', 'Type'), T('Equipamento polivalente', 'Equipamiento polivalente', 'Multi-purpose facility')],
+        [T('Acolle', 'Acoge', 'Houses'), 'Casa do Maior de Viladesuso']
+      ],
+      body: [
+        { h: T('Un espazo de referencia', 'Un espacio de referencia', 'A place for everyone'),
+          p: [T('A súa construción comezou arredor do ano 2000, por iniciativa da Comunidade de Montes, coa finalidade de crear un espazo de referencia ao servizo da veciñanza e das diferentes entidades e colectivos parroquiais.',
+                'Su construcción comenzó alrededor del año 2000, por iniciativa de la Comunidad de Montes, con la finalidad de crear un espacio de referencia al servicio del vecindario y de las diferentes entidades y colectivos parroquiales.',
+                'Building began around 2000, on the initiative of the community forest, to create a reference space serving local residents and the parish’s various groups and associations.')] },
+        { h: T('Moitos usos baixo un mesmo teito', 'Muchos usos bajo un mismo techo', 'Many uses under one roof'),
+          p: [T('Dende a súa posta en funcionamento, o edificio foi adquirindo diferentes usos, converténdose nun equipamento polivalente destinado ao desenvolvemento da vida social, cultural e asociativa da parroquia. Entre as súas funcións destaca a celebración das asembleas e reunións das distintas entidades parroquiais, así como a organización de actos culturais, celebracións festivas e outras actividades de interese colectivo.',
+                'Desde su puesta en funcionamiento, el edificio fue adquiriendo diferentes usos, convirtiéndose en un equipamiento polivalente destinado al desarrollo de la vida social, cultural y asociativa de la parroquia. Entre sus funciones destaca la celebración de las asambleas y reuniones de las distintas entidades parroquiales, así como la organización de actos culturales, celebraciones festivas y otras actividades de interés colectivo.',
+                'Since it opened, the building has taken on many uses, becoming a multi-purpose facility for the parish’s social, cultural and community life. It hosts the assemblies and meetings of the parish’s organisations, as well as cultural events, celebrations and other activities of shared interest.'),
+              T('Ademais, as instalacións acollen actividades físico-deportivas e de promoción da saúde, como as clases de pilates, así como diferentes accións formativas e cursos de diversa índole, contribuíndo á aprendizaxe, á participación e ao envellecemento activo da poboación.',
+                'Además, las instalaciones acogen actividades físico-deportivas y de promoción de la salud, como las clases de pilates, así como diferentes acciones formativas y cursos de diversa índole, contribuyendo al aprendizaje, la participación y el envejecimiento activo de la población.',
+                'Its rooms also host exercise and health activities such as pilates classes, and all kinds of training and courses, supporting learning, participation and active ageing.')] },
+        { h: T('A Casa do Maior', 'La Casa do Maior', 'The Casa do Maior'),
+          p: [T('Na actualidade, o Centro Cultural alberga tamén a Casa do Maior de Viladesuso, incorporando así unha nova función de carácter asistencial e social, orientada á atención e ao acompañamento das persoas maiores da parroquia.',
+                'En la actualidad, el Centro Cultural alberga también la Casa do Maior de Viladesuso, incorporando así una nueva función de carácter asistencial y social, orientada a la atención y el acompañamiento de las personas mayores de la parroquia.',
+                'Today the Cultural Centre is also home to the Casa do Maior de Viladesuso, adding a new care and social role focused on looking after and accompanying the parish’s older residents.')] },
+        { h: T('Convivencia e participación', 'Convivencia y participación', 'Community and participation'),
+          p: [T('Ao longo dos anos, o Centro Cultural consolidouse como un espazo fundamental para a convivencia, a participación cidadá e a dinamización social de Viladesuso. A súa versatilidade e diversidade de usos poñen de manifesto a importancia de contar con infraestruturas comunitarias que dean resposta ás necesidades da poboación e contribúan á mellora da súa calidade de vida.',
+                'A lo largo de los años, el Centro Cultural se ha consolidado como un espacio fundamental para la convivencia, la participación ciudadana y la dinamización social de Viladesuso. Su versatilidad y diversidad de usos ponen de manifiesto la importancia de contar con infraestructuras comunitarias que respondan a las necesidades de la población y contribuyan a mejorar su calidad de vida.',
+                'Over the years the Cultural Centre has become essential to community life, civic participation and social activity in Viladesuso. Its versatility shows how much shared facilities matter in meeting people’s needs and improving their quality of life.')] }
+      ] },
+    { id: 'area-de-lecer-o-cabezo', img: 'g-cabezo.svg', ph: 'photo',
+      n: T('Área de lecer O Cabezo', 'Área recreativa O Cabezo', 'O Cabezo leisure area'),
+      s: T('Dun vertedoiro a un lugar de encontro', 'De un vertedero a un lugar de encuentro', 'From rubbish tip to meeting place'),
+      card: T('Un antigo vertedoiro convertido en zona de lecer e festa da veciñanza.', 'Un antiguo vertedero convertido en zona de recreo y fiesta del vecindario.', 'A former tip turned into a place for leisure and local celebrations.'),
+      i: T('A área de lecer O Cabezo é o resultado dunha iniciativa impulsada pola Comunidade de Montes, que decidiu recuperar e poñer en valor un dos antigos vertedoiros existentes na parroquia.',
+           'El área recreativa O Cabezo es el resultado de una iniciativa impulsada por la Comunidad de Montes, que decidió recuperar y poner en valor uno de los antiguos vertederos existentes en la parroquia.',
+           'O Cabezo leisure area is the result of an initiative by the community forest, which decided to reclaim and give new value to one of the parish’s old rubbish tips.'),
+      facts: [
+        [T('Superficie', 'Superficie', 'Area'), T('≈ 1.500 m²', '≈ 1.500 m²', '≈ 1,500 m²')],
+        [T('Orixe', 'Origen', 'Origin'), T('Antigo vertedoiro recuperado', 'Antiguo vertedero recuperado', 'Reclaimed former tip')],
+        [T('Equipamento', 'Equipamiento', 'Facilities'), T('Mesas de pedra, bancos, fonte e churrasqueiro', 'Mesas de piedra, bancos, fuente y parrilla', 'Stone tables, benches, fountain and barbecue')],
+        [T('Festas', 'Fiestas', 'Celebrations'), T('San Xoán e eventos das asociacións', 'San Juan y eventos de las asociaciones', 'Saint John’s Eve and local association events')]
+      ],
+      body: [
+        { h: T('Unha segunda vida', 'Una segunda vida', 'A second life'),
+          p: [T('A Comunidade transformou un espazo degradado e sen uso nunha zona de lecer e convivencia veciñal. Esta actuación permitiu darlle unha segunda vida a un terreo baldío, converténdoo nun espazo público destinado ao desfrute da veciñanza e á celebración de actividades sociais e culturais.',
+                'La Comunidad transformó un espacio degradado y sin uso en una zona de recreo y convivencia vecinal. Esta actuación permitió dar una segunda vida a un terreno baldío, convirtiéndolo en un espacio público destinado al disfrute del vecindario y a la celebración de actividades sociales y culturales.',
+                'The community turned a degraded, unused site into a place for leisure and neighbourly life. The project gave waste ground a second life as a public space for residents to enjoy and for social and cultural activities.')] },
+        { h: T('Para estar ao aire libre', 'Para estar al aire libre', 'Made for the outdoors'),
+          p: [T('O espazo conta cunha superficie aproximada de 1.500 m² e está acondicionado con diferentes elementos que facilitan o seu aproveitamento, entre os que destacan mesas de pedra, bancos, fonte con auga potable e un churrasqueiro. Estas instalacións permiten o seu uso como zona de descanso, xuntanza e celebración de encontros ao aire libre.',
+                'El espacio cuenta con una superficie aproximada de 1.500 m² y está acondicionado con diferentes elementos que facilitan su aprovechamiento, entre los que destacan mesas de piedra, bancos, fuente con agua potable y una parrilla. Estas instalaciones permiten su uso como zona de descanso, reunión y celebración de encuentros al aire libre.',
+                'The area covers about 1,500 m² and is fitted out with stone tables, benches, a drinking-water fountain and a barbecue, making it a place to rest, meet and hold outdoor gatherings.')] },
+        { h: T('Lugar de festa', 'Lugar de fiesta', 'A place to celebrate'),
+          p: [T('O Cabezo é un lugar de referencia para a vida social da parroquia. Durante un tempo acolleu a celebración da Festa do Comuneiro, converténdose nun punto de encontro da veciñanza e nun símbolo da actividade comunitaria promovida pola Comunidade de Montes. Na actualidade continúa mantendo esta función como espazo de convivencia, acollendo celebracións como a festa de San Xoán e diferentes eventos organizados polas asociacións da parroquia.',
+                'O Cabezo es un lugar de referencia para la vida social de la parroquia. Durante un tiempo acogió la celebración de la Festa do Comuneiro, convirtiéndose en un punto de encuentro del vecindario y en un símbolo de la actividad comunitaria promovida por la Comunidad de Montes. En la actualidad sigue manteniendo esta función como espacio de convivencia, acogiendo celebraciones como la fiesta de San Juan y diferentes eventos organizados por las asociaciones de la parroquia.',
+                'O Cabezo is a landmark of parish social life. For a time it hosted the Festa do Comuneiro (Commoners’ Day), becoming a meeting point for residents and a symbol of the community forest’s work. It still plays that role today, hosting Saint John’s Eve celebrations and events organised by local associations.')] }
+      ] },
+    { id: 'presa-de-regadio-dos-preans', img: null, ph: 'photo',
+      n: T('Presa de regadío dos Preáns', 'Presa de riego de Os Preáns', 'Os Preáns irrigation dam'),
+      s: T('Auga para as terras de cultivo', 'Agua para las tierras de cultivo', 'Water for the farmland'),
+      card: T('Infraestrutura hidráulica construída pola Comunidade nos anos 90 para o regadío.', 'Infraestructura hidráulica construida por la Comunidad en los años 90 para el riego.', 'Water infrastructure built by the community in the 1990s for irrigation.'),
+      i: T('A presa de regadío dos Preáns é unha infraestrutura hidráulica promovida e construída pola Comunidade de Montes durante a década dos anos 90.',
+           'La presa de riego de Os Preáns es una infraestructura hidráulica promovida y construida por la Comunidad de Montes durante la década de los años 90.',
+           'The Os Preáns irrigation dam is a piece of water infrastructure promoted and built by the community forest in the 1990s.'),
+      facts: [
+        [T('Construción', 'Construcción', 'Built'), T('Década de 1990', 'Década de 1990', '1990s')],
+        [T('Iniciativa', 'Iniciativa', 'Initiative'), T('Comunidade de Montes', 'Comunidad de Montes', 'Community forest')],
+        [T('Uso', 'Uso', 'Use'), T('Regadío das terras agrícolas', 'Riego de las tierras agrícolas', 'Irrigating farmland')]
+      ],
+      body: [
+        { h: T('Almacenar e repartir a auga', 'Almacenar y repartir el agua', 'Storing and supplying water'),
+          p: [T('Foi construída co obxectivo de dotar a parroquia dun sistema de almacenamento e abastecemento de auga destinado ao regadío das terras agrícolas.',
+                'Se construyó con el objetivo de dotar a la parroquia de un sistema de almacenamiento y abastecimiento de agua destinado al riego de las tierras agrícolas.',
+                'It was built to give the parish a system for storing and supplying water to irrigate its farmland.')] },
+        { h: T('Ao servizo do campo', 'Al servicio del campo', 'Serving the fields'),
+          p: [T('A súa construción respondeu á necesidade de dispoñer dun recurso hídrico que permitise mellorar as condicións para o desenvolvemento das actividades agrícolas, facilitando o acceso á auga para o regadío e contribuíndo ao aproveitamento dos terreos de cultivo da parroquia.',
+                'Su construcción respondió a la necesidad de disponer de un recurso hídrico que permitiese mejorar las condiciones para el desarrollo de las actividades agrícolas, facilitando el acceso al agua para el riego y contribuyendo al aprovechamiento de los terrenos de cultivo de la parroquia.',
+                'It met the need for a water supply that would improve conditions for farming, making irrigation water available and helping the parish make the most of its cropland.')] }
+      ] }
+  ];
+  var HUB_S = { n: T('Patrimonio social', 'Patrimonio social', 'Social heritage'),
+    s: T('Construído pola veciñanza comuneira', 'Construido por el vecindario comunero', 'Built by the commoners'),
+    i: T('A Comunidade de Montes de Viladesuso foi creando e desenvolvendo ao longo do tempo un patrimonio social propio, froito do esforzo colectivo, do traballo e do compromiso da veciñanza comuneira: infraestruturas e espazos de uso común construídos e acondicionados pola propia Comunidade para dar resposta ás necesidades sociais, culturais e comunitarias da parroquia.',
+         'La Comunidad de Montes de Viladesuso ha ido creando y desarrollando a lo largo del tiempo un patrimonio social propio, fruto del esfuerzo colectivo, del trabajo y del compromiso del vecindario comunero: infraestructuras y espacios de uso común construidos y acondicionados por la propia Comunidad para responder a las necesidades sociales, culturales y comunitarias de la parroquia.',
+         'Over time, the Viladesuso community forest has built up its own social heritage through the collective effort, work and commitment of its commoners: shared facilities and spaces built and fitted out by the community itself to meet the parish’s social, cultural and community needs.'),
+    img: 'aldea.webp' };
+  if (document.body.dataset.seccion === 'social') { PAGES = SOCIAL; HUB = HUB_S; UI.gl.crumb1 = UI.gl.crumbS1; UI.gl.crumb2 = UI.gl.crumbS2; UI.gl.others = UI.gl.othersS; UI.es.crumb1 = UI.es.crumbS1; UI.es.crumb2 = UI.es.crumbS2; UI.es.others = UI.es.othersS; UI.en.crumb1 = UI.en.crumbS1; UI.en.crumb2 = UI.en.crumbS2; UI.en.others = UI.en.othersS; }
+
   /* ---------- 3. Render ---------- */
   var page = null; PAGES.forEach(function (p) { if (p.id === pid) page = p; });
   var isHub = pid === 'index';
@@ -170,7 +264,7 @@
 
   function hero(p) {
     var img = p.img ? '<figure class="r-hero__img"><img src="../img/' + p.img + '" alt="" width="900" height="990"></figure>'
-      : '<figure class="r-hero__img e-ph"><span>' + esc(u('soon')) + '</span></figure>';
+      : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
       '<nav class="e-crumb" aria-label="Breadcrumb" data-reveal><a class="link" href="../index.html#patrimonio">' + esc(u('crumb1')) + '</a><span aria-hidden="true">›</span>' +
         (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="index.html">' + esc(u('crumb2')) + '</a>') + '</nav>' +
@@ -185,7 +279,7 @@
   }
   function cards(list) {
     return '<div class="e-cards">' + list.map(function (p, i) {
-      var media = p.img ? '<img src="../img/' + p.img + '" alt="" loading="lazy" width="900" height="990">' : '<div class="e-ph e-ph--card"><span>' + esc(u('soon')) + '</span></div>';
+      var media = p.img ? '<img src="../img/' + p.img + '" alt="" loading="lazy" width="900" height="990">' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
       return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
         '<div><h3>' + esc(L(p.n)) + '</h3><span class="sci">' + esc(L(p.s)) + '</span><p>' + esc(L(p.card)) + '</p>' +
         '<span class="meta">' + esc(p.soon ? u('soon') : u('open')) + ' <span class="arrow-i">→</span></span></div></a>';
