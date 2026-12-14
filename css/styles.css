@@ -481,7 +481,11 @@ main, .nav__links { transition: opacity .25s; }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-height: 1.7; }
 .contact__map { margin: 0; }
-.contact__map svg { border-radius: var(--r-l); box-shadow: var(--shadow); width: 100%; height: auto; }
+.contact__frame { position: relative; border-radius: var(--r-l); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3; background: var(--green-soft); isolation: isolate; }
+.contact__frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(31, 59, 51, .08); background: linear-gradient(180deg, rgba(94, 158, 126, .10), transparent 30%); transition: opacity .5s var(--ease); }
+.contact__frame iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.7) sepia(.12) hue-rotate(-8deg) contrast(.96) brightness(1.03); transition: filter .5s var(--ease); }
+.contact__frame:hover iframe, .contact__frame:focus-within iframe { filter: none; }
+.contact__frame:hover::after, .contact__frame:focus-within::after { opacity: 0; }
 .contact__map figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 10px; }
 .ping { transform-origin: 170px 150px; animation: ping 2.4s var(--ease-soft) infinite; }
 @keyframes ping { from { transform: scale(.6); opacity: 1; } to { transform: scale(2); opacity: 0; } }
