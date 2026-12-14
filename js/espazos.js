@@ -102,7 +102,7 @@
         ['es-sinais', 800, 600, T('Sinais da ruta: Sobreiras do Faro e O Sobral', 'Señales de la ruta: Sobreiras do Faro y O Sobral', 'Trail signs: Sobreiras do Faro and O Sobral')]
       ],
       video: { id: 'OKi-RBmsoZY', t: T('As Sobreiras do Faro', 'Las Sobreiras do Faro', 'The Sobreiras do Faro') },
-      links: [[T('Ruta Máxica de Oia (Concello de Oia)', 'Ruta Mágica de Oia (Concello de Oia)', 'Ruta Máxica de Oia (Oia Council)'), T('https://guia.concellodeoia.es/gl/ruta-maxica-de-oia/resource/r/sobreiras-do-faro', 'https://guia.concellodeoia.es/es/ruta-magica-de-oia', 'https://guia.concellodeoia.es/gl/ruta-maxica-de-oia/resource/r/sobreiras-do-faro')]]
+      links: [[T('Ruta Máxica de Oia (Concello de Oia)', 'Ruta Mágica de Oia (Concello de Oia)', 'Ruta Máxica de Oia (Oia Council)'), T('https://guia.concellodeoia.es/gl/ruta-maxica-de-oia/resource/r/sobreiras-do-faro', 'https://guia.concellodeoia.es/es/ruta-magica-de-oia/resource/r/sobreiras-do-faro', 'https://guia.concellodeoia.es/en/oia-s-magic-route/resource/r/sobreiras-do-faro')]]
     },
     { id: 'habitats-de-interese-comunitario', img: 'g-uceiras.webp', soon: false,
       n: T('Hábitats naturais de interese comunitario', 'Hábitats naturales de interés comunitario', 'Natural habitats of Community interest'),
