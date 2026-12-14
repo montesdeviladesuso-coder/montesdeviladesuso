@@ -326,14 +326,14 @@
   }
 
   function galHtml(g) {
-    return '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal">' +
+    return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal">' +
       g.map(function (x, i) {
         return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + '"><a href="../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
           '<img src="../img/' + x[0] + '.webp" alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
       }).join('') + '</div></div></section>';
   }
   function vidHtml(v) {
-    return '<section class="section section--alt"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('vidT')) + '</h2>' +
+    return '<section class="section section--alt e-sec-vid"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('vidT')) + '</h2>' +
       '<div class="e-video" data-reveal><iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '" title="' + esc(L(v.t)) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
       '<p class="e-links" data-reveal><a class="link" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">YouTube ↗</a></p></div></section>';
   }
