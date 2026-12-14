@@ -731,4 +731,6 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-list { margin: 0; padding-left: 1.2em; color: var(--ink-soft); display: grid; gap: .5em; line-height: 1.55; }
 .e-list li::marker { color: var(--green-deep); font-weight: 700; }
 @media (max-width: 1000px) { .e-lists { grid-template-columns: minmax(0, 1fr); } }
+.e-ed--wide .e-ed__b ul { grid-template-columns: minmax(0, 1fr); gap: .5em; }
+.e-ed__b .e-ed__n { margin-top: .7em; font-style: italic; color: var(--ink-soft); }
 @media (max-width: 700px) { .e-ed { grid-template-columns: minmax(0, 1fr); gap: 10px; } .e-ed__b ul { grid-template-columns: minmax(0, 1fr); } }
