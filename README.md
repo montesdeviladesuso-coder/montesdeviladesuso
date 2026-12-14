@@ -141,3 +141,7 @@ Landings en `espazos/` (índice + Humidal da Groba, Sobreiras do Faro, Hábitats
 ## Patrimonio social
 
 Landings en `social/` (Centro Cultural de Viladesuso, Área de lecer O Cabezo, Presa de regadío dos Preáns). O contido está en `js/espazos.js` (bloque `SOCIAL`, activado con `data-seccion="social"`). As páxinas xéranse co mesmo `python3 tools/xerar-espazos.py`.
+
+## Festival do Rei Sol
+
+Landing en `cultura/festival-do-rei-sol.html` (bloque `CULT` de `js/espazos.js`, `data-seccion="cultura"`): ficha, historia, liña de edicións (2016–2024), listas e ligazóns. Xérase co mesmo `python3 tools/xerar-espazos.py`. Enlazada dende a tarxeta «Festival do Rei Sol» de Que facemos e dende o pé.

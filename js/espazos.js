@@ -24,9 +24,9 @@
 
   /* ---------- 1. Textos de interface ---------- */
   var UI = {
-    gl: { galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber máis', close: 'Pechar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
-    es: { galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber más', close: 'Cerrar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
-    en: { galT: 'Gallery', vidT: 'Video', linksT: 'Find out more', close: 'Close', enlarge: 'Enlarge photo', crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
+    gl: { edT: 'Edicións', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber máis', close: 'Pechar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
+    es: { edT: 'Ediciones', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber más', close: 'Cerrar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
+    en: { edT: 'Editions', galT: 'Gallery', vidT: 'Video', linksT: 'Find out more', close: 'Close', enlarge: 'Enlarge photo', crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
   };
   var u = function (k) { return (UI[lang] || UI.gl)[k]; };
 
@@ -261,8 +261,90 @@
          'La Comunidad de Montes de Viladesuso ha ido creando y desarrollando a lo largo del tiempo un patrimonio social propio, fruto del esfuerzo colectivo, del trabajo y del compromiso del vecindario comunero: infraestructuras y espacios de uso común construidos y acondicionados por la propia Comunidad para responder a las necesidades sociales, culturales y comunitarias de la parroquia.',
          'Over time, the Viladesuso community forest has built up its own social heritage through the collective effort, work and commitment of its commoners: shared facilities and spaces built and fitted out by the community itself to meet the parish’s social, cultural and community needs.'),
     img: 'aldea.webp' };
+  /* ---------- 2c. Cultura (cultura/<slug>.html): Festival do Rei Sol ---------- */
+  var CULT = [
+    { id: 'festival-do-rei-sol', img: 'f-rei-sol.webp',
+      back: { t: T('Que facemos', 'Qué hacemos', 'What we do'), h: '../index.html#facemos' },
+      crumb: [[T('Que facemos', 'Qué hacemos', 'What we do'), '../index.html#facemos']],
+      n: T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'),
+      s: T('Cultura e patrimonio no Castro do Cano dos Mouros', 'Cultura y patrimonio en el Castro do Cano dos Mouros', 'Culture and heritage at the Cano dos Mouros hillfort'),
+      i: T('O Festival do Rei Sol é moito máis ca unha festa. En Viladesuso naceu e medrou arredor dun obxectivo claro: poñer en valor o Castro do Cano dos Mouros, o seu contorno e o patrimonio cultural e inmaterial da zona, xuntando veciñanza, cultura, natureza e patrimonio nun mesmo espazo.',
+           'El Festival do Rei Sol es mucho más que una fiesta. En Viladesuso nació y creció alrededor de un objetivo claro: poner en valor el Castro do Cano dos Mouros, su entorno y el patrimonio cultural e inmaterial de la zona, reuniendo vecindario, cultura, naturaleza y patrimonio en un mismo espacio.',
+           'The Rei Sol Festival is much more than a party. In Viladesuso it was born and grew around a clear goal: to showcase the Cano dos Mouros hillfort, its surroundings and the area’s cultural and intangible heritage, bringing together neighbours, culture, nature and heritage in one place.'),
+      facts: [
+        [T('Desde', 'Desde', 'Since'), '2016'],
+        [T('Lugar', 'Lugar', 'Venue'), 'Castro do Cano dos Mouros'],
+        [T('Cando', 'Cuándo', 'When'), T('Setembro', 'Septiembre', 'September')],
+        [T('Organiza', 'Organiza', 'Organiser'), T('Asociación de Veciños de Viladesuso', 'Asociación de Vecinos de Viladesuso', 'Viladesuso Residents’ Association')],
+        [T('Colaboran', 'Colaboran', 'Partners'), T('Comunidade de Montes e Concello de Oia', 'Comunidad de Montes y Concello de Oia', 'Community forest and Oia Council')]
+      ],
+      body: [
+        { h: T('Un festival que nace do castro', 'Un festival que nace del castro', 'A festival born from the hillfort'),
+          p: [T('A documentación consultada sitúa en 2016 a primeira referencia clara: unha «festa ao Rei Sol para poñer en valor un castro». Xa daquela o festival nacía coa intención de dar visibilidade ao xacemento e implicar á veciñanza na súa conservación e difusión.',
+                'La documentación consultada sitúa en 2016 la primera referencia clara: una «fiesta al Rei Sol para poner en valor un castro». Ya entonces el festival nacía con la intención de dar visibilidad al yacimiento e implicar al vecindario en su conservación y difusión.',
+                'The records consulted place the first clear reference in 2016: a “celebration of the Rei Sol to showcase a hillfort”. From the outset the festival aimed to raise the site’s profile and involve local people in conserving and sharing it.'),
+              T('O festival non se concibe como un simple evento de lecer, senón como unha ferramenta cultural e patrimonial: unha ocasión para explicar que é un castro, por que importa, que relación ten coa contorna e como se pode coidar entre todas e todos.',
+                'El festival no se concibe como un simple evento de ocio, sino como una herramienta cultural y patrimonial: una ocasión para explicar qué es un castro, por qué importa, qué relación tiene con el entorno y cómo se puede cuidar entre todas y todos.',
+                'It is not meant as just a leisure event but as a cultural and heritage tool: a chance to explain what a hillfort is, why it matters, how it relates to its surroundings and how we can all look after it.')] },
+        { h: T('Organización e colaboración', 'Organización y colaboración', 'Organisation and partners'),
+          p: [T('O Festival do Rei Sol é un proxecto colectivo. A súa organización articúlase arredor da Asociación de Veciños de Viladesuso, coa colaboración da Comunidade de Montes Veciñais en Man Común de Viladesuso e do Concello de Oia, ademais doutras entidades e persoas que se suman en cada edición.',
+                'El Festival do Rei Sol es un proyecto colectivo. Su organización gira en torno a la Asociación de Vecinos de Viladesuso, con la colaboración de la Comunidad de Montes Vecinales en Mano Común de Viladesuso y del Concello de Oia, además de otras entidades y personas que se suman en cada edición.',
+                'The Rei Sol Festival is a collective project. It is organised by the Viladesuso Residents’ Association, with the support of the Viladesuso community forest and Oia Council, plus other groups and people who join in each year.'),
+              T('Desde a Comunidade de Montes consideramos fundamental apoiar este tipo de iniciativas porque poñen en valor o monte, o castro e o patrimonio comunitario, e porque reforzan o vínculo entre a veciñanza e o seu territorio.',
+                'Desde la Comunidad de Montes consideramos fundamental apoyar este tipo de iniciativas porque ponen en valor el monte, el castro y el patrimonio comunitario, y porque refuerzan el vínculo entre el vecindario y su territorio.',
+                'The community forest considers it essential to support initiatives like this, because they showcase the forest, the hillfort and our shared heritage, and strengthen the bond between local people and their land.')] }
+      ],
+      ed: [
+        { y: '2016', d: null, t: T('A primeira festa ao Rei Sol', 'La primera fiesta al Rei Sol', 'The first Rei Sol celebration'),
+          p: T('Primeira referencia documentada: unha festa para poñer en valor o castro, dar visibilidade ao xacemento e implicar á veciñanza.', 'Primera referencia documentada: una fiesta para poner en valor el castro, dar visibilidad al yacimiento e implicar al vecindario.', 'First documented reference: a celebration to showcase the hillfort, raise the site’s profile and involve local people.') },
+        { y: '2017', d: T('Dende o 15 de setembro', 'Desde el 15 de septiembre', 'From 15 September'), t: T('A conta atrás e a consolidación', 'La cuenta atrás y la consolidación', 'Countdown and consolidation'),
+          p: T('O festival xa tiña entidade propia e vinculaba o nome do Rei Sol co territorio, co castro e coa comunidade veciñal. O programa completo non aparece detallado nas fontes consultadas.', 'El festival ya tenía entidad propia y vinculaba el nombre del Rei Sol con el territorio, el castro y la comunidad vecinal. El programa completo no aparece detallado en las fuentes consultadas.', 'The festival now had its own identity, linking the Rei Sol name to the land, the hillfort and the community. The full programme is not detailed in the sources consulted.') },
+        { y: '2018', d: T('14–16 de setembro', '14–16 de septiembre', '14–16 September'), t: T('O Cano dos Mouros, escenario principal', 'El Cano dos Mouros, escenario principal', 'Cano dos Mouros takes centre stage'),
+          li: [T('Charla e presentacións (venres 14)', 'Charla y presentaciones (viernes 14)', 'Talk and presentations (Friday 14)'), T('Andaina guiada pola contorna do castro', 'Caminata guiada por el entorno del castro', 'Guided walk around the hillfort'), T('Xantar popular', 'Comida popular', 'Community lunch'), T('Obradoiro de arqueoloxía experimental', 'Taller de arqueología experimental', 'Experimental archaeology workshop'), T('Música, danza e teatro', 'Música, danza y teatro', 'Music, dance and theatre'), T('Aposta polo patrimonio inmaterial', 'Apuesta por el patrimonio inmaterial', 'A focus on intangible heritage')],
+          p: T('Colaboraron a Asociación de Veciños, a Comunidade de Montes e o Concello de Oia, entre outras entidades.', 'Colaboraron la Asociación de Vecinos, la Comunidad de Montes y el Concello de Oia, entre otras entidades.', 'The Residents’ Association, the community forest and Oia Council worked together, among others.') },
+        { y: '2021', d: T('Domingo 12 de setembro', 'Domingo 12 de septiembre', 'Sunday 12 September'), t: T('O regreso ao Cano dos Mouros', 'El regreso al Cano dos Mouros', 'Back at Cano dos Mouros'),
+          p: T('Despois dun período de interrupción, a cita volveu ao propio castro.', 'Tras un periodo de interrupción, la cita volvió al propio castro.', 'After a break, the festival returned to the hillfort itself.'),
+          li: [T('Andaina guiada pola contorna', 'Caminata guiada por el entorno', 'Guided walk'), T('Xantar popular', 'Comida popular', 'Community lunch'), T('Tarde no castro: arqueoloxía experimental, música, danza e teatro', 'Tarde en el castro: arqueología experimental, música, danza y teatro', 'Afternoon at the hillfort: experimental archaeology, music, dance and theatre'), T('Concerto de peche', 'Concierto de cierre', 'Closing concert')] },
+        { y: '2022', d: T('Domingo 18 de setembro', 'Domingo 18 de septiembre', 'Sunday 18 September'), t: T('Concerto folk ao atardecer', 'Concierto folk al atardecer', 'Folk concert at sunset'),
+          li: [T('Andaina guiada desde a contorna do monte ata o castro', 'Caminata guiada desde el entorno del monte hasta el castro', 'Guided walk from the forest to the hillfort'), T('Xantar popular', 'Comida popular', 'Community lunch'), T('No castro: arqueoloxía experimental, música, danza e teatro', 'En el castro: arqueología experimental, música, danza y teatro', 'At the hillfort: experimental archaeology, music, dance and theatre'), T('Concerto folk ao atardecer', 'Concierto folk al atardecer', 'Folk concert at sunset')] },
+        { y: '2024', d: T('7 e 8 de setembro', '7 y 8 de septiembre', '7–8 September'), t: T('Fin de semana cultural', 'Fin de semana cultural', 'A cultural weekend'),
+          li: [T('Xantar popular', 'Comida popular', 'Community lunch'), T('Actividades no Castro do Cano dos Mouros', 'Actividades en el Castro do Cano dos Mouros', 'Activities at the Cano dos Mouros hillfort'), T('Andaina guiada', 'Caminata guiada', 'Guided walk'), T('Música e actividades culturais', 'Música y actividades culturales', 'Music and cultural activities')] }
+      ],
+      lists: [
+        { h: T('O que se mantén', 'Lo que se mantiene', 'What stays the same'), items: [
+          T('O Castro do Cano dos Mouros como escenario principal', 'El Castro do Cano dos Mouros como escenario principal', 'The Cano dos Mouros hillfort as the main venue'),
+          T('A andaina guiada para coñecer o territorio', 'La caminata guiada para conocer el territorio', 'A guided walk to get to know the land'),
+          T('O xantar popular como espazo de convivencia', 'La comida popular como espacio de convivencia', 'A community lunch to share'),
+          T('Arqueoloxía experimental, música, danza e teatro', 'Arqueología experimental, música, danza y teatro', 'Experimental archaeology, music, dance and theatre'),
+          T('O concerto folk ao atardecer', 'El concierto folk al atardecer', 'A folk concert at sunset'),
+          T('A implicación da veciñanza e das entidades locais', 'La implicación del vecindario y de las entidades locales', 'Local people and organisations getting involved')] },
+        { h: T('Por que importa', 'Por qué importa', 'Why it matters'), ol: true, items: [
+          T('Dá visibilidade ao Castro do Cano dos Mouros e ao patrimonio arqueolóxico de Viladesuso.', 'Da visibilidad al Castro do Cano dos Mouros y al patrimonio arqueológico de Viladesuso.', 'It raises the profile of the Cano dos Mouros hillfort and Viladesuso’s archaeology.'),
+          T('Fomenta o coñecemento da contorna con andainas e actividades ao aire libre.', 'Fomenta el conocimiento del entorno con caminatas y actividades al aire libre.', 'It helps people know the area through walks and outdoor activities.'),
+          T('Recupera e transmite patrimonio inmaterial: música, danza, teatro e tradición oral.', 'Recupera y transmite patrimonio inmaterial: música, danza, teatro y tradición oral.', 'It revives and passes on intangible heritage: music, dance, theatre and oral tradition.'),
+          T('Fortalece a comunidade veciñal con espazos de encontro e colaboración.', 'Fortalece la comunidad vecinal con espacios de encuentro y colaboración.', 'It strengthens the community with spaces to meet and work together.'),
+          T('Demostra que o patrimonio pode ser vivido, non só contemplado.', 'Demuestra que el patrimonio puede ser vivido, no solo contemplado.', 'It shows that heritage can be lived, not just looked at.')] },
+        { h: T('Como participar', 'Cómo participar', 'How to take part'), items: [
+          T('Asistindo ás actividades e participando na programación', 'Asistiendo a las actividades y participando en la programación', 'Come along and join the activities'),
+          T('Colaborando coa Asociación de Veciños de Viladesuso', 'Colaborando con la Asociación de Vecinos de Viladesuso', 'Help the Viladesuso Residents’ Association'),
+          T('Apoiando a Comunidade de Montes de Viladesuso', 'Apoyando a la Comunidad de Montes de Viladesuso', 'Support the Viladesuso community forest'),
+          T('Difundindo o festival e o valor do castro', 'Difundiendo el festival y el valor del castro', 'Spread the word about the festival and the hillfort'),
+          T('Coidando o patrimonio e a contorna durante e despois do evento', 'Cuidando el patrimonio y el entorno durante y después del evento', 'Look after the heritage and surroundings during and after the event')],
+          note: T('As datas e os programas varían en cada edición: consulta a programación oficial antes de asistir.', 'Las fechas y los programas varían en cada edición: consulta la programación oficial antes de asistir.', 'Dates and programmes change every year: check the official programme before you go.') }
+      ],
+      outro: T('Por riba das datas e dos programas, o festival representa a capacidade da veciñanza de organizarse, de coidar o seu patrimonio e de converter o Castro do Cano dos Mouros nun lugar vivo. Desde a Comunidade de Montes seguiremos apoiando e difundindo esta cita, porque o Rei Sol tamén é noso.',
+               'Más allá de las fechas y los programas, el festival representa la capacidad del vecindario para organizarse, cuidar su patrimonio y convertir el Castro do Cano dos Mouros en un lugar vivo. Desde la Comunidad de Montes seguiremos apoyando y difundiendo esta cita, porque el Rei Sol también es nuestro.',
+               'Beyond dates and programmes, the festival shows how local people can organise themselves, care for their heritage and turn the Cano dos Mouros hillfort into a living place. The community forest will keep supporting and promoting it, because the Rei Sol belongs to us all.'),
+      links: [
+        [T('Ruta patrimonial: o camiño ata o castro', 'Ruta patrimonial: el camino hasta el castro', 'Heritage trail: the way to the hillfort'), '../rutas/ruta-patrimonial.html'],
+        [T('A lenda do Rei Sol', 'La leyenda del Rei Sol', 'The Rei Sol legend'), '../index.html#patrimonio']
+      ] }
+  ];
+
   /* Ligazóns co cartafol explícito: así funcionan tamén se o índice se serve como /social ou /espazos (sen barra final) */
-  var DIR = '../' + (document.body.dataset.seccion === 'social' ? 'social' : 'espazos') + '/';
+  var SEC = document.body.dataset.seccion;
+  var DIR = '../' + (SEC === 'social' ? 'social' : SEC === 'cultura' ? 'cultura' : 'espazos') + '/';
+  if (SEC === 'cultura') { PAGES = CULT; HUB = null; }
   if (document.body.dataset.seccion === 'social') { PAGES = SOCIAL; HUB = HUB_S; UI.gl.crumb1 = UI.gl.crumbS1; UI.gl.crumb2 = UI.gl.crumbS2; UI.gl.others = UI.gl.othersS; UI.es.crumb1 = UI.es.crumbS1; UI.es.crumb2 = UI.es.crumbS2; UI.es.others = UI.es.othersS; UI.en.crumb1 = UI.en.crumbS1; UI.en.crumb2 = UI.en.crumbS2; UI.en.others = UI.en.othersS; }
 
   /* ---------- 3. Render ---------- */
@@ -274,8 +356,10 @@
     var img = p.img ? '<figure class="r-hero__img"><img src="../img/' + p.img + '" alt="" width="900" height="990"></figure>'
       : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
-      '<nav class="e-crumb" aria-label="Breadcrumb" data-reveal><a class="link" href="../index.html#patrimonio">' + esc(u('crumb1')) + '</a><span aria-hidden="true">›</span>' +
-        (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="' + DIR + 'index.html">' + esc(u('crumb2')) + '</a>') + '</nav>' +
+      '<nav class="e-crumb" aria-label="Breadcrumb" data-reveal>' + (p.crumb ?
+        p.crumb.map(function (c) { return '<a class="link" href="' + c[1] + '">' + esc(L(c[0])) + '</a><span aria-hidden="true">›</span>'; }).join('') + '<span aria-current="page">' + esc(L(p.n)) + '</span>' :
+        '<a class="link" href="../index.html#patrimonio">' + esc(u('crumb1')) + '</a><span aria-hidden="true">›</span>' +
+        (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="' + DIR + 'index.html">' + esc(u('crumb2')) + '</a>')) + '</nav>' +
       '<h1 class="r-title" data-reveal style="--i:1">' + esc(L(p.n)) + '</h1>' +
       '<p class="r-sub" data-reveal style="--i:2">' + esc(L(p.s)) + '</p>' +
       '<p class="r-intro" data-reveal style="--i:3">' + esc(L(p.i)) + '</p></div>' + img;
@@ -336,7 +420,22 @@
   }
   function linksHtml(l) {
     return '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('linksT')) + '</h2><p class="e-links e-links--big" data-reveal>' +
-      l.map(function (x) { return '<a class="btn btn--small" href="' + esc(L(x[1])) + '" target="_blank" rel="noopener">' + esc(L(x[0])) + ' <span class="arrow-i" aria-hidden="true">↗</span></a>'; }).join(' ') + '</p></div></section>';
+      l.map(function (x) { var h = L(x[1]), ext = /^https?:/.test(h); return '<a class="btn btn--small" href="' + esc(h) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(L(x[0])) + ' <span class="arrow-i" aria-hidden="true">' + (ext ? '↗' : '→') + '</span></a>'; }).join(' ') + '</p></div></section>';
+  }
+  function edHtml(ed) {
+    return '<section class="section section--alt"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('edT')) + '</h2><ol class="e-eds">' +
+      ed.map(function (e, i) {
+        return '<li class="e-ed" data-reveal style="--i:' + (i % 3) + '"><div class="e-ed__y">' + e.y + (e.d ? '<span>' + esc(L(e.d)) + '</span>' : '') + '</div>' +
+          '<div class="e-ed__b"><h3>' + esc(L(e.t)) + '</h3>' + (e.p ? '<p>' + esc(L(e.p)) + '</p>' : '') +
+          (e.li ? '<ul>' + e.li.map(function (t) { return '<li>' + esc(L(t)) + '</li>'; }).join('') + '</ul>' : '') + '</div></li>';
+      }).join('') + '</ol></div></section>';
+  }
+  function listsHtml(ls, outro) {
+    return '<section class="section"><div class="wrap"><div class="e-lists">' + ls.map(function (b, i) {
+      var tag = b.ol ? 'ol' : 'ul';
+      return '<div class="e-block" data-reveal style="--i:' + i + '"><h2 class="h3">' + esc(L(b.h)) + '</h2><' + tag + ' class="e-list">' +
+        b.items.map(function (t) { return '<li>' + esc(L(t)) + '</li>'; }).join('') + '</' + tag + '>' + (b.note ? '<p class="e-note">' + esc(L(b.note)) + '</p>' : '') + '</div>';
+    }).join('') + '</div>' + (outro ? '<p class="e-outro" data-reveal>' + esc(L(outro)) + '</p>' : '') + '</div></section>';
   }
   /* Visor de fotos (dialog nativo) */
   var lb = null, lbI = 0;
@@ -369,7 +468,8 @@
     root.lang = lang;
     var p = isHub ? HUB : page;
     document.title = L(p.n) + ' · Montes de Viladesuso';
-    $('#e-back').textContent = u('back');
+    $('#e-back').textContent = p.back ? L(p.back.t) : u('back');
+    if (p.back) $('#e-back').parentNode.setAttribute('href', p.back.h);
     $('#e-home').textContent = u('home');
     $('#e-hero').innerHTML = hero(p);
     var out = '';
@@ -388,11 +488,13 @@
         out += '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('habList')) + '</h2><div class="e-habs">' + page.hab.map(habHtml).join('') + '</div>' +
           '<p class="e-outro" data-reveal>' + esc(L(page.outro)) + '</p></div></section>';
       }
+      if (page.ed) out += edHtml(page.ed);
+      if (page.lists) out += listsHtml(page.lists, page.outro);
       if (page.gal) out += galHtml(page.gal);
       if (page.video) out += vidHtml(page.video);
       if (page.links) out += linksHtml(page.links);
       if (page.map && MAP) out += mapHtml();
-      out += '<section class="section' + (page.map ? '' : ' section--alt') + '"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('others')) + '</h2>' +
+      if (PAGES.length > 1) out += '<section class="section' + (page.map ? '' : ' section--alt') + '"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('others')) + '</h2>' +
         cards(PAGES.filter(function (x) { return x.id !== page.id; })) + '</div></section>';
     }
     $('#e-main').innerHTML = out;

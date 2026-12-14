@@ -18,7 +18,10 @@ SOCIAL = [
     ('area-de-lecer-o-cabezo', 'Área de lecer O Cabezo', 'Antigo vertedoiro recuperado pola Comunidade de Montes como zona de lecer de arredor de 1.500 m².'),
     ('presa-de-regadio-dos-preans', 'Presa de regadío dos Preáns', 'Infraestrutura hidráulica construída pola Comunidade de Montes nos anos 90 para o regadío das terras agrícolas.'),
 ]
-for folder, sec, lst in (('espazos', 'natural', PAGES), ('social', 'social', SOCIAL)):
+CULTURA = [
+    ('festival-do-rei-sol', 'Festival do Rei Sol', 'Festival do Rei Sol en Viladesuso (Oia): historia e edicións dende 2016 dunha festa veciñal para poñer en valor o Castro do Cano dos Mouros.'),
+]
+for folder, sec, lst in (('espazos', 'natural', PAGES), ('social', 'social', SOCIAL), ('cultura', 'cultura', CULTURA)):
     (base / folder).mkdir(exist_ok=True)
     for pid, name, desc in lst:
         out = (tpl.replace('{ID}', pid).replace('{SLUG}', pid).replace('{DIR}', folder).replace('{SEC}', sec)

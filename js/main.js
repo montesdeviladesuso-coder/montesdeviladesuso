@@ -223,7 +223,7 @@
       return '<article class="work' + (anim ? ' enter' : '') + '" style="--i:' + i + '">' +
         '<svg class="ico" viewBox="0 0 48 48" aria-hidden="true">' + D.icons[w.c] + '</svg>' +
         '<h3>' + esc(L(w.t)) + '</h3><p>' + esc(L(w.d)) + '</p>' +
-        (w.u ? '<p class="work__link">' + [[w.u, w.ul], [w.u2, w.ul2]].filter(function (x) { return x[0]; }).map(function (x) { return '<a class="link" href="' + esc(x[0]) + '" target="_blank" rel="noopener">' + esc(L(x[1])) + ' ↗</a>'; }).join(' · ') + '</p>' : '') +
+        (w.u ? '<p class="work__link">' + [[w.u, w.ul], [w.u2, w.ul2]].filter(function (x) { return x[0]; }).map(function (x) { var ext = /^https?:/.test(x[0]); return '<a class="link" href="' + esc(x[0]) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(L(x[1])) + (ext ? ' ↗' : ' →') + '</a>'; }).join(' · ') + '</p>' : '') +
         '<span class="cat">' + esc(catName(w.c)) + '</span></article>';
     }).join('');
   }

@@ -718,3 +718,17 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .gcard:hover .gcard__more, .gcard.open .gcard__more, .gcard:focus-within .gcard__more { max-height: 640px; }
 .gcard:hover .gcard__panel, .gcard.open .gcard__panel, .gcard:focus-within .gcard__panel { max-height: calc(100% - 64px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .r-card img.is-photo { object-position: 50% 50%; }
+
+/* Festival: liña de edicións e listas */
+.e-eds { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; position: relative; }
+.e-ed { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: clamp(16px, 3vw, 36px); padding: clamp(20px, 2.6vw, 30px); border-radius: var(--r-m); background: var(--surface); box-shadow: var(--shadow); }
+.e-ed__y { font-family: var(--f-display); font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1; color: var(--green-deep); }
+.e-ed__y span { display: block; margin-top: .5em; font-family: var(--f-body); font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent-ink); line-height: 1.3; }
+.e-ed__b h3 { font-size: 1.3rem; margin-bottom: .35em; }
+.e-ed__b p { color: var(--ink-soft); margin: 0 0 .5em; }
+.e-ed__b ul { margin: .3em 0 0; padding-left: 1.1em; color: var(--ink-soft); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25em 2em; }
+.e-lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 30px); }
+.e-list { margin: 0; padding-left: 1.2em; color: var(--ink-soft); display: grid; gap: .5em; line-height: 1.55; }
+.e-list li::marker { color: var(--green-deep); font-weight: 700; }
+@media (max-width: 1000px) { .e-lists { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .e-ed { grid-template-columns: minmax(0, 1fr); gap: 10px; } .e-ed__b ul { grid-template-columns: minmax(0, 1fr); } }
