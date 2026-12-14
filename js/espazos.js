@@ -263,7 +263,7 @@
     img: 'aldea.webp' };
   /* ---------- 2c. Cultura (cultura/<slug>.html): Festival do Rei Sol ---------- */
   var CULT = [
-    { id: 'festival-do-rei-sol', img: 'f-rei-sol.webp',
+    { id: 'festival-do-rei-sol', img: 'f-festival.webp',
       back: { t: T('Que facemos', 'Qué hacemos', 'What we do'), h: '../index.html#facemos' },
       crumb: [[T('Que facemos', 'Qué hacemos', 'What we do'), '../index.html#facemos']],
       n: T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'),
