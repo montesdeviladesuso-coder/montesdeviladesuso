@@ -714,3 +714,6 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 /* Landings de espazos/social: ritmo vertical máis compacto */
 .espazo-page .section { padding: clamp(32px, 4vw, 56px) 0; }
 .espazo-page .section .h2 { margin-bottom: clamp(18px, 2.2vw, 28px); }
+/* Galería: textos longos (lendas) desprázanse dentro do panel en vez de cortarse */
+.gcard:hover .gcard__more, .gcard.open .gcard__more, .gcard:focus-within .gcard__more { max-height: 640px; }
+.gcard:hover .gcard__panel, .gcard.open .gcard__panel, .gcard:focus-within .gcard__panel { max-height: calc(100% - 64px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
