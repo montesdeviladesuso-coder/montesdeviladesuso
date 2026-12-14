@@ -266,6 +266,8 @@
          'La Comunidad de Montes de Viladesuso ha ido creando y desarrollando a lo largo del tiempo un patrimonio social propio, fruto del esfuerzo colectivo, del trabajo y del compromiso del vecindario comunero: infraestructuras y espacios de uso común construidos y acondicionados por la propia Comunidad para responder a las necesidades sociales, culturales y comunitarias de la parroquia.',
          'Over time, the Viladesuso community forest has built up its own social heritage through the collective effort, work and commitment of its commoners: shared facilities and spaces built and fitted out by the community itself to meet the parish’s social, cultural and community needs.'),
     img: 'aldea.webp' };
+  /* Ligazóns co cartafol explícito: así funcionan tamén se o índice se serve como /social ou /espazos (sen barra final) */
+  var DIR = '../' + (document.body.dataset.seccion === 'social' ? 'social' : 'espazos') + '/';
   if (document.body.dataset.seccion === 'social') { PAGES = SOCIAL; HUB = HUB_S; UI.gl.crumb1 = UI.gl.crumbS1; UI.gl.crumb2 = UI.gl.crumbS2; UI.gl.others = UI.gl.othersS; UI.es.crumb1 = UI.es.crumbS1; UI.es.crumb2 = UI.es.crumbS2; UI.es.others = UI.es.othersS; UI.en.crumb1 = UI.en.crumbS1; UI.en.crumb2 = UI.en.crumbS2; UI.en.others = UI.en.othersS; }
 
   /* ---------- 3. Render ---------- */
@@ -278,7 +280,7 @@
       : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
       '<nav class="e-crumb" aria-label="Breadcrumb" data-reveal><a class="link" href="../index.html#patrimonio">' + esc(u('crumb1')) + '</a><span aria-hidden="true">›</span>' +
-        (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="index.html">' + esc(u('crumb2')) + '</a>') + '</nav>' +
+        (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="' + DIR + 'index.html">' + esc(u('crumb2')) + '</a>') + '</nav>' +
       '<h1 class="r-title" data-reveal style="--i:1">' + esc(L(p.n)) + '</h1>' +
       '<p class="r-sub" data-reveal style="--i:2">' + esc(L(p.s)) + '</p>' +
       '<p class="r-intro" data-reveal style="--i:3">' + esc(L(p.i)) + '</p></div>' + img;
@@ -291,7 +293,7 @@
   function cards(list) {
     return '<div class="e-cards">' + list.map(function (p, i) {
       var media = p.img ? '<img src="../img/' + p.img + '" alt="" loading="lazy" width="900" height="990">' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
-      return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
+      return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + DIR + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
         '<div><h3>' + esc(L(p.n)) + '</h3><span class="sci">' + esc(L(p.s)) + '</span><p>' + esc(L(p.card)) + '</p>' +
         '<span class="meta">' + esc(p.soon ? u('soon') : u('open')) + ' <span class="arrow-i">→</span></span></div></a>';
     }).join('') + '</div>';
