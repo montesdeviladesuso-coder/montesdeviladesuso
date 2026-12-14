@@ -1,0 +1,280 @@
+/* =================================================================
+   ESPAZOS NATURAIS DE ALTO VALOR · Patrimonio natural
+   Landings en espazos/<slug>.html. O contido está aquí (gl/es/en);
+   as páxinas xéranse con tools/xerar-espazos.py.
+   Índice: 0. Estado · 1. Textos UI · 2. Contido · 3. Render
+           4. Mapa do humidal · 5. Movemento · 6. Idioma
+   ================================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- 0. Estado ---------- */
+  var C = window.CONFIG || {};
+  var root = document.documentElement;
+  var motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+  var lang = store.get('mv-lang') || C.defaultLang || 'gl';
+  var L = function (v) { return v == null ? '' : (typeof v === 'string' ? v : (v[lang] || v.gl)); };
+  var T = function (gl, es, en) { return { gl: gl, es: es, en: en }; };
+  var pid = document.body.dataset.espazo;
+  if (!motion) root.classList.add('no-motion');
+
+  /* ---------- 1. Textos de interface ---------- */
+  var UI = {
+    gl: { crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
+    es: { crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
+    en: { crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
+  };
+  var u = function (k) { return (UI[lang] || UI.gl)[k]; };
+
+  /* ---------- 2. Contido ---------- */
+  var PAGES = [
+    { id: 'humidal-da-groba', img: 'g-turbeiras.webp', soon: false,
+      n: T('Humidal da Groba', 'Humedal de A Groba', 'A Groba wetland'),
+      s: T('Zona húmida inventariada', 'Zona húmeda inventariada', 'Listed wetland'),
+      card: T('Unha zona húmida da serra recollida no Inventario de zonas húmidas de Galicia.', 'Una zona húmeda de la sierra recogida en el Inventario de zonas húmedas de Galicia.', 'A hillside wetland recorded in the Galician Wetlands Inventory.'),
+      i: T('Na serra da Groba, dentro do monte de Viladesuso, hai unha zona húmida incluída no Inventario de zonas húmidas de Galicia co nome de «Vila de Suso».',
+           'En la sierra de A Groba, dentro del monte de Viladesuso, hay una zona húmeda incluida en el Inventario de zonas húmedas de Galicia con el nombre de «Vila de Suso».',
+           'In the Serra da Groba hills, within the Viladesuso community forest, there is a wetland included in the Galician Wetlands Inventory under the name “Vila de Suso”.'),
+      facts: [
+        [T('Inventario', 'Inventario', 'Inventory'), T('Zonas húmidas de Galicia', 'Zonas húmedas de Galicia', 'Galician wetlands')],
+        [T('Nome no inventario', 'Nombre en el inventario', 'Inventory name'), 'Vila de Suso'],
+        [T('Código IZHG', 'Código IZHG', 'IZHG code'), '114041 · 114041.01'],
+        [T('Superficie', 'Superficie', 'Area'), '2,36 ha'],
+        [T('Coordenadas UTM 29N', 'Coordenadas UTM 29N', 'UTM 29N coords'), '513.274 · 4.655.552'],
+        [T('Inclusión', 'Inclusión', 'Listed'), T('DOG 13/03/2023', 'DOG 13/03/2023', 'DOG 13/03/2023')]
+      ],
+      body: null, map: true },
+    { id: 'sobreiras-do-faro', img: 'e-sobreiras.webp', soon: false,
+      n: T('As Sobreiras do Faro', 'Las Sobreiras do Faro', 'The Sobreiras do Faro cork oaks'),
+      s: T('O bosque mediterráneo máis occidental de Europa', 'El bosque mediterráneo más occidental de Europa', 'Europe’s westernmost Mediterranean woodland'),
+      card: T('Primeiro Espazo Privado de Interese Natural de Galicia e formación senlleira.', 'Primer Espacio Privado de Interés Natural de Galicia y formación singular.', 'Galicia’s first Private Area of Natural Interest and a listed outstanding woodland.'),
+      i: T('As Sobreiras do Faro conforman unha das formacións naturais máis salientables e mellor conservadas do municipio de Oia: o bosque de carácter mediterráneo máis occidental de Europa, nunha zona onde dominan as formacións típicas de clima oceánico.',
+           'Las Sobreiras do Faro forman una de las formaciones naturales más destacadas y mejor conservadas del municipio de Oia: el bosque de carácter mediterráneo más occidental de Europa, en una zona donde dominan las formaciones típicas de clima oceánico.',
+           'The Sobreiras do Faro are one of the most remarkable and best-preserved natural formations in the municipality of Oia: Europe’s westernmost woodland of Mediterranean character, in an area dominated by typically oceanic vegetation.'),
+      facts: [
+        [T('Superficie', 'Superficie', 'Area'), T('≈ 7 ha', '≈ 7 ha', '≈ 7 ha')],
+        [T('Especie', 'Especie', 'Species'), 'Quercus suber'],
+        [T('Hábitat UE', 'Hábitat UE', 'EU habitat'), '9330'],
+        ['EPIN', T('2011 · o primeiro de Galicia', '2011 · el primero de Galicia', '2011 · Galicia’s first')],
+        [T('Senlleira', 'Singular', 'Outstanding'), T('2017 · formación senlleira', '2017 · formación singular', '2017 · outstanding formation')],
+        [T('Situación', 'Situación', 'Location'), T('Faro e Pousiño, canón do Broi', 'Faro y Pousiño, cañón del Broi', 'Faro and Pousiño, Broi gorge')]
+      ],
+      body: [
+        { h: T('Unha singularidade bioxeográfica', 'Una singularidad biogeográfica', 'A biogeographical rarity'),
+          p: [T('Os sobreirais, nome que reciben os bosques conformados por sobreiras, son moi escasos nas rexións de clima oceánico de Galicia, o que lle confire a este bosque unha notable singularidade bioxeográfica.',
+                'Los alcornocales, nombre que reciben los bosques formados por alcornoques (sobreiras), son muy escasos en las regiones de clima oceánico de Galicia, lo que confiere a este bosque una notable singularidad biogeográfica.',
+                'Cork-oak woods are very rare in the oceanic-climate regions of Galicia, which gives this woodland a remarkable biogeographical singularity.')] },
+        { h: T('Protección e recoñecementos', 'Protección y reconocimientos', 'Protection and recognition'),
+          p: [T('Situado nos montes da Comunidade de Montes Veciñais en Man Común de Viladesuso, foi declarado Espazo Privado de Interese Natural (EPIN) no ano 2011 pola Consellería de Medio Rural, converténdose no primeiro de Galicia.',
+                'Situado en los montes de la Comunidad de Montes Vecinales en Mano Común de Viladesuso, fue declarado Espacio Privado de Interés Natural (EPIN) en 2011 por la Consellería de Medio Rural, convirtiéndose en el primero de Galicia.',
+                'Located in the forest of the Viladesuso Community-Owned Commons, it was declared a Private Area of Natural Interest (EPIN) in 2011 by the Galician Department of Rural Affairs, the first in Galicia.'),
+              T('Con posterioridade, no ano 2017, incluíuse no Catálogo galego de árbores senlleiras na categoría de formación senlleira.',
+                'Posteriormente, en 2017, se incluyó en el Catálogo gallego de árboles singulares en la categoría de formación singular.',
+                'Later, in 2017, it was added to the Galician Catalogue of Outstanding Trees as an outstanding formation.')] },
+        { h: T('Onde está', 'Dónde está', 'Where it is'),
+          p: [T('O sobreiral ten unha superficie aproximada de 7 hectáreas e forma parte da oferta turística natural do Concello de Oia, incluído na Ruta Máxica de Oia. Atópase na serra da Groba, nos montes denominados Faro e Pousiño, no canón do río Broi.',
+                'El alcornocal tiene una superficie aproximada de 7 hectáreas y forma parte de la oferta turística natural del Concello de Oia, incluido en la Ruta Máxica de Oia. Se encuentra en la sierra de A Groba, en los montes denominados Faro y Pousiño, en el cañón del río Broi.',
+                'The cork-oak wood covers about 7 hectares and is part of the natural attractions of the municipality of Oia, included in the Ruta Máxica de Oia. It lies in the Serra da Groba, on the hills known as Faro and Pousiño, in the gorge of the river Broi.'),
+              T('A presenza de sobreiras na contorna está impresa na toponimia: o barrio máis próximo a elas recibe o nome de «O Sobral».',
+                'La presencia de alcornoques en el entorno está impresa en la toponimia: el barrio más próximo recibe el nombre de «O Sobral».',
+                'The cork oaks are written into local place names: the nearest hamlet is called “O Sobral”.')] },
+        { h: T('Un monte con memoria', 'Un monte con memoria', 'A forest with a memory'),
+          p: [T('Historicamente o monte foi aproveitado en común polos veciños da aldea para a obtención de esquilmo, leña e pasto. Onde hoxe están as Sobreiras do Faro foi outrora zona de pastoreo e de aproveitamento do estrume para estrar as cortes e obter o esterco necesario para fertilizar as leiras. A cortiza das sobreiras tamén era un produto demandado.',
+                'Históricamente el monte fue aprovechado en común por los vecinos de la aldea para obtener esquilmo, leña y pasto. Donde hoy están las Sobreiras do Faro hubo antaño zona de pastoreo y de aprovechamiento del estrume (hojarasca y matorral) para cubrir el suelo de las cuadras y obtener el estiércol con el que fertilizar las fincas. El corcho de los alcornoques también era un producto demandado.',
+                'Historically the villagers used the forest in common for litter, firewood and grazing. Where the Sobreiras do Faro stand today was once pasture, and the place where scrub was cut to bed the byres and make the manure that fertilised the fields. Cork from the trees was also in demand.'),
+              T('Algúns dos veciños máis anciáns da aldea recordan uns poucos pés illados, pois xogaban ao agocho nas sobreiras máis vellas mentres o gando pacía.',
+                'Algunos de los vecinos más ancianos de la aldea recuerdan unos pocos pies aislados: jugaban al escondite entre los alcornoques más viejos mientras el ganado pastaba.',
+                'Some of the oldest villagers remember just a few scattered trees: they played hide-and-seek among the oldest cork oaks while the cattle grazed.'),
+              T('A existencia destes exemplares, o abandono dos usos tradicionais, a escasa intervención humana e o paso do tempo deron orixe a unha formación natural cun marcado e excepcional carácter mediterráneo.',
+                'La existencia de estos ejemplares, el abandono de los usos tradicionales, la escasa intervención humana y el paso del tiempo dieron origen a una formación natural de marcado y excepcional carácter mediterráneo.',
+                'Those surviving trees, the end of traditional uses, little human intervention and the passage of time gave rise to a natural formation of marked and exceptional Mediterranean character.')] }
+      ] },
+    { id: 'habitats-de-interese-comunitario', img: 'g-uceiras.webp', soon: false,
+      n: T('Hábitats naturais de interese comunitario', 'Hábitats naturales de interés comunitario', 'Natural habitats of Community interest'),
+      s: T('Directiva Hábitats da Unión Europea', 'Directiva Hábitats de la Unión Europea', 'EU Habitats Directive'),
+      card: T('Seis hábitats da Directiva Hábitats, dous deles prioritarios.', 'Seis hábitats de la Directiva Hábitats, dos de ellos prioritarios.', 'Six Habitats Directive habitats, two of them priority types.'),
+      i: T('Os montes de Viladesuso contan cunha importante riqueza ambiental e paisaxística, na que destacan diversos hábitats naturais incluídos na Directiva Hábitats da Unión Europea, pola súa relevancia ecolóxica e polo interese que presentan para a conservación da biodiversidade.',
+           'Los montes de Viladesuso cuentan con una importante riqueza ambiental y paisajística, en la que destacan diversos hábitats naturales incluidos en la Directiva Hábitats de la Unión Europea, por su relevancia ecológica y por su interés para la conservación de la biodiversidad.',
+           'The Viladesuso hills hold a rich environmental and scenic heritage, notably several natural habitats listed in the EU Habitats Directive for their ecological importance and their value for biodiversity conservation.'),
+      outro: T('En conxunto, estes hábitats constitúen un patrimonio natural de gran valor para a Comunidade de Montes de Viladesuso. A súa conservación resulta fundamental para protexer a biodiversidade local, manter o equilibrio ecolóxico, preservar os recursos naturais e garantir a continuidade destes ecosistemas para as xeracións futuras.',
+               'En conjunto, estos hábitats constituyen un patrimonio natural de gran valor para la Comunidad de Montes de Viladesuso. Su conservación es fundamental para proteger la biodiversidad local, mantener el equilibrio ecológico, preservar los recursos naturales y garantizar la continuidad de estos ecosistemas para las generaciones futuras.',
+               'Together, these habitats are a natural heritage of great value for the Viladesuso community. Conserving them is essential to protect local biodiversity, keep the ecological balance, preserve natural resources and ensure these ecosystems endure for future generations.'),
+      hab: [
+        { c: '9330', pr: false, n: T('Bosques de sobreiras', 'Alcornocales de Quercus suber', 'Quercus suber forests'),
+          l: T('Formacións forestais dominadas polo Quercus suber, características de solos ácidos e climas de influencia oceánica, que contribúen á diversidade dos ecosistemas forestais e ofrecen refuxio e alimento a numerosas especies.',
+               'Formaciones forestales dominadas por Quercus suber, características de suelos ácidos y climas de influencia oceánica, que contribuyen a la diversidad de los ecosistemas forestales y ofrecen refugio y alimento a numerosas especies.',
+               'Woodland dominated by Quercus suber, typical of acid soils and oceanic-influenced climates, adding to the diversity of forest ecosystems and offering shelter and food to many species.'),
+          def: T('Bosques mediterráneos de climas relativamente oceánicos e substratos ácidos dominados pola sobreira (Quercus suber).', 'Bosques mediterráneos de climas relativamente oceánicos y sustratos ácidos dominados por el alcornoque (Quercus suber).', 'Mediterranean forests of relatively oceanic climates and acid substrates, dominated by cork oak (Quercus suber).'),
+          eco: T('Aparecen no cuadrante suroccidental, en Cataluña, en Levante e no noroeste peninsular, con manifestacións menores na cornixa cantábrica, no Sistema Ibérico e en Ceuta. Viven ata os 1000 m en climas suaves con precipitacións superiores a 600–800 mm e en solos silíceos. A sobreira chega a formar bosques densos, ricos e complexos, sobre todo nas áreas máis cálidas e húmidas, e tamén bosques mixtos con aciñeiras, carballos ou cerquiños.',
+                 'Aparecen en el cuadrante suroccidental, en Cataluña, en Levante y en el noroeste peninsular, con manifestaciones menores en la cornisa cantábrica, en el Sistema Ibérico y en Ceuta. Viven hasta los 1000 m en climas suaves con precipitaciones superiores a 600–800 mm y en suelos silíceos. El alcornoque llega a formar bosques densos, ricos y complejos, sobre todo en las áreas más cálidas y húmedas, y también bosques mixtos con encinas, quejigos lusitanos o melojos.',
+                 'Found in the south-west, Catalonia, the Levant and the north-west of the Peninsula, with smaller stands along the Cantabrian coast, the Iberian System and Ceuta. They grow up to 1000 m in mild climates with over 600–800 mm of rain, on siliceous soils. Cork oak can form dense, rich and complex forests, especially in the warmest, wettest areas, and mixed woods with holm, Lusitanian or Pyrenean oaks.'),
+          flora: T('No estrato inferior: Arbutus unedo, Viburnum tinus, Phillyrea angustifolia, Laurus nobilis, Myrtus communis; trepadoras (Lonicera, Smilax), fentos (Asplenium onopteris, Pteridium aquilinum) e herbas nemorais. No mato de substitución, breixos (Erica scoparia, E. australis, E. umbellata, Calluna vulgaris), xaras e, nas zonas máis oceánicas, toxos (Ulex).',
+                   'En el estrato inferior: Arbutus unedo, Viburnum tinus, Phillyrea angustifolia, Laurus nobilis, Myrtus communis; trepadoras (Lonicera, Smilax), helechos (Asplenium onopteris, Pteridium aquilinum) y hierbas nemorales. En el matorral de sustitución, brezos (Erica scoparia, E. australis, E. umbellata, Calluna vulgaris), cistáceas y, en las localidades más oceánicas, tojos (Ulex).',
+                   'Understorey: Arbutus unedo, Viburnum tinus, Phillyrea angustifolia, Laurus nobilis, Myrtus communis; climbers (Lonicera, Smilax), ferns (Asplenium onopteris, Pteridium aquilinum) and woodland herbs. Replacement scrub has heaths (Erica scoparia, E. australis, E. umbellata, Calluna vulgaris), rockroses and, in the most oceanic sites, gorse (Ulex).'),
+          fauna: T('A fauna do bosque mediterráneo é moi variada, con especies forestais como o gato bravo, o xabarín, o corzo, o rabilongo ou a pomba torcaz.', 'La fauna del bosque mediterráneo es muy variada, con especies forestales como el gato montés, el jabalí, el ciervo, el rabilargo o la paloma torcaz.', 'Mediterranean forest wildlife is very varied, with forest species such as wildcat, wild boar, deer, azure-winged magpie and woodpigeon.') },
+        { c: '9230', pr: false, n: T('Carballeiras galaico-portuguesas', 'Robledales galaico-portugueses', 'Galician-Portuguese oak woods'),
+          l: T('Bosques galaico-portugueses de carballos e rebolos, propios dos solos silíceos e representativos da vexetación autóctona galega. Teñen un importante valor ecolóxico pola súa composición vexetal e pola súa función na conservación dos solos e no mantemento da fauna asociada aos ecosistemas forestais.',
+               'Bosques galaico-portugueses de robles y melojos, propios de suelos silíceos y representativos de la vegetación autóctona gallega. Tienen un importante valor ecológico por su composición vegetal y por su función en la conservación de los suelos y en el mantenimiento de la fauna asociada a los ecosistemas forestales.',
+               'Galician-Portuguese woods of pedunculate and Pyrenean oak, typical of siliceous soils and representative of native Galician vegetation. They are ecologically valuable for their plant make-up and their role in protecting soils and sustaining forest wildlife.'),
+          def: T('Bosques galaico-portugueses con Quercus robur e Quercus pyrenaica.', 'Bosques galaico-portugueses con Quercus robur y Quercus pyrenaica.', 'Galician-Portuguese forests with Quercus robur and Quercus pyrenaica.'),
+          eco: T('Crecen sobre todo nos sistemas montañosos do cuadrante noroccidental da Península Ibérica, con menor representación noutras zonas silíceas do leste e do sur. Son bosques de substratos ácidos, substituídos a maior altitude por piñeirais, faiais ou matogueiras de montaña e, a menor altitude ou con menos choiva, por aciñeirais ou sobreirais.',
+                 'Crecen sobre todo en los sistemas montañosos del cuadrante noroccidental de la Península Ibérica, con menor representación en otras zonas silíceas del este y del sur. Son bosques de sustratos ácidos, sustituidos a mayor altitud por pinares, hayedos o matorrales de montaña y, a menor altitud o con menos precipitación, por encinares o alcornocales.',
+                 'They grow mainly in the mountains of the north-western Iberian Peninsula, with fewer stands in other siliceous areas of the east and south. They are forests of acid substrates, replaced higher up by pine, beech or mountain scrub and, lower down or with less rain, by holm-oak or cork-oak woods.'),
+          flora: null, fauna: null },
+        { c: '8230', pr: false, n: T('Rochedos silíceos con vexetación pioneira', 'Roquedos silíceos con vegetación pionera', 'Siliceous rock with pioneer vegetation'),
+          l: T('Desenvólvense sobre afloramentos rochosos e pequenas superficies de solo pouco desenvolvido. Neles medran especies adaptadas a condicións de escasa dispoñibilidade de auga, como determinadas plantas crasas, musgos e liques, algunhas delas de especial interese bioxeográfico.',
+               'Se desarrollan sobre afloramientos rocosos y pequeñas superficies de suelo poco desarrollado. En ellos crecen especies adaptadas a la escasez de agua, como determinadas plantas crasas, musgos y líquenes, algunas de especial interés biogeográfico.',
+               'They develop on rock outcrops and small patches of thin soil, where species adapted to little water grow: certain succulents, mosses and lichens, some of special biogeographical interest.'),
+          def: T('Repisas, chans e rochedos silíceos horizontais con solos incipientes, colonizados por vexetación dominada por plantas crasas perennes ou anuais (Sedo-Scleranthion, Sedo albi-Veronicion dillenii).', 'Repisas, rellanos y roquedos silíceos horizontales con suelos incipientes, colonizados por vegetación dominada por plantas crasas perennes o anuales (Sedo-Scleranthion, Sedo albi-Veronicion dillenii).', 'Siliceous ledges and flat rock with incipient soils, colonised by vegetation dominated by perennial or annual succulents (Sedo-Scleranthion, Sedo albi-Veronicion dillenii).'),
+          eco: T('Distribúense por todos os sistemas montañosos silíceos da Península. Os solos, derivados da meteorización da rocha nai, reteñen pouca auga, e son colonizados por plantas resistentes á seca, crasas (acumulan auga nas follas) ou de pequeno porte (anuais e efémeras).', 'Se distribuyen por todos los sistemas montañosos silíceos de la Península. Los suelos, derivados de la meteorización de la roca madre, retienen poca agua, y son colonizados por plantas resistentes a la sequía, crasas (acumulan agua en sus hojas) o de pequeño porte (anuales y efímeras).', 'Found in all the siliceous mountain ranges of the Peninsula. Soils weathered from the bedrock hold little water and are colonised by drought-resistant plants, succulents (storing water in their leaves) or small annuals and ephemerals.'),
+          flora: T('Especies dos xéneros Sempervivum e Sedum (S. anglicum, S. arenarium, S. brevifolium…), Silene rupestris, Scleranthus, gramíneas como Agrostis truncatula ou Aira praecox. No clima oceánico do noroeste levan endemismos de distribución moi restrinxida, como Sedum pruinatum, Thymus caespititius ou Centaurea corcubionensis. Son constantes os liques (Rhizocarpon, Ramalina) e os musgos (Polytrichum, Ceratodon).', 'Especies de los géneros Sempervivum y Sedum (S. anglicum, S. arenarium, S. brevifolium…), Silene rupestris, Scleranthus, gramíneas como Agrostis truncatula o Aira praecox. En el clima oceánico del noroeste llevan endemismos de distribución muy restringida, como Sedum pruinatum, Thymus caespititius o Centaurea corcubionensis. Son constantes los líquenes (Rhizocarpon, Ramalina) y los musgos (Polytrichum, Ceratodon).', 'Sempervivum and Sedum species (S. anglicum, S. arenarium, S. brevifolium…), Silene rupestris, Scleranthus, grasses such as Agrostis truncatula or Aira praecox. In the oceanic north-west they hold very localised endemics such as Sedum pruinatum, Thymus caespititius or Centaurea corcubionensis. Lichens (Rhizocarpon, Ramalina) and mosses (Polytrichum, Ceratodon) are constant.'),
+          fauna: T('Non teñen fauna específica, máis alá da propia dos medios rochosos en xeral.', 'Carecen de fauna específica, más allá de la propia de los medios rupestres en general.', 'No specific fauna beyond that of rocky habitats in general.') },
+        { c: '4030', pr: false, n: T('Breixeiras secas europeas', 'Brezales secos europeos', 'European dry heaths'),
+          l: T('Formacións de matogueira caracterizadas pola presenza de breixos, toxos e outras especies arbustivas propias de solos ácidos.', 'Formaciones de matorral caracterizadas por la presencia de brezos, tojos y otras especies arbustivas propias de suelos ácidos.', 'Scrub formations of heather, gorse and other shrubs typical of acid soils.'),
+          def: T('Breixeiras, xaral-breixeiras e breixeiras-toxais ibéricos de solos ácidos máis ou menos secos, dominados por especies de Erica, Calluna, Ulex, Cistus ou Stauracanthus.', 'Brezales, jaral-brezales y brezales-tojales ibéricos de suelos ácidos más o menos secos, dominados por especies de Erica, Calluna, Ulex, Cistus o Stauracanthus.', 'Iberian heaths, rockrose-heaths and heath-gorse of more or less dry acid soils, dominated by Erica, Calluna, Ulex, Cistus or Stauracanthus.'),
+          eco: T('Crecen sobre todo en zonas de influencia atlántica do norte e oeste peninsular, dende o nivel do mar ata uns 1900 m, en solos sen carbonatos, a miúdo substituíndo faiais, carballeiras, piñeirais, sobreirais e aciñeirais.', 'Crecen sobre todo en zonas de influencia atlántica del norte y oeste peninsular, desde el nivel del mar hasta unos 1900 m, en suelos sin carbonatos, a menudo sustituyendo a hayedos, robledales, pinares, alcornocales y encinares.', 'Mainly in Atlantic-influenced areas of the north and west of the Peninsula, from sea level to about 1900 m, on carbonate-free soils, often replacing beech, oak, pine, cork-oak and holm-oak woods.'),
+          flora: T('Formacións arbustivas, a miúdo densas, de talla media a baixa. As do noroeste levan Erica ciliaris e E. cinerea e toxos como Ulex europaeus, U. gallii ou U. minor, con elementos cántabro-atlánticos como Daboecia cantabrica ou Pterospartum tridentatum.', 'Formaciones arbustivas, a menudo densas, de talla media a baja. Las del noroeste llevan Erica ciliaris y E. cinerea y tojos como Ulex europaeus, U. gallii o U. minor, con elementos cántabro-atlánticos como Daboecia cantabrica o Pterospartum tridentatum.', 'Often dense, medium to low shrub formations. In the north-west they include Erica ciliaris and E. cinerea and gorses such as Ulex europaeus, U. gallii or U. minor, with Cantabrian-Atlantic elements like Daboecia cantabrica or Pterospartum tridentatum.'),
+          fauna: T('Especies de mato e de medios abertos.', 'Especies de matorral y medios abiertos.', 'Scrub and open-country species.') },
+        { c: '4020', pr: true, n: T('Breixeiras húmidas atlánticas', 'Brezales húmedos atlánticos', 'Atlantic wet heaths'),
+          l: T('Hábitat prioritario asociado a solos húmidos ou con tendencia á formación de turba, no que destacan especies como Erica ciliaris e Erica tetralix.', 'Hábitat prioritario asociado a suelos húmedos o con tendencia a la formación de turba, en el que destacan especies como Erica ciliaris y Erica tetralix.', 'A priority habitat on wet or peat-forming soils, with species such as Erica ciliaris and Erica tetralix.'),
+          def: T('Breixeiras húmidas atlánticas de zonas temperadas de Erica ciliaris e Erica tetralix: formacións hixrófilas dominadas por breixos sobre solos húmidos ou con tendencia turbosa.', 'Brezales húmedos atlánticos de zonas templadas de Erica ciliaris y Erica tetralix: formaciones higrófilas dominadas por brezos sobre suelos húmedos o con tendencia turbosa.', 'Temperate Atlantic wet heaths with Erica ciliaris and Erica tetralix: moisture-loving heath formations on wet or peaty soils.'),
+          eco: T('Propias de substratos ácidos húmidos ou encharcados, máis frecuentes no cuadrante noroccidental e na cornixa cantábrica. Solos mal drenados, de climas frescos e húmidos, dende o nivel do mar ata os 2000 m. Forman mosaicos en ladeiras de pouca pendente ou depresións onde se acumula a auga, e en solos máis encharcados contactan coas turbeiras ácidas.', 'Propios de sustratos ácidos húmedos o encharcados, más frecuentes en el cuadrante noroccidental y la cornisa cantábrica. Suelos mal drenados, de climas frescos y húmedos, desde el nivel del mar hasta los 2000 m. Forman mosaicos en piedemontes de poca pendiente o depresiones donde se acumula el agua, y en suelos más encharcados contactan con las turberas ácidas.', 'On wet or waterlogged acid ground, most common in the north-west and along the Cantabrian coast. Poorly drained soils in cool, wet climates, from sea level to 2000 m. They form mosaics on gentle slopes or hollows where water gathers and, on wetter ground, meet acid bogs.'),
+          flora: T('Dominadas case sempre pola queiruga de turbeira (Erica tetralix), a miúdo con E. ciliaris, Calluna vulgaris, xestas propias destes medios (Genista anglica, G. berberidea, G. micrantha) e outras plantas hidrófilas como Molinia caerulea ou Potentilla erecta.', 'Dominados casi siempre por el brezo de turbera (Erica tetralix), a menudo con E. ciliaris, Calluna vulgaris, genistas propias de estos medios (Genista anglica, G. berberidea, G. micrantha) y otras plantas hidrófilas como Molinia caerulea o Potentilla erecta.', 'Almost always dominated by cross-leaved heath (Erica tetralix), often with E. ciliaris, Calluna vulgaris, wetland Genista species (G. anglica, G. berberidea, G. micrantha) and other moisture-loving plants such as Molinia caerulea or Potentilla erecta.'),
+          fauna: T('Unha especie típica é a lagarta vivípara (Zootoca vivipara).', 'Una especie típica es la lagartija de turbera (Zootoca vivipara).', 'A typical species is the viviparous lizard (Zootoca vivipara).') },
+        { c: '7110', pr: true, n: T('Turbeiras altas activas', 'Turberas altas activas', 'Active raised bogs'),
+          l: T('Hábitat prioritario pola súa singularidade e importancia ecolóxica. Estes ecosistemas húmidos caracterízanse pola acumulación progresiva de materia orgánica e pola presenza de brións do xénero Sphagnum, que desempeñan un papel fundamental na retención da auga e no funcionamento destes medios.', 'Hábitat prioritario por su singularidad e importancia ecológica. Estos ecosistemas húmedos se caracterizan por la acumulación progresiva de materia orgánica y la presencia de musgos del género Sphagnum, fundamentales en la retención del agua y en el funcionamiento de estos medios.', 'A priority habitat for its rarity and ecological importance. These wetlands build up organic matter over time and are shaped by Sphagnum mosses, key to holding water and to how they work.'),
+          def: T('Humidais alimentados esencialmente pola choiva, nos que o nivel da auga está máis elevado que o nivel freático circundante. A acumulación de biomasa morta produce un abombamento do terreo.', 'Humedales alimentados esencialmente por la lluvia, en los que el nivel del agua está más elevado que el nivel freático circundante. La acumulación de biomasa muerta produce un abombamiento del terreno.', 'Wetlands fed essentially by rain, where the water level sits above the surrounding water table. Accumulated dead biomass makes the ground dome upwards.'),
+          eco: T('Preséntanse sobre todo no territorio cántabro-atlántico e pirenaico. O esfagno crece polo ápice mentres a súa base morre; as partes mortas descompóñense con dificultade en condicións encharcadas e pobres en osíxeno e acumúlanse en forma de turba. Así a turbeira medra en altura e pode chegar a depender só da choiva.', 'Se presentan sobre todo en el territorio cántabro-atlántico y pirenaico. El esfagno crece por el ápice mientras su base muere; las partes muertas se descomponen con dificultad en condiciones anegadas y pobres en oxígeno y se acumulan en forma de turba. Así la turbera crece en altura y puede llegar a depender solo de la lluvia.', 'Mainly in the Cantabrian-Atlantic and Pyrenean regions. Sphagnum grows at the tip while its base dies; the dead parts barely decompose in waterlogged, oxygen-poor conditions and build up as peat, so the bog rises and can come to depend on rain alone.'),
+          flora: T('Domina o xénero Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con outros brións. Entre as plantas con flor hai insectívoras como Drosera, ciperáceas como Eriophorum angustifolium ou Carex e ericáceas como Erica tetralix.', 'Domina el género Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con otros briófitos. Entre las plantas con flor hay insectívoras como Drosera, ciperáceas como Eriophorum angustifolium o Carex y ericáceas como Erica tetralix.', 'Sphagnum dominates (S. capillifolium, S. subnitens, S. compactum…) with other mosses. Flowering plants include insect-eating Drosera, sedges such as Eriophorum angustifolium or Carex, and heaths such as Erica tetralix.'),
+          fauna: T('Organismos acuáticos que viven na turba (anfibios, insectos…), a miúdo especies de montaña e de distribución restrinxida.', 'Organismos acuáticos que viven en la turba (anfibios, insectos…), a menudo especies de montaña y de distribución restringida.', 'Aquatic organisms living in the peat (amphibians, insects…), often mountain species with restricted ranges.') }
+      ] },
+    { id: 'as-burras', img: null, soon: true,
+      n: T('As burras', 'As burras', 'As burras'),
+      s: T('En preparación', 'En preparación', 'Coming soon'),
+      card: T('Contido en preparación.', 'Contenido en preparación.', 'Content coming soon.'),
+      i: T('{{texto_as_burras}}', '{{texto_as_burras}}', '{{texto_as_burras}}'), body: null }
+  ];
+  var HUB = { n: T('Espazos naturais de alto valor', 'Espacios naturales de alto valor', 'High-value natural areas'),
+    s: T('Patrimonio natural do monte veciñal', 'Patrimonio natural del monte vecinal', 'Natural heritage of the community forest'),
+    i: T('Humidais, bosques e hábitats de interese comunitario do monte veciñal de Viladesuso: o que coidamos e por que é valioso.', 'Humedales, bosques y hábitats de interés comunitario del monte vecinal de Viladesuso: lo que cuidamos y por qué es valioso.', 'Wetlands, woodlands and habitats of Community interest in the Viladesuso community forest: what we look after, and why it matters.'),
+    img: 'monte-1200.webp' };
+
+  /* ---------- 3. Render ---------- */
+  var page = null; PAGES.forEach(function (p) { if (p.id === pid) page = p; });
+  var isHub = pid === 'index';
+  if (!page && !isHub) return;
+
+  function hero(p) {
+    var img = p.img ? '<figure class="r-hero__img"><img src="../img/' + p.img + '" alt="" width="900" height="990"></figure>'
+      : '<figure class="r-hero__img e-ph"><span>' + esc(u('soon')) + '</span></figure>';
+    return '<div class="r-hero__copy">' +
+      '<nav class="e-crumb" aria-label="Breadcrumb" data-reveal><a class="link" href="../index.html#patrimonio">' + esc(u('crumb1')) + '</a><span aria-hidden="true">›</span>' +
+        (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="index.html">' + esc(u('crumb2')) + '</a>') + '</nav>' +
+      '<h1 class="r-title" data-reveal style="--i:1">' + esc(L(p.n)) + '</h1>' +
+      '<p class="r-sub" data-reveal style="--i:2">' + esc(L(p.s)) + '</p>' +
+      '<p class="r-intro" data-reveal style="--i:3">' + esc(L(p.i)) + '</p></div>' + img;
+  }
+  function factsHtml(f) {
+    return '<div class="wrap r-ficha e-ficha" style="--n:' + f.length + '">' + f.map(function (x, i) {
+      return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(L(x[0])) + '</span><strong>' + esc(L(x[1])) + '</strong></div>';
+    }).join('') + '</div>';
+  }
+  function cards(list) {
+    return '<div class="e-cards">' + list.map(function (p, i) {
+      var media = p.img ? '<img src="../img/' + p.img + '" alt="" loading="lazy" width="900" height="990">' : '<div class="e-ph e-ph--card"><span>' + esc(u('soon')) + '</span></div>';
+      return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
+        '<div><h3>' + esc(L(p.n)) + '</h3><span class="sci">' + esc(L(p.s)) + '</span><p>' + esc(L(p.card)) + '</p>' +
+        '<span class="meta">' + esc(p.soon ? u('soon') : u('open')) + ' <span class="arrow-i">→</span></span></div></a>';
+    }).join('') + '</div>';
+  }
+  function habHtml(h, i) {
+    var sheet = [['def', h.def], ['eco', h.eco], ['flora', h.flora], ['fauna', h.fauna]].filter(function (x) { return x[1]; });
+    return '<article class="e-hab' + (h.pr ? ' is-prio' : '') + '" data-reveal style="--i:' + (i % 3) + '">' +
+      '<header><span class="e-code">' + h.c + (h.pr ? '*' : '') + '</span>' + (h.pr ? '<span class="e-prio">' + esc(u('prio')) + '</span>' : '') + '</header>' +
+      '<h3>' + esc(L(h.n)) + '</h3><p>' + esc(L(h.l)) + '</p>' +
+      '<details><summary>' + esc(u('more')) + '</summary><p class="e-note">' + esc(u('moreNote')) + '</p><dl>' +
+      sheet.map(function (x) { return '<dt>' + esc(u(x[0])) + '</dt><dd>' + esc(L(x[1])) + '</dd>'; }).join('') + '</dl></details></article>';
+  }
+  var MAP = {"d":"M263.9 72.3 L269.6 73.2 L278.1 72.8 L282.4 72.3 L289.6 74.0 L296.2 77.4 L301.5 81.5 L302.5 87.2 L300.6 91.7 L297.4 94.4 L295.2 99.3 L295.0 104.2 L295.0 110.1 L293.1 116.3 L289.1 121.2 L286.1 125.2 L283.7 131.8 L285.2 141.2 L287.8 149.7 L289.1 158.6 L288.4 165.4 L289.7 170.9 L288.8 181.3 L296.7 196.4 L323.7 234.8 L337.9 246.5 L350.4 252.2 L364.9 252.0 L380.6 247.4 L391.6 237.2 L399.3 229.7 L407.4 220.0 L412.8 216.8 L420.4 221.4 L423.8 230.6 L422.8 239.9 L420.4 249.1 L416.4 259.9 L413.6 267.1 L408.7 276.9 L404.7 283.3 L402.2 290.0 L399.8 296.6 L399.0 301.9 L396.0 309.0 L399.2 313.4 L409.8 316.0 L420.0 316.4 L435.5 313.8 L448.5 313.0 L461.2 314.3 L469.7 314.5 L473.0 309.9 L478.0 308.5 L484.9 309.5 L489.1 311.6 L493.4 313.6 L499.2 314.1 L504.5 315.4 L509.1 316.1 L514.7 315.4 L518.5 317.3 L521.2 320.8 L522.2 323.6 L522.8 327.4 L525.9 330.3 L530.8 332.4 L534.8 331.9 L538.8 332.3 L542.6 333.1 L548.8 335.3 L553.9 336.1 L559.6 337.0 L570.3 336.5 L575.8 335.3 L579.8 333.6 L584.7 333.4 L588.7 333.4 L598.3 330.8 L606.3 327.0 L608.2 321.5 L607.8 315.3 L605.5 309.9 L604.5 304.1 L606.2 300.6 L613.9 299.1 L621.8 301.1 L626.8 301.3 L630.7 303.1 L633.4 306.5 L636.7 312.6 L637.7 316.8 L637.9 323.3 L638.2 328.7 L634.2 332.6 L626.9 332.8 L621.4 333.1 L618.0 334.4 L612.5 337.4 L608.5 339.3 L603.8 341.0 L599.6 342.5 L596.4 343.3 L590.0 344.6 L582.6 346.3 L578.5 347.6 L573.4 349.3 L569.6 351.2 L564.3 351.4 L557.1 349.7 L548.8 347.8 L543.9 347.2 L539.0 347.0 L533.5 345.7 L530.1 344.4 L524.2 342.1 L516.5 339.9 L509.1 337.2 L504.4 331.9 L499.3 329.1 L493.6 327.8 L489.2 327.0 L483.7 326.7 L478.2 327.7 L472.8 329.0 L470.2 329.8 L464.9 330.1 L458.9 330.2 L454.7 330.7 L445.3 330.9 L439.6 332.4 L435.8 334.2 L430.9 335.8 L426.8 337.0 L420.5 339.1 L414.2 341.0 L408.2 344.0 L403.5 346.7 L397.2 350.9 L393.3 356.1 L390.2 362.2 L389.0 367.0 L389.2 370.4 L390.2 375.0 L391.4 379.4 L390.1 383.3 L388.2 388.1 L388.8 394.5 L390.9 398.3 L393.5 400.7 L395.8 402.9 L397.6 405.7 L397.6 409.7 L397.4 413.2 L397.7 416.2 L399.4 420.4 L401.3 423.7 L404.1 426.8 L406.7 429.2 L407.6 431.0 L408.9 434.2 L408.9 438.7 L407.6 442.7 L404.8 450.6 L406.5 455.6 L409.2 460.5 L414.3 465.8 L419.4 470.4 L424.7 474.9 L431.1 480.4 L436.2 488.5 L439.4 495.9 L440.5 504.4 L441.6 509.0 L443.1 512.9 L444.4 516.8 L448.8 520.9 L454.5 525.7 L459.9 529.1 L464.8 530.1 L470.1 534.8 L479.5 537.6 L489.5 539.3 L502.1 541.1 L510.9 540.9 L520.6 537.5 L529.8 532.2 L539.2 524.5 L546.8 517.4 L548.8 512.0 L549.8 507.0 L552.6 500.6 L555.8 495.5 L557.7 491.6 L559.2 489.6 L561.9 485.6 L568.4 482.1 L575.4 478.2 L585.4 474.1 L592.5 471.2 L598.7 467.2 L604.5 463.8 L610.4 460.6 L614.6 455.8 L616.6 451.9 L621.9 446.3 L626.8 444.9 L629.4 441.7 L630.4 438.2 L634.9 435.7 L640.0 432.8 L644.5 430.7 L649.5 427.2 L653.8 426.5 L659.7 425.2 L666.3 422.0 L676.7 419.8 L683.8 419.8 L693.2 417.3 L697.2 415.0 L702.4 412.4 L708.5 409.3 L716.9 407.2 L725.2 403.0 L735.5 398.6 L741.6 399.7 L745.1 402.3 L746.5 407.5 L749.1 410.3 L754.2 412.6 L759.2 415.7 L759.2 418.7 L753.3 419.9 L748.6 420.1 L741.6 420.3 L735.0 420.1 L725.2 420.6 L717.4 423.4 L712.3 430.9 L708.5 434.7 L703.8 440.7 L698.7 446.7 L688.1 445.6 L682.8 439.2 L667.6 436.4 L656.6 431.3 L640.5 440.5 L644.1 446.8 L639.1 449.9 L634.2 454.8 L629.0 460.9 L622.2 465.6 L614.2 471.9 L608.8 478.0 L605.3 485.1 L601.3 491.2 L595.2 496.1 L588.2 500.1 L575.8 505.7 L566.1 511.3 L560.5 516.7 L555.4 523.5 L549.3 531.3 L533.8 538.1 L529.8 541.2 L522.8 547.0 L517.6 552.9 L509.9 558.3 L499.8 562.3 L495.1 563.9 L489.0 567.0 L483.1 569.1 L475.1 569.8 L467.4 570.0 L459.0 570.0 L453.1 569.8 L447.2 567.7 L441.6 565.1 L434.8 561.6 L429.4 560.6 L417.5 559.9 L410.5 562.6 L399.9 564.3 L381.6 556.3 L371.0 551.2 L361.4 543.3 L356.6 536.3 L355.1 525.7 L359.3 520.2 L362.3 517.6 L367.0 515.9 L370.4 512.7 L370.4 509.5 L365.7 500.9 L361.6 489.2 L358.9 477.9 L357.0 470.7 L354.2 466.0 L346.1 459.0 L343.6 455.8 L339.3 448.6 L335.3 441.8 L330.6 436.3 L322.1 434.8 L317.9 433.2 L310.7 433.5 L304.2 434.3 L298.4 437.1 L291.8 442.4 L282.1 446.3 L274.0 448.5 L268.2 447.9 L260.1 443.1 L253.3 434.5 L247.2 423.7 L242.1 410.8 L240.8 402.4 L241.2 394.1 L241.2 383.3 L243.8 371.6 L247.1 366.3 L254.9 361.3 L262.4 355.2 L271.2 351.3 L277.2 350.4 L300.1 349.4 L306.7 351.3 L312.1 354.4 L315.1 360.7 L322.1 370.2 L328.4 372.9 L333.4 380.7 L335.1 384.3 L338.1 387.3 L342.4 387.2 L345.0 386.4 L346.9 379.7 L348.1 373.3 L348.8 365.8 L347.4 357.4 L343.3 349.4 L339.1 343.0 L338.9 333.8 L339.8 319.3 L335.0 308.0 L333.2 303.7 L314.8 297.6 L302.9 296.5 L289.7 294.2 L281.4 293.7 L276.5 294.3 L269.9 292.4 L262.9 290.0 L259.3 287.1 L260.0 283.3 L267.4 277.5 L269.7 272.2 L270.6 264.8 L269.9 256.1 L268.7 248.6 L265.1 241.6 L262.3 237.8 L257.8 232.9 L256.2 227.1 L256.8 221.7 L257.2 215.5 L256.1 204.4 L255.6 197.4 L260.0 190.4 L259.6 181.7 L256.8 175.4 L254.9 170.5 L255.1 166.0 L255.1 157.5 L253.2 146.5 L251.0 139.7 L248.1 130.7 L245.9 120.1 L248.5 111.2 L250.6 100.6 L249.1 90.2 L247.7 84.9 L246.5 79.6 L247.3 75.5 L248.6 72.1 L250.9 70.8 L256.2 70.0 L263.9 72.3Z","s":1.4773,"grid":[["v",39.9,513050],["v",113.7,513100],["v",187.6,513150],["v",261.5,513200],["v",335.3,513250],["v",409.2,513300],["v",483.1,513350],["v",556.9,513400],["v",630.8,513450],["v",704.7,513500],["v",778.5,513550],["v",852.4,513600],["v",926.3,513650],["h",625.6,4655400],["h",551.7,4655450],["h",477.9,4655500],["h",404.0,4655550],["h",330.1,4655600],["h",256.3,4655650],["h",182.4,4655700],["h",108.5,4655750],["h",34.7,4655800]]};
+  function mapHtml() {
+    var g = MAP.grid.map(function (l) { return l[0] === 'v' ? '<line x1="' + l[1] + '" y1="0" x2="' + l[1] + '" y2="640"/>' : '<line x1="0" y1="' + l[1] + '" x2="1000" y2="' + l[1] + '"/>'; }).join('');
+    var bar = Math.round(100 * MAP.s);
+    return '<section class="section section--alt" aria-labelledby="e-map-t"><div class="wrap">' +
+      '<h2 class="h2" id="e-map-t" data-reveal>' + esc(u('mapT')) + '</h2>' +
+      '<figure class="r-mapbox e-map" data-reveal><svg viewBox="0 0 1000 640" role="img" aria-label="' + esc(u('mapT')) + ': Vila de Suso, 2,36 ha">' +
+        '<defs><pattern id="e-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#5F93AE" stroke-width="2" opacity=".35"/></pattern></defs>' +
+        '<rect width="1000" height="640" fill="#F1F7F3"/><g stroke="#BCE0C9" stroke-width="1" opacity=".8">' + g + '</g>' +
+        '<path class="e-poly-halo" d="' + MAP.d + '"/><path class="e-poly" d="' + MAP.d + '"/><path d="' + MAP.d + '" fill="url(#e-hatch)"/>' +
+        '<g font-family="Karla, sans-serif" fill="#1F3B33"><g transform="translate(940 60)"><path d="M0 -26 L10 8 L0 2 L-10 8Z" fill="#1F3B33"/><text y="28" text-anchor="middle" font-size="15" font-weight="700">N</text></g>' +
+        '<g transform="translate(40 600)"><rect width="' + bar + '" height="8" fill="#1F3B33"/><rect width="' + (bar / 2) + '" height="8" fill="#fff" stroke="#1F3B33"/><text y="-8" font-size="14">0</text><text x="' + bar + '" y="-8" font-size="14" text-anchor="middle">100 m</text></g>' +
+        '<text x="40" y="52" font-family="Fraunces, serif" font-size="24">Vila de Suso</text><text x="40" y="78" font-size="14" fill="#4A665C">IZHG 114041 · 2,36 ha</text></g>' +
+      '</svg><figcaption>' + esc(u('mapNote')) + '</figcaption></figure>' +
+      '<p class="e-links" data-reveal><a class="link" href="../data/humidal-vila-de-suso.geojson" download>' + esc(u('geo')) + ' ↓</a>' +
+      '<a class="link" href="https://mapas.xunta.gal/visores/conservaciondanatureza/" target="_blank" rel="noopener">' + esc(u('visor')) + ' ↗</a>' +
+      '<a class="link" href="../docs/DOG-2023-inventario-zonas-humidas.pdf" target="_blank" rel="noopener">' + esc(u('dog')) + ' ↗</a>' +
+      '<a class="link" href="https://www.google.com/maps/search/?api=1&query=42.052137,-8.838926" target="_blank" rel="noopener">' + esc(u('gmaps')) + ' ↗</a></p>' +
+      '</div></section>';
+  }
+
+  function render() {
+    root.lang = lang;
+    var p = isHub ? HUB : page;
+    document.title = L(p.n) + ' · Montes de Viladesuso';
+    $('#e-back').textContent = u('back');
+    $('#e-home').textContent = u('home');
+    $('#e-hero').innerHTML = hero(p);
+    var out = '';
+    if (isHub) {
+      out += '<section class="section"><div class="wrap">' + cards(PAGES) + '</div></section>';
+    } else {
+      if (page.facts) out += factsHtml(page.facts);
+      if (page.body) {
+        out += '<section class="section"><div class="wrap e-prose">' + page.body.map(function (b, i) {
+          return '<div class="e-block" data-reveal style="--i:' + (i % 2) + '"><h2 class="h3">' + esc(L(b.h)) + '</h2>' + b.p.map(function (t) { return '<p>' + esc(L(t)) + '</p>'; }).join('') + '</div>';
+        }).join('') + '</div></section>';
+      } else if (!page.hab) {
+        out += '<section class="section"><div class="wrap e-prose"><p class="e-pending" data-reveal>{{texto_' + page.id.replace(/-/g, '_') + '}} · ' + esc(u('pending')) + '</p></div></section>';
+      }
+      if (page.hab) {
+        out += '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('habList')) + '</h2><div class="e-habs">' + page.hab.map(habHtml).join('') + '</div>' +
+          '<p class="e-outro" data-reveal>' + esc(L(page.outro)) + '</p></div></section>';
+      }
+      if (page.map && MAP) out += mapHtml();
+      out += '<section class="section' + (page.map ? '' : ' section--alt') + '"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('others')) + '</h2>' +
+        cards(PAGES.filter(function (x) { return x.id !== page.id; })) + '</div></section>';
+    }
+    $('#e-main').innerHTML = out;
+    $$('.lang [data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+    reveal();
+  }
+
+  /* ---------- 5. Movemento ---------- */
+  var io = 'IntersectionObserver' in window && motion ? new IntersectionObserver(function (en) {
+    en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12 }) : null;
+  function reveal() { $$('[data-reveal]:not(.in)').forEach(function (el) { if (io) io.observe(el); else el.classList.add('in'); }); }
+  var nav = $('#nav'), prog = $('.progress');
+  function onScroll() {
+    var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.setProperty('--p', Math.min(1, Math.max(0, y / max)).toFixed(4));
+    nav.classList.toggle('glass', y > 30);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- 6. Idioma ---------- */
+  $$('.lang [data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.lang === lang) return;
+      document.body.classList.add('lang-switching');
+      setTimeout(function () { lang = b.dataset.lang; store.set('mv-lang', lang); render(); onScroll(); document.body.classList.remove('lang-switching'); }, motion ? 180 : 0);
+    });
+  });
+
+  render();
+  onScroll();
+  requestAnimationFrame(function () { root.classList.add('ready'); });
+})();
