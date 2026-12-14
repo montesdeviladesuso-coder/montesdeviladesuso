@@ -711,3 +711,6 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 
 .e-sec-gal { padding-bottom: clamp(28px, 3.5vw, 48px); }
 .e-sec-vid { padding-top: clamp(28px, 3.5vw, 48px); }
+/* Landings de espazos/social: ritmo vertical máis compacto */
+.espazo-page .section { padding: clamp(32px, 4vw, 56px) 0; }
+.espazo-page .section .h2 { margin-bottom: clamp(18px, 2.2vw, 28px); }
