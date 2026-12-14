@@ -162,12 +162,7 @@
           eco: T('Preséntanse sobre todo no territorio cántabro-atlántico e pirenaico. O esfagno crece polo ápice mentres a súa base morre; as partes mortas descompóñense con dificultade en condicións encharcadas e pobres en osíxeno e acumúlanse en forma de turba. Así a turbeira medra en altura e pode chegar a depender só da choiva.', 'Se presentan sobre todo en el territorio cántabro-atlántico y pirenaico. El esfagno crece por el ápice mientras su base muere; las partes muertas se descomponen con dificultad en condiciones anegadas y pobres en oxígeno y se acumulan en forma de turba. Así la turbera crece en altura y puede llegar a depender solo de la lluvia.', 'Mainly in the Cantabrian-Atlantic and Pyrenean regions. Sphagnum grows at the tip while its base dies; the dead parts barely decompose in waterlogged, oxygen-poor conditions and build up as peat, so the bog rises and can come to depend on rain alone.'),
           flora: T('Domina o xénero Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con outros brións. Entre as plantas con flor hai insectívoras como Drosera, ciperáceas como Eriophorum angustifolium ou Carex e ericáceas como Erica tetralix.', 'Domina el género Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con otros briófitos. Entre las plantas con flor hay insectívoras como Drosera, ciperáceas como Eriophorum angustifolium o Carex y ericáceas como Erica tetralix.', 'Sphagnum dominates (S. capillifolium, S. subnitens, S. compactum…) with other mosses. Flowering plants include insect-eating Drosera, sedges such as Eriophorum angustifolium or Carex, and heaths such as Erica tetralix.'),
           fauna: T('Organismos acuáticos que viven na turba (anfibios, insectos…), a miúdo especies de montaña e de distribución restrinxida.', 'Organismos acuáticos que viven en la turba (anfibios, insectos…), a menudo especies de montaña y de distribución restringida.', 'Aquatic organisms living in the peat (amphibians, insects…), often mountain species with restricted ranges.') }
-      ] },
-    { id: 'as-burras', img: null, soon: true,
-      n: T('As burras', 'As burras', 'As burras'),
-      s: T('En preparación', 'En preparación', 'Coming soon'),
-      card: T('Contido en preparación.', 'Contenido en preparación.', 'Content coming soon.'),
-      i: T('{{texto_as_burras}}', '{{texto_as_burras}}', '{{texto_as_burras}}'), body: null }
+      ] }
   ];
   var HUB = { n: T('Espazos naturais de alto valor', 'Espacios naturales de alto valor', 'High-value natural areas'),
     s: T('Patrimonio natural do monte veciñal', 'Patrimonio natural del monte vecinal', 'Natural heritage of the community forest'),

@@ -11,7 +11,6 @@ PAGES = [
     ('humidal-da-groba', 'Humidal da Groba', 'Zona húmida «Vila de Suso» (IZHG 114041, 2,36 ha) do Inventario de zonas húmidas de Galicia, no monte de Viladesuso.'),
     ('sobreiras-do-faro', 'As Sobreiras do Faro', 'O bosque de carácter mediterráneo máis occidental de Europa: primeiro EPIN de Galicia (2011) e formación senlleira (2017).'),
     ('habitats-de-interese-comunitario', 'Hábitats naturais de interese comunitario', 'Hábitats da Directiva Hábitats no monte de Viladesuso: 9330, 9230, 8230, 4030, 4020* e 7110*.'),
-    ('as-burras', 'As burras', 'Espazos naturais de alto valor do monte veciñal de Viladesuso.'),
 ]
 SOCIAL = [
     ('index', 'Patrimonio social', 'Centro Cultural, área de lecer O Cabezo e presa de regadío dos Preáns: o patrimonio social construído pola Comunidade de Montes de Viladesuso.'),
