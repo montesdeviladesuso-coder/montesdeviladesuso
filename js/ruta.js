@@ -17,6 +17,12 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   // Imaxes: nome sen extensión = ilustración .svg; con extensión (p. ex. .webp) = fotografía
+  /* Fotos (.webp): recorte apaisado propio rv-*.webp para «Que verás»; ilustracións SVG: a de sempre */
+  var seeImg = function (n) {
+    var m = /^g-(.+)\.webp$/.exec(n);
+    return m ? '<img class="is-photo" src="../img/rv-' + m[1] + '.webp" alt="" loading="lazy" width="900" height="562">'
+      : '<img src="../img/' + imgFile(n) + '" alt="" loading="lazy" width="900" height="1100">';
+  };
   var imgFile = function (n) { return /\.[a-z0-9]+$/i.test(n) ? n : n + '.svg'; };
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -79,7 +85,7 @@
     $('#r-see-title').textContent = u('see');
     $('#r-see').innerHTML = route.see.map(function (gi, i) {
       var g = D.gallery[gi];
-      return '<article class="r-card" data-reveal style="--i:' + i + '"><img src="../img/' + imgFile(g.img) + '" alt="" loading="lazy" width="900" height="1100">' +
+      return '<article class="r-card" data-reveal style="--i:' + i + '">' + seeImg(g.img) +
         '<div><span class="gcard__badge">' + esc(L(g.b)) + '</span><h3>' + esc(L(g.n)) + '</h3>' + (L(g.sci) ? '<span class="sci">' + esc(L(g.sci)) + '</span>' : '') +
         '<p>' + esc(L(g.m)) + '</p></div></article>';
     }).join('');
