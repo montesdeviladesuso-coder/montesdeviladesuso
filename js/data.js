@@ -121,7 +121,7 @@ window.MV_DATA = (function () {
       n: T('Ruta Sobreiras do Faro II', 'Ruta Sobreiras do Faro II', 'Sobreiras do Faro trail II'), s: T('Dende Cano dos Mouros', 'Desde Cano dos Mouros', 'From Cano dos Mouros'),
       i: T('A variante curta: comeza no castro de Cano dos Mouros, sobre o seu outeiro rochoso, e baixa cara ao sobreiral polo monte.', 'La variante corta: empieza en el castro de Cano dos Mouros, sobre su otero rocoso, y baja hacia el alcornocal por el monte.', 'The short variant: it starts at the Cano dos Mouros hillfort, on its rocky knoll, and heads down through the forest to the cork oaks.'),
       see: [8, 0, 4] },
-    { id: 'r3', slug: 'ruta-patrimonial', img: 'g-mamoa.webp', via: ['acordo', 'mamoa', 'cano', 'petro', 'reisol'], c: '#B07A4E',
+    { id: 'r3', slug: 'ruta-patrimonial', img: 'r-mamoa.webp', via: ['acordo', 'mamoa', 'cano', 'petro', 'reisol'], c: '#B07A4E',
       n: T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), s: T('Mámoas, castro e petróglifos', 'Mámoas, castro y petroglifos', 'Mounds, hillfort and rock art'),
       i: T('Miles de anos de presenza humana nun só percorrido: a Pedra do Acordo, onde a xente se xuntaba para decidir; a mámoa neolítica da Cruz do Pau; o castro de Cano dos Mouros e os petróglifos.', 'Miles de años de presencia humana en un solo recorrido: la Pedra do Acordo, donde la gente se juntaba para decidir; la mámoa neolítica de Cruz do Pau; el castro de Cano dos Mouros y los petroglifos.', 'Thousands of years of human presence on one walk: the Pedra do Acordo, where people met to decide; the Neolithic mound at Cruz do Pau; the Cano dos Mouros hillfort and the rock carvings.'),
       see: [6, 7, 8, 9, 10] },
