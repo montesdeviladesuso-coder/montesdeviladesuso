@@ -16,7 +16,7 @@ SOCIAL = [
     ('index', 'Patrimonio social', 'Centro Cultural, área de lecer O Cabezo e presa de regadío dos Preáns: o patrimonio social construído pola Comunidade de Montes de Viladesuso.'),
     ('centro-cultural-de-viladesuso', 'Centro Cultural de Viladesuso', 'Equipamento polivalente da parroquia construído pola Comunidade de Montes dende arredor de 2000; acolle a Casa do Maior de Viladesuso.'),
     ('area-de-lecer-o-cabezo', 'Área de lecer O Cabezo', 'Antigo vertedoiro recuperado pola Comunidade de Montes como zona de lecer de arredor de 1.500 m².'),
-    ('presa-de-regadio-dos-preans', 'Presa de regadío dos Preáns', 'Infraestrutura hidráulica construída pola Comunidade de Montes nos anos 90 para o regadío das terras agrícolas.'),
+    ('presa-de-regadio-dos-preans', 'Presa de regadío dos Preáns', 'A antiga «Presa de rego de auga», reformada pola Comunidade de Montes nos anos 90 para mellorar o regadío das terras agrícolas.'),
 ]
 CULTURA = [
     ('index', 'Patrimonio cultural', 'Patrimonio cultural do monte veciñal de Viladesuso (Oia): castros, mámoas, petróglifos, o Outeiro Lobado, novos achados e inventario do patrimonio.'),

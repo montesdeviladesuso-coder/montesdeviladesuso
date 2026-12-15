@@ -241,24 +241,25 @@
     { id: 'presa-de-regadio-dos-preans', img: 's-preans.webp',
       n: T('Presa de regadío dos Preáns', 'Presa de riego de Os Preáns', 'Os Preáns irrigation dam'),
       s: T('Auga para as terras de cultivo', 'Agua para las tierras de cultivo', 'Water for the farmland'),
-      card: T('Infraestrutura hidráulica construída pola Comunidade nos anos 90 para o regadío.', 'Infraestructura hidráulica construida por la Comunidad en los años 90 para el riego.', 'Water infrastructure built by the community in the 1990s for irrigation.'),
-      i: T('A presa de regadío dos Preáns é unha infraestrutura hidráulica promovida e construída pola Comunidade de Montes durante a década dos anos 90.',
-           'La presa de riego de Os Preáns es una infraestructura hidráulica promovida y construida por la Comunidad de Montes durante la década de los años 90.',
-           'The Os Preáns irrigation dam is a piece of water infrastructure promoted and built by the community forest in the 1990s.'),
+      card: T('A vella «Presa de rego de auga», reformada pola Comunidade nos anos 90 para o regadío.', 'La antigua «Presa de rego de auga», reformada por la Comunidad en los años 90 para el riego.', 'The old “Presa de rego de auga”, renovated by the community in the 1990s for irrigation.'),
+      i: T('A presa dos Preáns xa existía: era coñecida como a «Presa de rego de auga». Durante a década dos anos 90, a Comunidade de Montes promoveu a súa reforma, que aumentou a capacidade da presa e mellorou as conexións e o caudal dos regos.',
+           'La presa de Os Preáns ya existía: se la conocía como la «Presa de rego de auga» (presa de riego). Durante la década de los años 90, la Comunidad de Montes promovió su reforma, que aumentó la capacidad de la presa y mejoró las conexiones y el caudal de los regueros.',
+           'The Os Preáns dam was already there, known as the “Presa de rego de auga” (irrigation water dam). In the 1990s the community forest promoted its renovation, which increased the dam’s capacity and improved the connections and flow of the irrigation channels.'),
       facts: [
-        [T('Construción', 'Construcción', 'Built'), T('Década de 1990', 'Década de 1990', '1990s')],
+        [T('Nome antigo', 'Nombre antiguo', 'Former name'), 'Presa de rego de auga'],
+        [T('Reforma', 'Reforma', 'Renovated'), T('Década de 1990', 'Década de 1990', '1990s')],
         [T('Iniciativa', 'Iniciativa', 'Initiative'), T('Comunidade de Montes', 'Comunidad de Montes', 'Community forest')],
         [T('Uso', 'Uso', 'Use'), T('Regadío das terras agrícolas', 'Riego de las tierras agrícolas', 'Irrigating farmland')]
       ],
       body: [
         { h: T('Almacenar e repartir a auga', 'Almacenar y repartir el agua', 'Storing and supplying water'),
-          p: [T('Foi construída co obxectivo de dotar a parroquia dun sistema de almacenamento e abastecemento de auga destinado ao regadío das terras agrícolas.',
-                'Se construyó con el objetivo de dotar a la parroquia de un sistema de almacenamiento y abastecimiento de agua destinado al riego de las tierras agrícolas.',
-                'It was built to give the parish a system for storing and supplying water to irrigate its farmland.')] },
+          p: [T('A reforma tivo como obxectivo mellorar o sistema de almacenamento e abastecemento de auga destinado ao regadío das terras agrícolas da parroquia: aumentouse a capacidade da presa e melloráronse as conexións e o caudal dos regos.',
+                'La reforma tuvo como objetivo mejorar el sistema de almacenamiento y abastecimiento de agua destinado al riego de las tierras agrícolas de la parroquia: se aumentó la capacidad de la presa y se mejoraron las conexiones y el caudal de los regueros.',
+                'The renovation set out to improve the parish’s system for storing and supplying water to irrigate its farmland: the dam’s capacity was increased and the connections and flow of the irrigation channels were improved.')] },
         { h: T('Ao servizo do campo', 'Al servicio del campo', 'Serving the fields'),
-          p: [T('A súa construción respondeu á necesidade de dispoñer dun recurso hídrico que permitise mellorar as condicións para o desenvolvemento das actividades agrícolas, facilitando o acceso á auga para o regadío e contribuíndo ao aproveitamento dos terreos de cultivo da parroquia.',
-                'Su construcción respondió a la necesidad de disponer de un recurso hídrico que permitiese mejorar las condiciones para el desarrollo de las actividades agrícolas, facilitando el acceso al agua para el riego y contribuyendo al aprovechamiento de los terrenos de cultivo de la parroquia.',
-                'It met the need for a water supply that would improve conditions for farming, making irrigation water available and helping the parish make the most of its cropland.')] }
+          p: [T('A súa reforma respondeu á necesidade de dispoñer dun recurso hídrico que permitise mellorar as condicións para o desenvolvemento das actividades agrícolas, facilitando o acceso á auga para o regadío e contribuíndo ao aproveitamento dos terreos de cultivo da parroquia.',
+                'Su reforma respondió a la necesidad de disponer de un recurso hídrico que permitiese mejorar las condiciones para el desarrollo de las actividades agrícolas, facilitando el acceso al agua para el riego y contribuyendo al aprovechamiento de los terrenos de cultivo de la parroquia.',
+                'The renovation met the need for a water supply that would improve conditions for farming, making irrigation water available and helping the parish make the most of its cropland.')] }
       ] }
   ];
   var HUB_S = { n: T('Patrimonio social', 'Patrimonio social', 'Social heritage'),
