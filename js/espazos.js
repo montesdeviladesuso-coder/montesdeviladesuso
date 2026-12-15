@@ -372,7 +372,7 @@
         [T('Ruta patrimonial: o camiño ata o castro', 'Ruta patrimonial: el camino hasta el castro', 'Heritage trail: the way to the hillfort'), '../rutas/ruta-patrimonial.html'],
         [T('A lenda do Rei Sol', 'La leyenda del Rei Sol', 'The Rei Sol legend'), '../index.html#patrimonio']
       ] },
-    { id: 'toponimia-do-monte', img: 'r-pedra-acordo.webp', topo: true,
+    { id: 'toponimia-do-monte', img: 'r-acordo.webp', topo: true,
       back: { t: T('Patrimonio', 'Patrimonio', 'Heritage'), h: '../index.html#patrimonio' },
       crumb: [[T('Patrimonio', 'Patrimonio', 'Heritage'), '../index.html#patrimonio']],
       n: T('Toponimia do monte', 'Toponimia del monte', 'Forest place names'),
