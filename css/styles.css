@@ -785,3 +785,8 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 @media (max-width: 700px) { .e-gal--row { flex-direction: column; } .e-gal--row .e-gal__it { flex: none; width: 100%; } }
 .e-gal--lead { flex-wrap: wrap; }
 .e-gal--lead .e-gal__it:first-child { flex: 0 0 100%; }
+/* Carteis das edicións */
+.e-ed__c { display: block; margin-top: 16px; width: 100%; max-width: 150px; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 24px -14px rgba(30, 60, 50, .55); transition: transform .4s var(--ease); }
+.e-ed__c:hover { transform: translateY(-3px) rotate(-1deg); }
+.e-ed__c img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { .e-ed__c { max-width: 140px; } }
