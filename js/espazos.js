@@ -207,7 +207,7 @@
                 'A lo largo de los años, el Centro Cultural se ha consolidado como un espacio fundamental para la convivencia, la participación ciudadana y la dinamización social de Viladesuso. Su versatilidad y diversidad de usos ponen de manifiesto la importancia de contar con infraestructuras comunitarias que respondan a las necesidades de la población y contribuyan a mejorar su calidad de vida.',
                 'Over the years the Cultural Centre has become essential to community life, civic participation and social activity in Viladesuso. Its versatility shows how much shared facilities matter in meeting people’s needs and improving their quality of life.')] }
       ] },
-    { id: 'area-de-lecer-o-cabezo', img: 'g-cabezo.svg', ph: 'photo',
+    { id: 'area-de-lecer-o-cabezo', img: 's-cabezo.webp',
       n: T('Área de lecer O Cabezo', 'Área recreativa O Cabezo', 'O Cabezo leisure area'),
       s: T('Dun vertedoiro a un lugar de encontro', 'De un vertedero a un lugar de encuentro', 'From rubbish tip to meeting place'),
       card: T('Un antigo vertedoiro convertido en zona de lecer e festa da veciñanza.', 'Un antiguo vertedero convertido en zona de recreo y fiesta del vecindario.', 'A former tip turned into a place for leisure and local celebrations.'),
@@ -221,6 +221,7 @@
         [T('Festas', 'Fiestas', 'Celebrations'), T('San Xoán e eventos das asociacións', 'San Juan y eventos de las asociaciones', 'Saint John’s Eve and local association events')],
         [T('Coordenadas', 'Coordenadas', 'Coordinates'), '42.0423596, -8.882472']
       ],
+      gal: [['g-cabezo-02', 540, 1198, T('Música e festa veciñal baixo a árbore do Cabezo', 'Música y fiesta vecinal bajo el árbol de O Cabezo', 'Music and a neighbourhood party under the O Cabezo tree')]],
       links: [[T('Como chegar (Google Maps)', 'Cómo llegar (Google Maps)', 'Directions (Google Maps)'), 'https://www.google.com/maps/search/?api=1&query=42.0423596%2C-8.882472']],
       body: [
         { h: T('Unha segunda vida', 'Una segunda vida', 'A second life'),
