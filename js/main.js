@@ -293,10 +293,15 @@
     $$('#mapsvg [data-layer]').forEach(function (g) { g.classList.toggle('off', !layerOn[g.dataset.layer]); });
     $$('#place-list [data-layer]').forEach(function (li) { li.hidden = !layerOn[li.dataset.layer]; });
   }
+  function coordsHtml(p) {
+    var c = p.ll ? p.ll[0].toFixed(6) + ', ' + p.ll[1].toFixed(6) : '{{lat, lon}}';
+    return '<span>' + c + '</span> <button class="btn btn--small" data-copy="' + c + '" data-toast="toast.coords">' + esc(tr('ui.copyCoords')) + '</button>' +
+      (p.ll ? ' <a class="btn btn--small" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.ll[0] + '%2C' + p.ll[1] + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '');
+  }
   function renderList() {
     var html = D.places.map(function (p) {
       return '<li data-layer="' + p.l + '"><h3><i style="background:' + layerById[p.l].c + '"></i>' + esc(p.n) + '</h3><p>' + esc(L(p.d)) +
-        '</p><p class="coords"><span>{{lat, lon}}</span> <button class="btn btn--small" data-copy="{{lat, lon}}" data-toast="toast.coords">' + esc(tr('ui.copyCoords')) + '</button> ' +
+        '</p><p class="coords">' + coordsHtml(p) + ' ' +
         '<button class="btn btn--small" data-goto="' + p.id + '">' + esc(tr('ui.seeMap')) + '</button></p></li>';
     }).join('') + D.routes.map(function (r) {
       return '<li data-layer="rutas"><h3><i style="background:' + r.c + '"></i>' + esc(L(r.n)) + '</h3><p>' + esc(L(r.s)) + ' · ' +
@@ -313,7 +318,7 @@
     card.innerHTML = '<button class="x" aria-label="' + esc(tr('ui.close')) + '">×</button>' +
       '<p class="notice__k" style="color:' + layerById[p.l].c + '">' + esc(L(layerById[p.l].t)) + '</p>' +
       '<h3>' + esc(p.n) + '</h3><p>' + esc(L(p.d)) + '</p>' +
-      '<p class="coords"><span>{{lat, lon}}</span><button class="btn btn--small" data-copy="{{lat, lon}}" data-toast="toast.coords">' + esc(tr('ui.copyCoords')) + '</button></p>';
+      '<p class="coords">' + coordsHtml(p) + '</p>' + (p.h ? '<p><a class="link" href="' + p.h + '">' + esc(tr('ui.know')) + ' →</a></p>' : '');
     card.hidden = false;
   }
   function closePlace() { openPlaceId = null; $('#map-card').hidden = true; $$('#mapsvg .mp.active').forEach(function (g) { g.classList.remove('active'); }); }

@@ -182,8 +182,10 @@
         [T('Construción', 'Construcción', 'Built'), T('dende arredor de 2000', 'desde alrededor de 2000', 'from around 2000')],
         [T('Iniciativa', 'Iniciativa', 'Initiative'), T('Comunidade de Montes', 'Comunidad de Montes', 'Community forest')],
         [T('Tipo', 'Tipo', 'Type'), T('Equipamento polivalente', 'Equipamiento polivalente', 'Multi-purpose facility')],
-        [T('Acolle', 'Acoge', 'Houses'), 'Casa do Maior de Viladesuso']
+        [T('Acolle', 'Acoge', 'Houses'), 'Casa do Maior de Viladesuso'],
+        [T('Coordenadas', 'Coordenadas', 'Coordinates'), '42.0353742, -8.8735933']
       ],
+      links: [[T('Como chegar (Google Maps)', 'Cómo llegar (Google Maps)', 'Directions (Google Maps)'), 'https://www.google.com/maps/search/?api=1&query=42.0353742%2C-8.8735933']],
       body: [
         { h: T('Un espazo de referencia', 'Un espacio de referencia', 'A place for everyone'),
           p: [T('A súa construción comezou arredor do ano 2000, por iniciativa da Comunidade de Montes, coa finalidade de crear un espazo de referencia ao servizo da veciñanza e das diferentes entidades e colectivos parroquiais.',
@@ -216,8 +218,10 @@
         [T('Superficie', 'Superficie', 'Area'), T('≈ 1.500 m²', '≈ 1.500 m²', '≈ 1,500 m²')],
         [T('Orixe', 'Origen', 'Origin'), T('Antigo vertedoiro recuperado', 'Antiguo vertedero recuperado', 'Reclaimed former tip')],
         [T('Equipamento', 'Equipamiento', 'Facilities'), T('Mesas de pedra, bancos, fonte e churrasqueiro', 'Mesas de piedra, bancos, fuente y parrilla', 'Stone tables, benches, fountain and barbecue')],
-        [T('Festas', 'Fiestas', 'Celebrations'), T('San Xoán e eventos das asociacións', 'San Juan y eventos de las asociaciones', 'Saint John’s Eve and local association events')]
+        [T('Festas', 'Fiestas', 'Celebrations'), T('San Xoán e eventos das asociacións', 'San Juan y eventos de las asociaciones', 'Saint John’s Eve and local association events')],
+        [T('Coordenadas', 'Coordenadas', 'Coordinates'), '42.0423596, -8.882472']
       ],
+      links: [[T('Como chegar (Google Maps)', 'Cómo llegar (Google Maps)', 'Directions (Google Maps)'), 'https://www.google.com/maps/search/?api=1&query=42.0423596%2C-8.882472']],
       body: [
         { h: T('Unha segunda vida', 'Una segunda vida', 'A second life'),
           p: [T('A Comunidade transformou un espazo degradado e sen uso nunha zona de lecer e convivencia veciñal. Esta actuación permitiu darlle unha segunda vida a un terreo baldío, converténdoo nun espazo público destinado ao desfrute da veciñanza e á celebración de actividades sociais e culturais.',

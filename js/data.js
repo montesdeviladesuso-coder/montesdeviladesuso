@@ -107,19 +107,20 @@ window.MV_DATA = (function () {
     { id: 'reisol', l: 'cultural', x: 700, y: 350, n: 'Silla do Rei Sol', d: T('Cadeira de granito onde, segundo a lenda, un rei mouro se sentaba cada noite a ver o solpor; por iso a veciñanza chamoulle o Rei Sol.', 'Silla de granito donde, según la leyenda, un rey mouro se sentaba cada noche a ver la puesta de sol; por eso los vecinos lo llamaron el Rey Sol.', 'A granite chair where, legend says, a mouro king sat every evening to watch the sunset; that is why the villagers called him the Sun King (Rei Sol).') },
     { id: 'lobado', l: 'social', x: 770, y: 450, n: 'Refuxio Outeiro do Lobado', d: T('Refuxio de monte. {{descricion}}', 'Refugio de monte. {{descricion}}', 'Mountain shelter. {{descricion}}') },
     { id: 'toxo', l: 'social', x: 650, y: 530, n: 'Refuxio da Fonte do Toxo', d: T('Construído en 1988–89 pola comunidade.', 'Construido en 1988–89 por la comunidad.', 'Built by the community in 1988–89.') },
-    { id: 'cabezo', l: 'social', x: 300, y: 520, n: 'Área de lecer O Cabezo', d: T('Zona de lecer aberta en 2003.', 'Zona recreativa abierta en 2003.', 'Leisure area opened in 2003.') },
+    { id: 'cabezo', l: 'social', x: 200, y: 352, ll: [42.0423596, -8.882472], h: 'social/area-de-lecer-o-cabezo.html', n: 'Área de lecer O Cabezo', d: T('Zona de lecer aberta en 2003.', 'Zona recreativa abierta en 2003.', 'Leisure area opened in 2003.') },
     { id: 'preans', l: 'social', x: 480, y: 545, n: 'Presa de regadío dos Preáns', d: T('Presa para o regadío da veciñanza.', 'Presa para el riego del vecindario.', 'Irrigation dam for local farms.') },
     { id: 'casetas', l: 'social', x: 880, y: 380, n: 'Casetas das Veigas e do Niño do Corvo', d: T('Patrimonio forestal: antigas casetas do monte.', 'Patrimonio forestal: antiguas casetas del monte.', 'Forest heritage: old forest huts.') },
     { id: 'pousino', l: 'social', x: 540, y: 470, n: 'Caseta do Pousiño', d: T('Caseta do monte no Pousiño, no Roteiro no Pousiño.', 'Caseta del monte en O Pousiño, en la ruta de O Pousiño.', 'Forest hut at O Pousiño, on the O Pousiño trail.') },
+    { id: 'centro', l: 'social', x: 188, y: 512, ll: [42.0353742, -8.8735933], n: 'Centro Cultural de Viladesuso', h: 'social/centro-cultural-de-viladesuso.html', d: T('Equipamento polivalente da parroquia construído pola Comunidade de Montes; acolle a Casa do Maior.', 'Equipamiento polivalente de la parroquia construido por la Comunidad de Montes; acoge la Casa do Maior.', 'The parish’s multi-purpose hall, built by the community forest; it houses the Casa do Maior.') },
     { id: 'aldea', l: 'social', x: 170, y: 470, n: 'Viladesuso (aldea)', d: T('Camiño da Igrexa 7, Os Loureiros. Sede da comunidade.', 'Camiño da Igrexa 7, Os Loureiros. Sede de la comunidad.', 'Camiño da Igrexa 7, Os Loureiros. Community seat.') }
   ];
   /* Rutas: percorridos esquemáticos entre puntos (ids) para o mapa da portada.
      O trazado real de cada ruta está en js/tracks.js (xerado dos KMZ de data/roteiros/). */
   var routes = [
-    { id: 'r1', slug: 'sobreiras-do-faro', img: 'r-sobreiras.webp', via: ['aldea', 'cabezo', 'miradores', 'sobreiras'], c: '#5E9E7E',
+    { id: 'r1', slug: 'sobreiras-do-faro', img: 'r-sobreiras.webp', via: ['aldea', 'miradores', 'sobreiras'], c: '#5E9E7E',
       n: T('Ruta Sobreiras do Faro', 'Ruta Sobreiras do Faro', 'Sobreiras do Faro trail'), s: T('Dende a aldea', 'Desde la aldea', 'From the village'),
       i: T('Saímos da aldea e subimos ao monte a pé, como se fixo sempre, ata o sobreiral do Faro: o bosque de carácter mediterráneo máis occidental de Europa, no canón do río Broi.', 'Salimos de la aldea y subimos al monte a pie, como se hizo siempre, hasta el alcornocal del Faro: el bosque de carácter mediterráneo más occidental de Europa, en el cañón del río Broi.', 'We leave the village and climb the hill on foot, as people always have, to the Faro cork oak wood: Europe’s westernmost Mediterranean-type forest, in the Broi river gorge.'),
-      see: [0, 5, 11] },
+      see: [0, 5] },
     { id: 'r2', slug: 'sobreiras-do-faro-ii', img: 'r-castro.webp', via: ['cano', 'sobreiras'], c: '#8FC7A6',
       n: T('Ruta Sobreiras do Faro II', 'Ruta Sobreiras do Faro II', 'Sobreiras do Faro trail II'), s: T('Dende Cano dos Mouros', 'Desde Cano dos Mouros', 'From Cano dos Mouros'),
       i: T('A variante curta: comeza no castro de Cano dos Mouros, sobre o seu outeiro rochoso, e baixa cara ao sobreiral polo monte.', 'La variante corta: empieza en el castro de Cano dos Mouros, sobre su otero rocoso, y baja hacia el alcornocal por el monte.', 'The short variant: it starts at the Cano dos Mouros hillfort, on its rocky knoll, and heads down through the forest to the cork oaks.'),
