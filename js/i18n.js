@@ -11,7 +11,7 @@ window.I18N = {
     'nav.comunidade': 'La comunidad', 'nav.monte': 'El monte', 'nav.facemos': 'Qué hacemos', 'nav.mapa': 'Mapa', 'nav.patrimonio': 'Patrimonio', 'nav.participa': 'Participa', 'nav.avisos': 'Avisos', 'nav.avisosSr': '(hay avisos activos)', 'nav.contacto': 'Contacto',
     'menu.open': 'Abrir menú', 'menu.close': 'Cerrar menú',
     'hero.eyebrow': 'Comunidad de Montes Vecinales en Mano Común · Viladesuso, Oia',
-    'hero.l1': 'El monte', 'hero.l2': 'es de todos.', 'hero.l3': 'Lo cuidamos entre todos.',
+    'hero.l1': 'El monte', 'hero.l2': 'es de todos.', 'hero.l3': 'Lo cuidamos en común.',
     'hero.lead': 'Somos el vecindario comunero de la parroquia de San Miguel de Viladesuso. Gestionamos y cuidamos 503 hectáreas de monte en la Serra da Groba, mirando al Atlántico. Esta es nuestra casa digital: para dar a conocer y poner en valor el patrimonio natural, histórico y cultural de nuestro monte vecinal.',
     'hero.alt': 'Caballos garranos pastando entre pinos con la luz de la tarde en el monte de Viladesuso', 'hero.tagsAria': 'Datos del monte',
     'cta.join': 'Hazte comunero/a', 'cta.know': 'Conoce el monte',
