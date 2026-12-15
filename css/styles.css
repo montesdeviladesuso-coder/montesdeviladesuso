@@ -756,3 +756,26 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-tl button:hover, .e-tl button.is-on { background: rgba(94, 158, 126, .14); }
 .e-tl small { color: var(--ink-soft); font-size: .78rem; }
 .e-topo__map svg { display: block; max-height: 82vh; margin: 0 auto; }
+
+/* Patrimonio cultural: novos achados */
+.e-outro--top { margin: -.4rem 0 1.6rem; }
+.e-finds { display: grid; gap: clamp(22px, 3vw, 36px); }
+.e-find { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(18px, 2.6vw, 36px); padding: clamp(18px, 2.4vw, 28px); border-radius: var(--r-m); background: var(--surface); box-shadow: var(--shadow); scroll-margin-top: 90px; }
+.e-find__ph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
+.e-find__ph a { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #E9EFEC; aspect-ratio: 4 / 3; }
+.e-find__ph a:first-child { grid-column: 1 / -1; }
+.e-find__ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.e-find__ph a:hover img { transform: scale(1.04); }
+.e-find__ph span { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: 99px; background: rgba(20, 40, 34, .72); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .06em; }
+.e-find__ty { display: flex; align-items: center; gap: 10px; margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+.e-find__ty b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #8A6BB0; color: #fff; letter-spacing: 0; }
+.e-find__ty--mamoa b { background: #B07A4E; } .e-find__ty--muino b { background: #4F87A6; }
+.e-find h3 { margin: 0 0 .6rem; font-family: var(--f-display); font-weight: 450; font-size: 1.5rem; }
+.e-find__b > p:not(.e-find__ty) { color: var(--ink-soft); line-height: 1.65; }
+.e-find__ll { font-size: .86rem; font-variant-numeric: tabular-nums; }
+.e-fpin circle { fill: #8A6BB0; stroke: #fff; stroke-width: 3; transition: r .3s; }
+.e-fpin--mamoa circle { fill: #B07A4E; } .e-fpin--muino circle { fill: #4F87A6; }
+.e-fpin text { fill: #fff; font: 700 14px Karla, sans-serif; pointer-events: none; }
+.e-fpin:hover circle, .e-fpin:focus circle { r: 19; }
+@media (max-width: 860px) { .e-find { grid-template-columns: minmax(0, 1fr); } }
+.e-find__ph a.is-3d { background: #fff; } .e-find__ph a.is-3d img { object-fit: contain; }

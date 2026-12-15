@@ -353,7 +353,7 @@
         '<img src="img/' + imgFile(g.img) + '" alt="" loading="lazy" width="900" height="1100">' +
         '<span class="gcard__badge">' + esc(L(g.b)) + '</span>' +
         '<figcaption class="gcard__panel"><h3>' + esc(name) + '</h3>' + (L(g.sci) ? '<span class="sci">' + esc(L(g.sci)) + '</span>' : '') +
-        '<p>' + esc(L(g.d)) + '</p><div class="gcard__more" id="gm-' + i + '"><p>' + esc(more) + '</p></div>' +
+        '<p>' + esc(L(g.d)) + '</p><div class="gcard__more" id="gm-' + i + '"><p>' + esc(more) + '</p>' + (g.h ? '<p><a class="link" href="' + g.h + '">' + esc(tr('ui.know')) + ' →</a></p>' : '') + '</div>' +
         '<button class="gcard__plus" aria-expanded="false" aria-controls="gm-' + i + '" aria-label="' + esc(tr('ui.openCard') + ' ' + name) + '">+</button></figcaption></figure>';
     }).join('');
     gallerySize();

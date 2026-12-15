@@ -24,9 +24,9 @@
 
   /* ---------- 1. Textos de interface ---------- */
   var UI = {
-    gl: { topoT: 'Mapa da toponimia', topoAll: 'Todos', topoN: 'Topónimos', topoList: 'Todos os nomes', topoNote: 'Toca un punto ou un nome para velo no mapa. As liñas son as rutas do monte.', othersC: 'Máis patrimonio cultural', c_cult: 'Patrimonio cultural', c_auga: 'Fontes, regueiras e ríos', c_relevo: 'Outeiros, altos e penedos', c_campo: 'Campos, chans e pinais', c_const: 'Camiños e construcións', c_outros: 'Outros lugares', edT: 'Edicións', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber máis', close: 'Pechar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
-    es: { topoT: 'Mapa de la toponimia', topoAll: 'Todos', topoN: 'Topónimos', topoList: 'Todos los nombres', topoNote: 'Toca un punto o un nombre para verlo en el mapa. Las líneas son las rutas del monte.', othersC: 'Más patrimonio cultural', c_cult: 'Patrimonio cultural', c_auga: 'Fuentes, regatos y ríos', c_relevo: 'Oteros, altos y peñas', c_campo: 'Campos, llanos y pinares', c_const: 'Caminos y construcciones', c_outros: 'Otros lugares', edT: 'Ediciones', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber más', close: 'Cerrar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
-    en: { topoT: 'Place-name map', topoAll: 'All', topoN: 'Place names', topoList: 'All the names', topoNote: 'Tap a dot or a name to see it on the map. Lines show the forest trails.', othersC: 'More cultural heritage', c_cult: 'Cultural heritage', c_auga: 'Springs, streams and rivers', c_relevo: 'Hills, heights and rocks', c_campo: 'Fields, flats and pine stands', c_const: 'Paths and structures', c_outros: 'Other places', edT: 'Editions', galT: 'Gallery', vidT: 'Video', linksT: 'Find out more', close: 'Close', enlarge: 'Enlarge photo', crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
+    gl: { fT: 'Fichas dos achados', fMap: 'Onde están', fMapN: 'Toca un número para ir á súa ficha. As liñas son as rutas do monte e os puntos grises, a toponimia.', fPh: 'fotografía', f3d: 'modelo 3D', fSrc: 'Fichas e fotografías: Instituto de Estudos Miñoráns (Xilberte Manso), xaneiro e febreiro de 2023. Algunhas imaxes son capturas de modelos 3D. Os petróglifos son fráxiles: non os pises, non os pintes nin os molles para fotografalos.', topoT: 'Mapa da toponimia', topoAll: 'Todos', topoN: 'Topónimos', topoList: 'Todos os nomes', topoNote: 'Toca un punto ou un nome para velo no mapa. As liñas son as rutas do monte.', othersC: 'Máis patrimonio cultural', c_cult: 'Patrimonio cultural', c_auga: 'Fontes, regueiras e ríos', c_relevo: 'Outeiros, altos e penedos', c_campo: 'Campos, chans e pinais', c_const: 'Camiños e construcións', c_outros: 'Outros lugares', edT: 'Edicións', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber máis', close: 'Pechar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
+    es: { fT: 'Fichas de los hallazgos', fMap: 'Dónde están', fMapN: 'Toca un número para ir a su ficha. Las líneas son las rutas del monte y los puntos grises, la toponimia.', fPh: 'fotografía', f3d: 'modelo 3D', fSrc: 'Fichas y fotografías: Instituto de Estudos Miñoráns (Xilberte Manso), enero y febrero de 2023. Algunas imágenes son capturas de modelos 3D. Los petroglifos son frágiles: no los pises, no los pintes ni los mojes para fotografiarlos.', topoT: 'Mapa de la toponimia', topoAll: 'Todos', topoN: 'Topónimos', topoList: 'Todos los nombres', topoNote: 'Toca un punto o un nombre para verlo en el mapa. Las líneas son las rutas del monte.', othersC: 'Más patrimonio cultural', c_cult: 'Patrimonio cultural', c_auga: 'Fuentes, regatos y ríos', c_relevo: 'Oteros, altos y peñas', c_campo: 'Campos, llanos y pinares', c_const: 'Caminos y construcciones', c_outros: 'Otros lugares', edT: 'Ediciones', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber más', close: 'Cerrar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
+    en: { fT: 'The finds', fMap: 'Where they are', fMapN: 'Tap a number to jump to its record. Lines show the forest trails and grey dots the place names.', fPh: 'photo', f3d: '3D model', fSrc: 'Records and photos: Instituto de Estudos Miñoráns (Xilberte Manso), January and February 2023. Some images are captures of 3D models. Rock carvings are fragile: do not step on them, paint them or wet them to take photos.', topoT: 'Place-name map', topoAll: 'All', topoN: 'Place names', topoList: 'All the names', topoNote: 'Tap a dot or a name to see it on the map. Lines show the forest trails.', othersC: 'More cultural heritage', c_cult: 'Cultural heritage', c_auga: 'Springs, streams and rivers', c_relevo: 'Hills, heights and rocks', c_campo: 'Fields, flats and pine stands', c_const: 'Paths and structures', c_outros: 'Other places', edT: 'Editions', galT: 'Gallery', vidT: 'Video', linksT: 'Find out more', close: 'Close', enlarge: 'Enlarge photo', crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
   };
   var u = function (k) { return (UI[lang] || UI.gl)[k]; };
 
@@ -261,8 +261,170 @@
          'La Comunidad de Montes de Viladesuso ha ido creando y desarrollando a lo largo del tiempo un patrimonio social propio, fruto del esfuerzo colectivo, del trabajo y del compromiso del vecindario comunero: infraestructuras y espacios de uso común construidos y acondicionados por la propia Comunidad para responder a las necesidades sociales, culturales y comunitarias de la parroquia.',
          'Over time, the Viladesuso community forest has built up its own social heritage through the collective effort, work and commitment of its commoners: shared facilities and spaces built and fitted out by the community itself to meet the parish’s social, cultural and community needs.'),
     img: 'aldea.webp' };
-  /* ---------- 2c. Cultura (cultura/<slug>.html): Festival do Rei Sol ---------- */
+  /* ---------- 2c. Patrimonio cultural (cultura/<slug>.html) ---------- */
   var CULT = [
+    { id: 'pedra-do-acordo', img: 'r-acordo.webp',
+      n: T('Pedra do Acordo', 'Pedra do Acordo', 'Pedra do Acordo'),
+      s: T('Onde a xente se reunía para decidir', 'Donde la gente se reunía para decidir', 'Where people gathered to decide'),
+      card: T('No lindeiro de Baiona e Oia, onde se xuntan Viladesuso, Burgueira e Belesar.', 'En el límite de Baiona y Oia, donde se juntan Viladesuso, Burgueira y Belesar.', 'On the Baiona–Oia boundary, where Viladesuso, Burgueira and Belesar meet.'),
+      i: T('Un lugar no que, en tempos non moi recuados, a xente reuníase para decidir sobre os temas que lles atinxían e aprobar ou rexeitar propostas e accións.',
+           'Un lugar en el que, en tiempos no muy lejanos, la gente se reunía para decidir sobre los asuntos que les concernían y aprobar o rechazar propuestas y acciones.',
+           'A place where, not so long ago, people met to decide on the matters that concerned them and to approve or reject proposals and actions.'),
+      facts: [
+        [T('Lindeiro', 'Límite', 'Boundary'), T('Concellos de Baiona e Oia', 'Concellos de Baiona y Oia', 'Baiona and Oia municipalities')],
+        [T('Parroquias', 'Parroquias', 'Parishes'), 'Viladesuso, Burgueira, Belesar'],
+        [T('Preto', 'Cerca', 'Nearby'), 'Mougás'],
+        [T('Ao leste', 'Al este', 'To the east'), T('Monte Foral da Groba', 'Monte Foral da Groba', 'Foral da Groba forest')]
+      ],
+      body: [
+        { h: T('Un lugar de encontro', 'Un lugar de encuentro', 'A meeting place'),
+          p: [T('A Pedra do Acordo é un lugar situado no lindeiro dos concellos de Baiona e Oia, no que se xuntan as parroquias de Viladesuso, Burgueira e Belesar, coa de Mougás moi preto.',
+                'La Pedra do Acordo es un lugar situado en el límite de los concellos de Baiona y Oia, en el que se juntan las parroquias de Viladesuso, Burgueira y Belesar, con la de Mougás muy cerca.',
+                'The Pedra do Acordo lies on the boundary between the Baiona and Oia municipalities, where the parishes of Viladesuso, Burgueira and Belesar meet, with Mougás close by.')] },
+        { h: T('Arredor da pedra', 'Alrededor de la piedra', 'Around the stone'),
+          p: [T('Ten a uns metros ao leste o monte Foral da Groba e A Cruz de Pao polo sur; polo noroeste, A Chan da Acibiñeira, e polo poñente, Os Campos da Pedra.',
+                'Tiene a unos metros al este el monte Foral da Groba y A Cruz de Pao por el sur; por el noroeste, A Chan da Acibiñeira, y por el poniente, Os Campos da Pedra.',
+                'A few metres to the east lies the Foral da Groba forest, with A Cruz de Pao to the south; to the north-west, A Chan da Acibiñeira, and to the west, Os Campos da Pedra.')] }
+      ],
+      links: [[T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), '../rutas/ruta-na-groba.html'], [T('Toponimia do monte', 'Toponimia del monte', 'Forest place names'), 'toponimia-do-monte.html']] },
+    { id: 'mamoa-da-cruz-do-pau', img: 'r-mamoa.webp',
+      n: T('Mámoa da Cruz do Pau', 'Mámoa da Cruz do Pau', 'Cruz do Pau burial mound'),
+      s: T('Túmulo funerario neolítico', 'Túmulo funerario neolítico', 'A Neolithic burial mound'),
+      card: T('Túmulo neolítico de 13,90 × 15,60 m, con cinco ortostatos visibles e unha pedra con coviñas.', 'Túmulo neolítico de 13,90 × 15,60 m, con cinco ortostatos visibles y una piedra con cazoletas.', 'Neolithic mound 13.90 × 15.60 m, with five visible orthostats and a cup-marked stone.'),
+      i: T('Segundo a documentación do servizo de patrimonio cultural de Pontevedra, trátase dun túmulo funerario que se atopa no alto dun pequeno outeiro, case no inicio da caída.',
+           'Según la documentación del servicio de patrimonio cultural de Pontevedra, se trata de un túmulo funerario que se encuentra en lo alto de un pequeño otero, casi al inicio de la pendiente.',
+           'According to the records of the Pontevedra cultural heritage service, it is a burial mound on top of a small knoll, right where the slope begins.'),
+      facts: [
+        [T('Cronoloxía', 'Cronología', 'Period'), T('Neolítico', 'Neolítico', 'Neolithic')],
+        [T('Eixes', 'Ejes', 'Axes'), T('N-S 13,90 m · E-O 15,60 m', 'N-S 13,90 m · E-O 15,60 m', 'N–S 13.90 m · E–W 15.60 m')],
+        [T('Altura', 'Altura', 'Height'), T('≈ 0,90 m', '≈ 0,90 m', '≈ 0.90 m')],
+        [T('Ortostatos visibles', 'Ortostatos visibles', 'Visible orthostats'), '5'],
+        [T('Protección', 'Protección', 'Protection'), T('Franxa de 40 m', 'Franja de 40 m', '40 m buffer')]
+      ],
+      body: [
+        { h: T('Como é', 'Cómo es', 'What it looks like'),
+          p: [T('Mide 13,90 m no eixe norte-sur e 15,60 m no leste-oeste, cunha altura aproximada de 0,90 m. No centro aprécianse unha depresión de 1,70 m no eixe N-S e 2,90 m no E-O, cunha profundidade de 0,20 m. Semella algo estendida pola parte leste.',
+                'Mide 13,90 m en el eje norte-sur y 15,60 m en el este-oeste, con una altura aproximada de 0,90 m. En el centro se aprecia una depresión de 1,70 m en el eje N-S y 2,90 m en el E-O, con una profundidad de 0,20 m. Parece algo extendida por la parte este.',
+                'It measures 13.90 m north–south and 15.60 m east–west, and is about 0.90 m high. In the centre there is a hollow 1.70 m N–S by 2.90 m E–W and 0.20 m deep. It seems somewhat spread out on its eastern side.'),
+              T('Son visibles cinco ortostatos e, nas proximidades, tres grandes pedras desprazadas que poderían pertencer ao túmulo. Pola gran cantidade de pedras de pequeno e mediano tamaño pódese deducir a presenza de coiraza.',
+                'Son visibles cinco ortostatos y, en las proximidades, tres grandes piedras desplazadas que podrían pertenecer al túmulo. Por la gran cantidad de piedras de pequeño y mediano tamaño se puede deducir la presencia de coraza.',
+                'Five orthostats are visible, and three large displaced stones nearby may belong to the mound. The many small and medium stones suggest a stone cairn covering.'),
+              T('A 5 m en dirección oeste, sobre unha pedra exenta, son visibles cinco coviñas. Catalógase como túmulo funerario indeterminado, de adscrición neolítica (folla 261 do 1:50.000; cuadrícula 261-31 do 1:10.000).',
+                'A 5 m en dirección oeste, sobre una piedra exenta, son visibles cinco cazoletas. Se cataloga como túmulo funerario indeterminado, de adscripción neolítica (hoja 261 del 1:50.000; cuadrícula 261-31 del 1:10.000).',
+                'Five metres to the west, five cup marks can be seen on a free-standing stone. It is catalogued as an undetermined burial mound of Neolithic date (sheet 261 at 1:50,000; grid square 261-31 at 1:10,000).')] },
+        { h: T('Protexela desde a xestión forestal', 'Protegerla desde la gestión forestal', 'Protecting it through forest management'),
+          p: [T('Dada a súa situación e a vexetación que a rodea, establécese unha franxa perimetral de protección de 40 m dende o xacemento (cantóns e mouteiras 004 e 005, con obxectivo protector). Nestes rodais eliminouse a masa arborada de Pinus pinaster no ano 2020, evitando en anos posteriores o rebrote, para manter a zona libre de vexetación.',
+                'Dada su situación y la vegetación que la rodea, se establece una franja perimetral de protección de 40 m desde el yacimiento (cantones y mouteiras 004 y 005, con objetivo protector). En estos rodales se eliminó la masa arbolada de Pinus pinaster en el año 2020, evitando en años posteriores el rebrote, para mantener la zona libre de vegetación.',
+                'Given its location and the surrounding vegetation, a 40 m protective buffer was set around the site (stands 004 and 005, managed for protection). The maritime pines (Pinus pinaster) in these stands were removed in 2020, and regrowth is prevented to keep the area clear.')] }
+      ],
+      links: [[T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), '../rutas/ruta-patrimonial.html'], [T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), '../rutas/ruta-na-groba.html']] },
+    { id: 'castro-cano-dos-mouros', img: 'r-castro.webp',
+      n: T('Castro do Cano dos Mouros', 'Castro do Cano dos Mouros', 'Cano dos Mouros hillfort'),
+      s: T('Un asentamento castrexo sobre o outeiro', 'Un asentamiento castreño sobre el otero', 'An Iron Age settlement on the knoll'),
+      card: T('Castro sobre un outeiro rochoso, con foxo e parapeto con muralla. E a lenda do Rei Sol.', 'Castro sobre un otero rocoso, con foso y parapeto con muralla. Y la leyenda del Rey Sol.', 'A hillfort on a rocky knoll, with ditch, rampart and wall. And the legend of the Sun King.'),
+      i: T('Segundo a documentación do servizo de patrimonio cultural de Pontevedra, trátase dun asentamento de tipo castrexo localizado sobre un outeiro rochoso destacado sobre o contorno.',
+           'Según la documentación del servicio de patrimonio cultural de Pontevedra, se trata de un asentamiento de tipo castreño localizado sobre un otero rocoso que destaca sobre el entorno.',
+           'According to the records of the Pontevedra cultural heritage service, it is an Iron Age hillfort settlement on a rocky knoll that stands out above its surroundings.'),
+      facts: [
+        [T('Tipo', 'Tipo', 'Type'), T('Castro', 'Castro', 'Hillfort')],
+        [T('Defensas', 'Defensas', 'Defences'), T('Foxo e parapeto con muralla', 'Foso y parapeto con muralla', 'Ditch, rampart and wall')],
+        [T('Entrada', 'Entrada', 'Entrance'), T('Sector noroeste', 'Sector noroeste', 'North-west side')],
+        [T('Conservación', 'Conservación', 'Condition'), T('Boa', 'Buena', 'Good')]
+      ],
+      body: [
+        { h: T('O recinto', 'El recinto', 'The enclosure'),
+          p: [T('O recinto está rodeado nos sectores norte, oeste e sur por un foxo que hoxe aparece cortado ao norte polo paso da pista que sobe ao cume da dorsal. Nestes mesmos sectores dispón dun forte parapeto coroado por unha muralla da que é posible ver algunha aliñación.',
+                'El recinto está rodeado en los sectores norte, oeste y sur por un foso que hoy aparece cortado al norte por el paso de la pista que sube a la cumbre de la dorsal. En estos mismos sectores dispone de un fuerte parapeto coronado por una muralla de la que es posible ver alguna alineación.',
+                'The enclosure is ringed to the north, west and south by a ditch, now cut on the north side by the track that climbs to the ridge top. On the same sides it has a strong rampart topped by a wall, parts of whose alignment can still be seen.'),
+              T('Polo nordeste e o leste os límites son máis imprecisos: aproveitan a forte pendente natural e un pequeno terraplén como únicos elementos de delimitación e defensa. Ao leste, o terraplén limita unha pequena terraza con gran cantidade de pedra solta. A entrada localízase no sector noroeste, bordeando o terraplén da muralla.',
+                'Por el noreste y el este los límites son más imprecisos: aprovechan la fuerte pendiente natural y un pequeño terraplén como únicos elementos de delimitación y defensa. Al este, el terraplén limita una pequeña terraza con gran cantidad de piedra suelta. La entrada se localiza en el sector noroeste, bordeando el terraplén de la muralla.',
+                'To the north-east and east the limits are less clear, relying only on the steep natural slope and a small bank for enclosure and defence. To the east, the bank borders a small terrace with a great deal of loose stone. The entrance is on the north-west side, skirting the rampart bank.'),
+              T('O estado de conservación do xacemento é bo, aínda que o foxo está cortado ao norte pola pista asfaltada que leva ao cume da dorsal.',
+                'El estado de conservación del yacimiento es bueno, aunque el foso está cortado al norte por la pista asfaltada que lleva a la cumbre de la dorsal.',
+                'The site is well preserved, although the ditch is cut on the north side by the tarmac track to the ridge top.')] },
+        { h: T('A lenda do Rei Sol', 'La leyenda del Rey Sol', 'The legend of the Sun King'),
+          p: [T('Un rei mouro —antigos seres mitolóxicos e grandes construtores de castros, dolmens e outras grandes formacións de pedra— tiña en Viladesuso o seu reino, o seu fogar e o seu tesouro. Tamén edificou unha gran cadeira de granito na que sentar a ver o solpor, e ía alí cada noite despedir a luz do día. Por iso a veciñanza chamoulle o Rei Sol.',
+                'Un rey mouro —antiguos seres mitológicos y grandes constructores de castros, dólmenes y otras grandes formaciones de piedra— tenía en Viladesuso su reino, su hogar y su tesoro. También edificó una gran silla granítica en la que sentarse a ver la puesta de sol, e iba allí cada noche para despedir la luz del día. Por eso, los vecinos lo llamaron el Rey Sol.',
+                'A mouro king — one of the ancient mythical beings who built hillforts, dolmens and other great stone works — had his kingdom, home and treasure in Viladesuso. He also built a great granite chair to sit and watch the sunset, and went there every evening to bid farewell to the daylight. That is why the villagers called him the Sun King.'),
+              T('O seu balcón sobre o océano formaba parte do castro do Cano dos Mouros, onde escondeu un gran tesouro ao que se accedía por un túnel. Na parroquia non saben se se atopou, pero o seu escondite tapouse para que non caesen animais nel.',
+                'Su balcón sobre el océano formaba parte del castro de Cano dos Mouros, donde escondió un gran tesoro al que se accedía desde un túnel. En la parroquia no saben si se encontró, pero su escondite se tapó para que no cayeran animales en él.',
+                'His balcony over the ocean was part of the Cano dos Mouros hillfort, where he hid a great treasure reached through a tunnel. No one in the parish knows whether it was ever found, but the hiding place was sealed so that animals would not fall in.')] }
+      ],
+      links: [[T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'), 'festival-do-rei-sol.html'], [T('Roteiro na Aldea e O Faro', 'Ruta por la aldea y O Faro', 'Village and O Faro trail'), '../rutas/roteiro-na-aldea-e-o-faro.html'], [T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), '../rutas/ruta-patrimonial.html']] },
+    { id: 'outeiro-lobado', img: 'pc-hero-lobado.webp',
+      n: T('Outeiro Lobado', 'Outeiro Lobado', 'Outeiro Lobado'),
+      s: T('Abrigos e muíño rupestre da Prehistoria Recente', 'Abrigos y molino rupestre de la Prehistoria Reciente', 'Rock shelters and a Late Prehistoric quern'),
+      card: T('Sondaxes arqueolóxicas de 2021 confirmaron aquí un xacemento da Prehistoria Recente.', 'Los sondeos arqueológicos de 2021 confirmaron aquí un yacimiento de la Prehistoria Reciente.', 'Test excavations in 2021 confirmed a Late Prehistoric site here.'),
+      i: T('No Outeiro Lobado, afeccionados locais localizaron un muíño rupestre fracturado á entrada dun abrigo. En xuño de 2021 fixéronse alí sondaxes arqueolóxicas que confirmaron a existencia dun xacemento da Prehistoria Recente.',
+           'En el Outeiro Lobado, aficionados locales localizaron un molino rupestre fracturado a la entrada de un abrigo. En junio de 2021 se hicieron allí sondeos arqueológicos que confirmaron la existencia de un yacimiento de la Prehistoria Reciente.',
+           'At Outeiro Lobado, local enthusiasts found a broken rock-cut quern at the entrance to a rock shelter. Test excavations in June 2021 confirmed a Late Prehistoric site there.'),
+      facts: [
+        [T('Cronoloxía', 'Cronología', 'Period'), T('Prehistoria Recente', 'Prehistoria Reciente', 'Late Prehistory')],
+        [T('Altitude', 'Altitud', 'Altitude'), '490–500 m'],
+        [T('Intervención', 'Intervención', 'Fieldwork'), T('7–14 de xuño de 2021', '7–14 de junio de 2021', '7–14 June 2021')],
+        [T('Promotor', 'Promotor', 'Led by'), T('Grupo EcoPast (USC)', 'Grupo EcoPast (USC)', 'EcoPast group (USC)')],
+        [T('Propiedade', 'Propiedad', 'Owner'), T('Comunidade de Montes', 'Comunidad de Montes', 'Community forest')]
+      ],
+      body: [
+        { h: T('O lugar', 'El lugar', 'The place'),
+          p: [T('O Outeiro Lobado está entre os ríos de Mougás e de Viladesuso e actúa como lindeiro entre as dúas parroquias, nunha área de pouca pendente a entre 490 e 500 m de altitude. O xacemento está en terreo da Comunidade de Montes Veciñais de Viladesuso.',
+                'El Outeiro Lobado está entre los ríos de Mougás y de Viladesuso y actúa como límite entre las dos parroquias, en un área de poca pendiente a entre 490 y 500 m de altitud. El yacimiento está en terreno de la Comunidad de Montes Vecinales de Viladesuso.',
+                'Outeiro Lobado lies between the Mougás and Viladesuso rivers and marks the boundary between the two parishes, in gently sloping ground at 490–500 m. The site is on land owned by the Viladesuso community forest.'),
+              T('O contorno ten un alto potencial arqueolóxico: a necrópole de mámoas dos Areeiros, cun total de catro túmulos documentados, os petróglifos das Veigas e do Feno ou o petróglifo da Chan de Lobado, con círculos concéntricos e coviñas centrais.',
+                'El entorno tiene un alto potencial arqueológico: la necrópolis de mámoas de Os Areeiros, con cuatro túmulos documentados, los petroglifos de As Veigas y O Feno o el petroglifo de la Chan de Lobado, con círculos concéntricos y cazoletas centrales.',
+                'The surroundings are rich in archaeology: the Os Areeiros mound cemetery, with four recorded barrows, the As Veigas and O Feno rock carvings, and the Chan de Lobado carving with concentric circles and central cup marks.')] },
+        { h: T('O muíño rupestre', 'El molino rupestre', 'The rock-cut quern'),
+          p: [T('O muíño está feito sobre unha pequena laxe granítica exenta, duns 45 × 40 cm. Aínda que está fracturado, conserva parte da pía de moenda e unha das características pías de morteiro. Estes equipos de moenda rupestres son propios do suroeste galego e do norte de Portugal, e o seu emprazamento á entrada dun abrigo é pouco frecuente.',
+                'El molino está hecho sobre una pequeña laja granítica exenta, de unos 45 × 40 cm. Aunque está fracturado, conserva parte de la pila de molienda y una de las características pilas de mortero. Estos equipos de molienda rupestres son propios del suroeste gallego y del norte de Portugal, y su emplazamiento a la entrada de un abrigo es poco frecuente.',
+                'The quern is carved on a small loose granite slab of about 45 × 40 cm. Although broken, it keeps part of its grinding hollow and one of the typical mortar hollows. Rock-cut querns like this are typical of south-west Galicia and northern Portugal, and finding one at the entrance to a shelter is unusual.')] },
+        { h: T('A escavación', 'La excavación', 'The excavation'),
+          p: [T('Limpáronse e escaváronse dous abrigos baixo os penedos. Apareceron unha moa de granito e fragmentos de muíño, cantos e lascas de cuarcita e cuarzo, un posible afiador e unha posible bigornia, cristal de rocha e fragmentos de cerámica. Ao remate tapáronse e sinalizáronse os abrigos, e fíxose un voo de dron para o levantamento fotogramétrico.',
+                'Se limpiaron y excavaron dos abrigos bajo las peñas. Aparecieron una muela de granito y fragmentos de molino, cantos y lascas de cuarcita y cuarzo, un posible afilador y un posible yunque, cristal de roca y fragmentos de cerámica. Al final se taparon y señalizaron los abrigos, y se hizo un vuelo de dron para el levantamiento fotogramétrico.',
+                'Two shelters under the boulders were cleared and excavated. Finds included a granite quern stone and quern fragments, quartzite and quartz pebbles and flakes, a possible whetstone and a possible anvil, rock crystal and pottery sherds. The shelters were then backfilled and marked, and a drone survey produced a photogrammetric model.'),
+              T('Os materiais indican unha ocupación durante a Prehistoria Recente, posiblemente prolongada, con fases de ocupación, abandono e reocupación. A memoria conclúe que é necesario catalogar o Outeiro Lobado como xacemento arqueolóxico e protexer os abrigos e o seu contorno. Os materiais depositáronse no Museo de Pontevedra.',
+                'Los materiales indican una ocupación durante la Prehistoria Reciente, posiblemente prolongada, con fases de ocupación, abandono y reocupación. La memoria concluye que es necesario catalogar el Outeiro Lobado como yacimiento arqueológico y proteger los abrigos y su entorno. Los materiales se depositaron en el Museo de Pontevedra.',
+                'The finds point to Late Prehistoric occupation, possibly over a long time, with phases of use, abandonment and reuse. The report concludes that Outeiro Lobado should be catalogued as an archaeological site and the shelters and their surroundings protected. The finds were deposited at the Pontevedra Museum.')] },
+        { h: T('Fonte', 'Fuente', 'Source'),
+          p: [T('Memoria do proxecto de investigación «Sondaxes arqueolóxicas manuais no xacemento de Outeiro Lobado (Oia, Pontevedra)», 2021. Dirección: Xurxo Pereira Martínez; asesoramento: Eduardo Méndez Quintas e M. Pilar Prieto Martínez. Grupo de investigación EcoPast GI-1553, Universidade de Santiago de Compostela.',
+                'Memoria del proyecto de investigación «Sondaxes arqueolóxicas manuais no xacemento de Outeiro Lobado (Oia, Pontevedra)», 2021. Dirección: Xurxo Pereira Martínez; asesoramiento: Eduardo Méndez Quintas y M. Pilar Prieto Martínez. Grupo de investigación EcoPast GI-1553, Universidade de Santiago de Compostela.',
+                'Research project report “Sondaxes arqueolóxicas manuais no xacemento de Outeiro Lobado (Oia, Pontevedra)”, 2021. Director: Xurxo Pereira Martínez; advisers: Eduardo Méndez Quintas and M. Pilar Prieto Martínez. EcoPast research group GI-1553, University of Santiago de Compostela.')] }
+      ],
+      gal: [
+        ['pc-outeiro-lobado-1', 800, 534, T('Entrada do abrigo onde apareceu o muíño', 'Entrada del abrigo donde apareció el molino', 'Shelter entrance where the quern was found')],
+        ['pc-outeiro-lobado-2', 800, 533, T('O muíño rupestre fracturado', 'El molino rupestre fracturado', 'The broken rock-cut quern')],
+        ['pc-outeiro-lobado-3', 800, 533, T('Abrigo 01 durante a intervención', 'Abrigo 01 durante la intervención', 'Shelter 01 during fieldwork')],
+        ['pc-outeiro-lobado-4', 800, 533, T('Escavación baixo os penedos', 'Excavación bajo las peñas', 'Digging under the boulders')],
+        ['pc-outeiro-lobado-5', 800, 533, T('Vista dende o alto do outeiro', 'Vista desde lo alto del otero', 'View from the top of the knoll')],
+        ['pc-outeiro-lobado-6', 741, 800, T('Materiais: moa, cantos de cuarcita, posible afiador, posible bigornia, cerámica e cristal de rocha', 'Materiales: muela, cantos de cuarcita, posible afilador, posible yunque, cerámica y cristal de roca', 'Finds: quern stone, quartzite pebbles, possible whetstone, possible anvil, pottery and rock crystal')],
+        ['pc-outeiro-lobado-7', 800, 511, T('Ortofoto cos abrigos e a arte rupestre', 'Ortofoto con los abrigos y el arte rupestre', 'Orthophoto showing the shelters and rock art')]
+      ],
+      links: [[T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), '../rutas/ruta-na-groba.html'], [T('Novos achados', 'Nuevos hallazgos', 'New finds'), 'novos-achados.html']] },
+    { id: 'novos-achados', img: 'pc-hero-achados.webp',
+      n: T('Novos achados', 'Nuevos hallazgos', 'New finds'),
+      s: T('Petróglifos, unha mámoa e un muíño de man', 'Petroglifos, una mámoa y un molino de mano', 'Rock carvings, a burial mound and a hand quern'),
+      card: T('Once fichas do Instituto de Estudos Miñoráns (2023) con achados inéditos no monte.', 'Once fichas del Instituto de Estudos Miñoráns (2023) con hallazgos inéditos en el monte.', 'Eleven records by the Instituto de Estudos Miñoráns (2023) of new finds in the forest.'),
+      i: T('Entre xaneiro e febreiro de 2023, o Instituto de Estudos Miñoráns documentou no monte veciñal novos petróglifos, unha mámoa inédita e un fragmento de muíño de man. Estas son as súas fichas, con fotografías e modelos 3D.',
+           'Entre enero y febrero de 2023, el Instituto de Estudos Miñoráns documentó en el monte vecinal nuevos petroglifos, una mámoa inédita y un fragmento de molino de mano. Estas son sus fichas, con fotografías y modelos 3D.',
+           'In January and February 2023, the Instituto de Estudos Miñoráns recorded new rock carvings, an unpublished burial mound and a fragment of a hand quern in the community forest. These are their records, with photos and 3D models.'),
+      finds: true,
+      links: [[T('Toponimia do monte', 'Toponimia del monte', 'Forest place names'), 'toponimia-do-monte.html'], [T('Roteiro no Pousiño', 'Ruta de O Pousiño', 'O Pousiño trail'), '../rutas/roteiro-no-pousino.html']] },
+    { id: 'toponimia-do-monte', img: 'r-acordo.webp', topo: true,
+      n: T('Toponimia do monte', 'Toponimia del monte', 'Forest place names'),
+      s: T('Os nomes do Monte Veciñal de Viladesuso', 'Los nombres del Monte Vecinal de Viladesuso', 'The names of the Viladesuso community forest'),
+      card: T('Os nomes de lugar do monte, un a un, sobre o mapa.', 'Los nombres de lugar del monte, uno a uno, sobre el mapa.', 'The forest’s place names, one by one, on the map.'),
+      i: T('Cada outeiro, regueira, fonte e campo do monte ten o seu nome. Este mapa recolle os topónimos da capa de toponimia do Monte Veciñal en Man Común de Viladesuso elaborada pola Comunidade de Montes.',
+           'Cada otero, regato, fuente y campo del monte tiene su nombre. Este mapa recoge los topónimos de la capa de toponimia del Monte Vecinal en Mano Común de Viladesuso elaborada por la Comunidad de Montes.',
+           'Every hill, stream, spring and field in the forest has its own name. This map gathers the place names from the toponymy layer of the Viladesuso community forest, compiled by the Comunidade de Montes.'),
+      body: [
+        { h: T('Memoria no nome', 'Memoria en el nombre', 'Memory in a name'),
+          p: [T('Os nomes do monte falan de fontes e regueiras, de outeiros e penedos, de campos, pinais e camiños, e tamén de castros e petróglifos. Recollelos e situalos no mapa axuda a que non se perdan e a que se sigan usando.',
+                'Los nombres del monte hablan de fuentes y regatos, de oteros y peñas, de campos, pinares y caminos, y también de castros y petroglifos. Recogerlos y situarlos en el mapa ayuda a que no se pierdan y a que se sigan usando.',
+                'The forest’s names speak of springs and streams, hills and rocks, fields, pine stands and paths, and of hillforts and rock carvings too. Gathering them and placing them on the map helps keep them alive and in use.'),
+              T('Os topónimos escríbense tal como figuran na capa da Comunidade. Algúns levan unha nota (manancial, castro, petróglifos, enclavado…). Os grupos do mapa só serven para filtrar e fanse a partir do propio nome.',
+                'Los topónimos se escriben en gallego tal como figuran en la capa de la Comunidad. Algunos llevan una nota (manantial, castro, petroglifos, enclavado…). Los grupos del mapa solo sirven para filtrar y se hacen a partir del propio nombre.',
+                'Place names are written in Galician exactly as they appear in the community’s layer. Some carry a note (spring, hillfort, rock carvings, enclave…). The map groups are only for filtering and are based on the name itself.')] }
+      ],
+      links: [[T('Rutas polo monte', 'Rutas por el monte', 'Trails in the forest'), '../index.html#rutas'], [T('Descargar a capa (KMZ, Google Earth)', 'Descargar la capa (KMZ, Google Earth)', 'Download the layer (KMZ, Google Earth)'), '../data/toponimia-do-monte.kmz']] },
     { id: 'festival-do-rei-sol', img: 'f-festival.webp',
       back: { t: T('Que facemos', 'Qué hacemos', 'What we do'), h: '../index.html#facemos' },
       crumb: [[T('Que facemos', 'Qué hacemos', 'What we do'), '../index.html#facemos']],
@@ -371,32 +533,91 @@
       links: [
         [T('Ruta patrimonial: o camiño ata o castro', 'Ruta patrimonial: el camino hasta el castro', 'Heritage trail: the way to the hillfort'), '../rutas/ruta-patrimonial.html'],
         [T('A lenda do Rei Sol', 'La leyenda del Rei Sol', 'The Rei Sol legend'), '../index.html#patrimonio']
-      ] },
-    { id: 'toponimia-do-monte', img: 'r-acordo.webp', topo: true,
-      back: { t: T('Patrimonio', 'Patrimonio', 'Heritage'), h: '../index.html#patrimonio' },
-      crumb: [[T('Patrimonio', 'Patrimonio', 'Heritage'), '../index.html#patrimonio']],
-      n: T('Toponimia do monte', 'Toponimia del monte', 'Forest place names'),
-      s: T('Os nomes do Monte Veciñal de Viladesuso', 'Los nombres del Monte Vecinal de Viladesuso', 'The names of the Viladesuso community forest'),
-      card: T('Os nomes de lugar do monte, un a un, sobre o mapa.', 'Los nombres de lugar del monte, uno a uno, sobre el mapa.', 'The forest’s place names, one by one, on the map.'),
-      i: T('Cada outeiro, regueira, fonte e campo do monte ten o seu nome. Este mapa recolle os topónimos da capa de toponimia do Monte Veciñal en Man Común de Viladesuso elaborada pola Comunidade de Montes.',
-           'Cada otero, regato, fuente y campo del monte tiene su nombre. Este mapa recoge los topónimos de la capa de toponimia del Monte Vecinal en Mano Común de Viladesuso elaborada por la Comunidad de Montes.',
-           'Every hill, stream, spring and field in the forest has its own name. This map gathers the place names from the toponymy layer of the Viladesuso community forest, compiled by the Comunidade de Montes.'),
-      body: [
-        { h: T('Memoria no nome', 'Memoria en el nombre', 'Memory in a name'),
-          p: [T('Os nomes do monte falan de fontes e regueiras, de outeiros e penedos, de campos, pinais e camiños, e tamén de castros e petróglifos. Recollelos e situalos no mapa axuda a que non se perdan e a que se sigan usando.',
-                'Los nombres del monte hablan de fuentes y regatos, de oteros y peñas, de campos, pinares y caminos, y también de castros y petroglifos. Recogerlos y situarlos en el mapa ayuda a que no se pierdan y a que se sigan usando.',
-                'The forest’s names speak of springs and streams, hills and rocks, fields, pine stands and paths, and of hillforts and rock carvings too. Gathering them and placing them on the map helps keep them alive and in use.'),
-              T('Os topónimos escríbense tal como figuran na capa da Comunidade. Algúns levan unha nota (manancial, castro, petróglifos, enclavado…). Os grupos do mapa só serven para filtrar e fanse a partir do propio nome.',
-                'Los topónimos se escriben en gallego tal como figuran en la capa de la Comunidad. Algunos llevan una nota (manantial, castro, petroglifos, enclavado…). Los grupos del mapa solo sirven para filtrar y se hacen a partir del propio nombre.',
-                'Place names are written in Galician exactly as they appear in the community’s layer. Some carry a note (spring, hillfort, rock carvings, enclave…). The map groups are only for filtering and are based on the name itself.')] }
-      ],
-      links: [[T('Rutas polo monte', 'Rutas por el monte', 'Trails in the forest'), '../index.html#rutas'], [T('Descargar a capa (KMZ, Google Earth)', 'Descargar la capa (KMZ, Google Earth)', 'Download the layer (KMZ, Google Earth)'), '../data/toponimia-do-monte.kmz']] }
+      ] }
   ];
+  /* Novos achados: fichas do Instituto de Estudos Miñoráns (2023) */
+  var FINDS = [
+    { id: 'mamoa-do-nino-do-corvo', n: 'Mámoa do Niño do Corvo', ty: 'mamoa', ll: [42.033737, -8.860919],
+      d: T('Mámoa inédita, cun evidente cono de violación e coiraza. Mide 10 m N/S por 11 m E/O e ten eucaliptos e piñeiros enriba. Vense pedras da coiraza e algunhas lousas da base; unha delas, desprazada uns metros cara ao noroeste.',
+           'Mámoa inédita, con un evidente cono de violación y coraza. Mide 10 m N/S por 11 m E/O y tiene eucaliptos y pinos encima. Se ven piedras de la coraza y algunas losas de la base; una de ellas, desplazada unos metros hacia el noroeste.',
+           'An unpublished burial mound with an obvious looters’ crater and a stone cairn covering. It measures 10 m N–S by 11 m E–W, with eucalyptus and pine growing on top. Cairn stones and some base slabs are visible, one of them shifted a few metres to the north-west.') },
+    { id: 'lourido-01', n: 'Lourido 01', ty: 'petro', ll: [42.029577, -8.863991],
+      d: T('Petróglifo cun reticulado de 8 × 8 e dúas coviñas, nun lugar cunha forte caída cara ao mar, ao oeste. Accédese polo leste pola pista que vén de Carrubelo, ou polo norte pola que parte da antiga caseta de vixilancia forestal do Niño do Corvo. Está preto de Lourido 2 e 3 e a uns 500 m da Mámoa do Niño do Corvo.',
+           'Petroglifo con un reticulado de 8 × 8 y dos cazoletas, en un lugar con una fuerte caída hacia el mar, al oeste. Se accede por el este por la pista que viene de Carrubelo, o por el norte por la que parte de la antigua caseta de vigilancia forestal del Niño do Corvo. Está cerca de Lourido 2 y 3 y a unos 500 m de la Mámoa do Niño do Corvo.',
+           'A carving with an 8 × 8 grid and two cup marks, on a site that drops steeply to the sea to the west. It is reached from the east by the track from Carrubelo, or from the north by the one from the old Niño do Corvo forest watch hut. It lies near Lourido 2 and 3, about 500 m from the Niño do Corvo burial mound.') },
+    { id: 'lourido-03', n: 'Lourido 03', ty: 'petro', ll: [42.030586, -8.862206], alt: 502,
+      d: T('Pequena rocha con coviñas, dous círculos concéntricos e outros sucos de lectura pouco clara.',
+           'Pequeña roca con cazoletas, dos círculos concéntricos y otros surcos de lectura poco clara.',
+           'A small rock with cup marks, two concentric circles and other grooves that are hard to read.') },
+    { id: 'o-capiado-01', n: 'O Capiado 01', ty: 'petro', ll: [42.034267, -8.857332],
+      d: T('Laxe solta de 160 × 143 cm e uns 24 cm de grosor, nunha pequena chan da zona do Areeiro chamada O Capiado, ao leste dun vello muro de pedra. Case toda a superficie visible está gravada, con liñas paralelas en todas as direccións e quizais un cuadrúpede esquemático. Podería ser a tampa ou unha lousa dunha mámoa; está a uns 350 m da do Niño do Corvo. O terreo está removido pola maquinaria pesada e corre perigo nos traballos forestais: o IEM informou á Comunidade, balizou a zona e recomenda trasladala a un lugar seguro.',
+           'Laja suelta de 160 × 143 cm y unos 24 cm de grosor, en un pequeño llano de la zona del Areeiro llamado O Capiado, al este de un viejo muro de piedra. Casi toda la superficie visible está grabada, con líneas paralelas en todas las direcciones y quizá un cuadrúpedo esquemático. Podría ser la tapa o una losa de una mámoa; está a unos 350 m de la del Niño do Corvo. El terreno está removido por la maquinaria pesada y corre peligro en los trabajos forestales: el IEM informó a la Comunidad, balizó la zona y recomienda trasladarla a un lugar seguro.',
+           'A loose slab, 160 × 143 cm and about 24 cm thick, on a small flat in the Areeiro area known as O Capiado, east of an old stone wall. Almost the whole visible surface is carved with parallel lines running every way, and perhaps a schematic four-legged animal. It may be the capstone or a slab from a burial mound; it lies about 350 m from the Niño do Corvo mound. Heavy machinery has churned up the ground and forestry work puts it at risk: the IEM told the community, taped off the area and recommends moving it somewhere safe.') },
+    { id: 'o-capiado-02', n: 'O Capiado 02', ty: 'petro', ll: [42.034988, -8.853349], alt: 476,
+      d: T('Laxe a ras de chan, por riba do depósito da Fonte do Capiado, con varias coviñas, unha delas rodeada por un pequeno círculo. Está en parte enterrada, nun suco do arado forestal, entre lousas rotas e viradas; noutra lousa próxima hai outra coviña.',
+           'Laja a ras de suelo, por encima del depósito de la Fonte do Capiado, con varias cazoletas, una de ellas rodeada por un pequeño círculo. Está en parte enterrada, en un surco del arado forestal, entre losas rotas y volteadas; en otra losa próxima hay otra cazoleta.',
+           'A ground-level slab above the Fonte do Capiado water tank, with several cup marks, one of them ringed by a small circle. It is partly buried in a forestry plough furrow among broken and overturned slabs; another slab nearby bears one more cup mark.') },
+    { id: 'o-arieiro-01', n: 'O Arieiro 01', ty: 'petro', ll: [42.038316, -8.851364],
+      d: T('Grupo de rochas illadas nunha plantación de piñeiros, a uns 40 cm do chan e en sentido norte-sur, á beira da pista do Campo de Blas, que parte da caseta de cazadores da Fonte do Toxo. Ten grupos de coviñas e un par de círculos concéntricos cunha coviña central da que baixa unha liña sinuosa cara ao oeste.',
+           'Grupo de rocas aisladas en una plantación de pinos, a unos 40 cm del suelo y en sentido norte-sur, junto a la pista del Campo de Blas, que parte de la caseta de cazadores de la Fonte do Toxo. Tiene grupos de cazoletas y un par de círculos concéntricos con una cazoleta central de la que baja una línea sinuosa hacia el oeste.',
+           'A group of isolated rocks in a pine plantation, about 40 cm above the ground and running north–south, beside the Campo de Blas track that starts at the hunters’ hut at Fonte do Toxo. It has clusters of cup marks and a pair of concentric circles around a central cup mark, from which a winding line runs down to the west.') },
+    { id: 'fonte-do-campo-de-blas', n: 'Fonte do Campo de Blas', ty: 'petro', ll: [42.040243, -8.851040],
+      d: T('Pequena rocha a ras de chan, nun piñeiral da zona do Arieiro, con varias coviñas e dúas figuras antropomorfas esquemáticas: unha coviña da que baixa unha liña cortada por outras máis curtas, como brazos e pernas. A laxe está orientada de leste a oeste, lixeiramente inclinada cara ao oeste.',
+           'Pequeña roca a ras de suelo, en un pinar de la zona del Arieiro, con varias cazoletas y dos figuras antropomorfas esquemáticas: una cazoleta de la que baja una línea cortada por otras más cortas, como brazos y piernas. La laja está orientada de este a oeste, ligeramente inclinada hacia el oeste.',
+           'A small ground-level rock in a pine stand in the Arieiro area, with several cup marks and two schematic human figures: a cup mark with a line running down from it, crossed by shorter lines like arms and legs. The slab lies east–west, tilting slightly to the west.') },
+    { id: 'ladeira-das-aradelas-02', n: 'Ladeira das Aradelas 02', ty: 'petro', ll: [42.043333, -8.843266],
+      d: T('Afloramento rochoso a media ladeira nas Aradelas, que cae cara ao oeste, entre monte baixo. Ten unha coviña e unha figura oval, con pías e liñas indeterminadas. Accédese pola EP-2202 e pola pista forestal entre Burgueira e Viladesuso.',
+           'Afloramiento rocoso a media ladera en As Aradelas, que cae hacia el oeste, entre monte bajo. Tiene una cazoleta y una figura oval, con pilas y líneas indeterminadas. Se accede por la EP-2202 y por la pista forestal entre Burgueira y Viladesuso.',
+           'A rock outcrop halfway down the west-facing slope at As Aradelas, among scrub. It has a cup mark and an oval figure, with basins and unclear lines. Access is from the EP-2202 and the forest track between Burgueira and Viladesuso.') },
+    { id: 'cerro-das-aradelas-01', n: 'Cerro das Aradelas 01', ty: 'petro', ll: [42.044332, -8.841456],
+      d: T('Coviñas e un pequeno reticulado de 7 × 7 nun pequeno outeiro rochoso, á beira do cortalumes entre Viladesuso e Burgueira. Hai máis coviñas no alto e un número 7 na cara norte. O terreo está removido pola maquinaria.',
+           'Cazoletas y un pequeño reticulado de 7 × 7 en un pequeño otero rocoso, junto al cortafuegos entre Viladesuso y Burgueira. Hay más cazoletas en lo alto y un número 7 en la cara norte. El terreno está removido por la maquinaria.',
+           'Cup marks and a small 7 × 7 grid on a little rocky knoll beside the firebreak between Viladesuso and Burgueira. There are more cup marks on top and a number 7 on the north face. Machinery has churned up the ground.') },
+    { id: 'outeiros-da-secreta', n: 'Outeiros da Secreta', ty: 'petro', ll: [42.048748, -8.840063],
+      d: T('Pequeno outeiro rochoso a uns 100 m da estrada municipal; chégase pola EP-2202 dende Baiona, collendo a estrada que baixa a Mougás. Na cara sur, ao abeiro da rocha, hai varias coviñas e dous pequenos círculos con coviña central; 8 ou 9 coviñas forman un círculo cunha maior no centro, e á esquerda hai liñas paralelas indeterminadas.',
+           'Pequeño otero rocoso a unos 100 m de la carretera municipal; se llega por la EP-2202 desde Baiona, tomando la carretera que baja a Mougás. En la cara sur, al abrigo de la roca, hay varias cazoletas y dos pequeños círculos con cazoleta central; 8 o 9 cazoletas forman un círculo con una mayor en el centro, y a la izquierda hay líneas paralelas indeterminadas.',
+           'A small rocky knoll about 100 m from the municipal road, reached via the EP-2202 from Baiona by taking the road down to Mougás. On the south face, sheltered by the rock, there are several cup marks and two small circles with central cup marks; 8 or 9 cup marks form a ring around a larger one, with unclear parallel lines to the left.') },
+    { id: 'regueiro-da-silveira', n: 'Regueiro da Silveira', ty: 'muino', ll: [42.047579, -8.841575],
+      d: T('Fragmento de granito dun muíño de man que estaba metido nun muro que pechaba unha antiga leira, á beira da Regueira da Silveira e preto da caseta de cazadores da Fonte do Toxo.',
+           'Fragmento de granito de un molino de mano que estaba metido en un muro que cerraba una antigua finca, junto a A Regueira da Silveira y cerca de la caseta de cazadores de la Fonte do Toxo.',
+           'A granite fragment of a hand quern that had been built into the wall of an old field, beside A Regueira da Silveira and near the hunters’ hut at Fonte do Toxo.') }
+  ];
+  var FTY = { mamoa: T('Mámoa', 'Mámoa', 'Burial mound'), petro: T('Petróglifo', 'Petroglifo', 'Rock carving'), muino: T('Muíño de man', 'Molino de mano', 'Hand quern') };
+  var FIMG = {"fonte-do-campo-de-blas":[["pc-fonte-do-campo-de-blas-1",800,601,0],["pc-fonte-do-campo-de-blas-2",647,800,1],["pc-fonte-do-campo-de-blas-3",800,601,0]],"ladeira-das-aradelas-02":[["pc-ladeira-das-aradelas-02-1",800,601,0],["pc-ladeira-das-aradelas-02-2",800,617,1]],"lourido-01":[["pc-lourido-01-1",800,601,0],["pc-lourido-01-2",601,800,0],["pc-lourido-01-3",383,268,1]],"lourido-03":[["pc-lourido-03-1",800,601,0],["pc-lourido-03-2",800,754,1]],"mamoa-do-nino-do-corvo":[["pc-mamoa-do-nino-do-corvo-1",800,601,0],["pc-mamoa-do-nino-do-corvo-2",800,601,0],["pc-mamoa-do-nino-do-corvo-3",800,601,0]],"o-arieiro-01":[["pc-o-arieiro-01-1",800,601,0],["pc-o-arieiro-01-2",800,595,1]],"o-capiado-01":[["pc-o-capiado-01-1",800,601,0],["pc-o-capiado-01-2",763,800,1],["pc-o-capiado-01-3",800,601,0]],"o-capiado-02":[["pc-o-capiado-02-1",800,601,0],["pc-o-capiado-02-2",800,498,1]],"outeiros-da-secreta":[["pc-outeiros-da-secreta-1",800,600,0],["pc-outeiros-da-secreta-2",800,600,0],["pc-outeiros-da-secreta-3",800,417,1]],"cerro-das-aradelas-01":[["pc-cerro-das-aradelas-01-1",601,800,0],["pc-cerro-das-aradelas-01-2",800,498,1]],"regueiro-da-silveira":[["pc-regueiro-da-silveira-1",800,601,0],["pc-regueiro-da-silveira-2",763,800,1]]};
+  var HUB_C = { n: T('Patrimonio cultural', 'Patrimonio cultural', 'Cultural heritage'),
+    s: T('Castros, mámoas, petróglifos e memoria', 'Castros, mámoas, petroglifos y memoria', 'Hillforts, burial mounds, rock carvings and memory'),
+    i: T('O monte veciñal de Viladesuso garda milenios de historia: mámoas neolíticas, petróglifos, castros, abrigos prehistóricos e as casetas, muíños e camiños que deixou a vida da parroquia. Aquí recollemos o que sabemos de cada lugar e o inventario que a Comunidade vai completando.',
+         'El monte vecinal de Viladesuso guarda milenios de historia: mámoas neolíticas, petroglifos, castros, abrigos prehistóricos y las casetas, molinos y caminos que dejó la vida de la parroquia. Aquí recogemos lo que sabemos de cada lugar y el inventario que la Comunidad va completando.',
+         'The Viladesuso community forest holds thousands of years of history: Neolithic burial mounds, rock carvings, hillforts, prehistoric rock shelters, and the huts, mills and paths left by parish life. Here we gather what we know about each place, along with the inventory the community keeps adding to.'),
+    img: 'r-petroglifos.webp',
+    groups: [
+      { h: T('Inventario do monte veciñal', 'Inventario del monte vecinal', 'Community forest inventory'),
+        note: T('Inventario de patrimonio elaborado pola Comunidade de Montes. Os nomes escríbense como figuran nel.', 'Inventario de patrimonio elaborado por la Comunidad de Montes. Los nombres se escriben en gallego tal como figuran en él.', 'Heritage inventory compiled by the Comunidade de Montes. Names are given in Galician as they appear there.'),
+        lists: [
+          { h: T('Castros', 'Castros', 'Hillforts'), items: ['Curucha', 'Cividá', 'Cano dos Mouros'] },
+          { h: T('Mámoas', 'Mámoas', 'Burial mounds'), items: ['Cruz do Pau', 'Lourido', 'Cruz de Pou (Burgueira)'] },
+          { h: T('Petróglifos', 'Petroglifos', 'Rock carvings'), items: ['Cruz do Arieiro', 'Chan da Perdiz', 'Fonte da Lama', 'Campo da Maceira', 'Campo das Abrutias', 'Os Outeiros da Bosta', 'Outeiros da Perdiz', 'Piñeirón', 'A Secreta', 'Cerro das Aradelas', 'Ladeira das Aradelas', 'Fonte de Campo de Bras', 'O Arieiro', 'Regueiro do Arieiro', 'Fonte de Estirpeiro', 'O Capiado 01', 'O Capiado 02', 'Lourido 01', 'Lourido 03'] },
+          { h: T('Outros xacementos (non catalogados)', 'Otros yacimientos (no catalogados)', 'Other sites (not catalogued)'), items: ['Refuxio do Outeiro da Chan do Lobado', 'Pedra do Acordo', 'Silla do Rei Sol'] },
+          { h: T('Edificacións destacadas', 'Edificaciones destacadas', 'Notable buildings'), items: ['Refuxio da Fonte do Toxo', 'Caseta das Veigas', 'Caseta do Niño do Corvo', 'Caseta do Corroubel', 'Caseta de Pardapicota', 'Curro de Torroña', 'Caseta da Serriña'] },
+          { h: T('Patrimonio etnográfico', 'Patrimonio etnográfico', 'Ethnographic heritage'), items: [T('Muíños: Villela, Queimado, Sucamiño, Salero, Mavia…', 'Molinos: Villela, Queimado, Sucamiño, Salero, Mavia…', 'Mills: Villela, Queimado, Sucamiño, Salero, Mavia…'), 'As Cortes das Ovellas'] },
+          { h: T('Lugares de interese', 'Lugares de interés', 'Places of interest'), items: ['Outeiro de Piñeirón', 'Outeiro do Carballo', 'Outeiro dos Pintos', 'Os Outeiros da Abilleira', 'As Laxes do Corno', 'A Buraca'] }
+        ] },
+      { h: T('Patrimonio da aldea', 'Patrimonio de la aldea', 'Village heritage'), alt: true,
+        note: T('Inventario veciñal en elaboración. Seguimos recollendo nomes e lugares.', 'Inventario vecinal en elaboración. Seguimos recogiendo nombres y lugares.', 'A community inventory in progress. We are still gathering names and places.'),
+        lists: [
+          { h: T('Barrios', 'Barrios', 'Neighbourhoods'), items: ['Serrallo', 'Os Loureiros', 'Os Pérez', 'A Barroca', 'O Mogollón', 'Os Preáns', 'Serraseca', 'Pagariños', 'O Sobral'] },
+          { h: T('Lugares singulares', 'Lugares singulares', 'Notable places'), items: ['A Feira', 'A Serra', 'O Cabezo', 'Casa da Fiada', 'Ponte do río de Broi', 'As Cortes', 'Escola de Pagariños', 'O Eirado', 'Casa da Sociedade', 'Igrexa', 'Reitoral'] },
+          { h: T('Camiños', 'Caminos', 'Paths'), items: ['A Xesteira', 'Estrada vella', 'Abilleira', 'Gandarelas', 'Espiñeiro', 'Capalonga', 'Bouzos', 'A Calzadiña', 'Camiño da Casela', 'Camiño do Sobral', 'Camiño da Igrexa'] },
+          { h: T('Fontes', 'Fuentes', 'Springs'), items: ['Fonte do Retorto', 'Fonte do Cano (Colón)', 'Fonte do Eirado', 'Fonte dos Preáns', 'Fonte do Xardín', 'Fonte de Serraseca'] },
+          { h: T('Muíños', 'Molinos', 'Mills'), items: ['dos Frades', 'do Queimado', 'dos Castiñeiros', 'do Budiño', 'da Carrabeda', 'do Piñeiro', 'de Salero', 'de Villela', 'do Corcubión', 'de Sucamiño', 'Casa de Villela'] },
+          { h: T('Oficios', 'Oficios', 'Trades'), items: [T('Telleira do Cuncho', 'Tejar de O Cuncho', 'O Cuncho tile works'), T('Telleira de Roteas', 'Tejar de Roteas', 'Roteas tile works'), 'O Ferreiro', 'O Potro'] }
+        ] }
+    ] };
 
   /* Ligazóns co cartafol explícito: así funcionan tamén se o índice se serve como /social ou /espazos (sen barra final) */
   var SEC = document.body.dataset.seccion;
   var DIR = '../' + (SEC === 'social' ? 'social' : SEC === 'cultura' ? 'cultura' : 'espazos') + '/';
-  if (SEC === 'cultura') { PAGES = CULT; HUB = null; ['gl', 'es', 'en'].forEach(function (k) { UI[k].others = UI[k].othersC; }); }
+  if (SEC === 'cultura') { PAGES = CULT; HUB = HUB_C; ['gl', 'es', 'en'].forEach(function (k) { UI[k].others = UI[k].othersC; UI[k].crumb1 = UI[k].crumbS1; UI[k].crumb2 = UI[k].c_cult; }); }
   if (document.body.dataset.seccion === 'social') { PAGES = SOCIAL; HUB = HUB_S; UI.gl.crumb1 = UI.gl.crumbS1; UI.gl.crumb2 = UI.gl.crumbS2; UI.gl.others = UI.gl.othersS; UI.es.crumb1 = UI.es.crumbS1; UI.es.crumb2 = UI.es.crumbS2; UI.es.others = UI.es.othersS; UI.en.crumb1 = UI.en.crumbS1; UI.en.crumb2 = UI.en.crumbS2; UI.en.others = UI.en.othersS; }
 
   /* ---------- 3. Render ---------- */
@@ -485,8 +706,8 @@
       return [{ gl: UI.gl['c_' + c], es: UI.es['c_' + c], en: UI.en['c_' + c] }, String(n[c] || 0)];
     }));
   }
-  function topoProj() {
-    var pts = TK.topo.map(function (t) { return [t[2], t[3]]; });
+  function topoProj(extra) {
+    var pts = TK.topo.map(function (t) { return [t[2], t[3]]; }).concat(extra || []);
     var la = pts.map(function (p) { return p[0]; }), lo = pts.map(function (p) { return p[1]; });
     var la0 = Math.min.apply(0, la), la1 = Math.max.apply(0, la), lo0 = Math.min.apply(0, lo), lo1 = Math.max.apply(0, lo);
     var kx = Math.cos((la0 + la1) / 2 * Math.PI / 180), W = 1000, pad = 30, sc = (W - 2 * pad) / ((lo1 - lo0) * kx), H = Math.round((la1 - la0) * sc + 2 * pad);
@@ -541,6 +762,39 @@
     $('.e-tls').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) { if (topoSel !== 'all' && TK.topo[+b.dataset.i][4] !== topoSel) filter('all'); show(+b.dataset.i, true); } });
     filter(topoSel);
   }
+  /* ---------- Novos achados ---------- */
+  function findsHtml() {
+    var lbg = [], all = FINDS.map(function (f) { return [f.ll[0], f.ll[1]]; });
+    var pr = TK ? topoProj(all) : null, map = '';
+    if (pr) {
+      var trk = Object.keys(TK.routes).map(function (k) {
+        return '<path d="' + TK.routes[k].line.map(function (p, i) { var q = pr.P(p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + '"/>';
+      }).join('');
+      var bg = TK.topo.map(function (t) { var q = pr.P([t[2], t[3]]); return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4"><title>' + esc(t[0]) + '</title></circle>'; }).join('');
+      var pins = FINDS.map(function (f, i) {
+        var q = pr.P(f.ll);
+        return '<a href="#f-' + f.id + '" class="e-fpin e-fpin--' + f.ty + '"><circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="15"/><text x="' + q[0].toFixed(1) + '" y="' + (q[1] + 5).toFixed(1) + '" text-anchor="middle">' + (i + 1) + '</text><title>' + (i + 1) + '. ' + esc(f.n) + '</title></a>';
+      }).join('');
+      map = '<figure class="r-mapbox e-topo__map" data-reveal><svg viewBox="0 0 ' + pr.W + ' ' + pr.H + '" role="img" aria-label="' + esc(u('fMap')) + '"><rect width="' + pr.W + '" height="' + pr.H + '" fill="#F5F9F6"/>' +
+        '<g class="e-topo__trk">' + trk + '</g><g fill="#C9D3CE">' + bg + '</g><g class="e-fpins">' + pins + '</g>' +
+        '<g font-family="Karla, sans-serif" font-size="13" fill="#4A665C"><path d="M' + (pr.W - 34) + ' 46l10-26 10 26-10-6z"/><text x="' + (pr.W - 24) + '" y="62" text-anchor="middle" font-weight="700">N</text></g></svg>' +
+        '<figcaption>' + esc(u('fMapN')) + '</figcaption></figure>';
+    }
+    var items = FINDS.map(function (f, i) {
+      var ph = (FIMG[f.id] || []).map(function (x) {
+        var cap = f.n + ' · ' + u(x[3] ? 'f3d' : 'fPh'), k = lbg.length; lbg.push([x[0], x[1], x[2], cap]);
+        return '<a href="../img/' + x[0] + '-xl.webp" data-lb="' + k + '"' + (x[3] ? ' class="is-3d"' : '') + ' aria-label="' + esc(u('enlarge')) + ': ' + esc(cap) + '"><img src="../img/' + x[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '">' + (x[3] ? '<span>3D</span>' : '') + '</a>';
+      }).join('');
+      var ll = f.ll[0].toFixed(6) + ', ' + f.ll[1].toFixed(6);
+      return '<article class="e-find" id="f-' + f.id + '" data-reveal style="--i:' + (i % 2) + '"><div class="e-find__ph">' + ph + '</div><div class="e-find__b">' +
+        '<p class="e-find__ty e-find__ty--' + f.ty + '"><b>' + (i + 1) + '</b>' + esc(L(FTY[f.ty])) + '</p><h3>' + esc(f.n) + '</h3><p>' + esc(L(f.d)) + '</p>' +
+        '<p class="e-find__ll">' + ll + (f.alt ? ' · ' + f.alt + ' m' : '') + ' · <a class="link" href="https://www.google.com/maps?q=' + f.ll[0] + ',' + f.ll[1] + '" target="_blank" rel="noopener">' + esc(u('gmaps')) + ' ↗</a></p></div></article>';
+    }).join('');
+    page.lbg = lbg;
+    return '<section class="section section--alt"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('fMap')) + '</h2>' + map + '</div></section>' +
+      '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('fT')) + '</h2><div class="e-finds">' + items + '</div>' +
+      '<p class="e-outro" data-reveal>' + esc(u('fSrc')) + '</p></div></section>';
+  }
   function linksHtml(l) {
     return '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('linksT')) + '</h2><p class="e-links e-links--big" data-reveal>' +
       l.map(function (x) { var h = L(x[1]), ext = /^https?:/.test(h); return '<a class="btn btn--small" href="' + esc(h) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(L(x[0])) + ' <span class="arrow-i" aria-hidden="true">' + (ext ? '↗' : '→') + '</span></a>'; }).join(' ') + '</p></div></section>';
@@ -554,8 +808,8 @@
           (e.n ? '<p class="e-ed__n">' + esc(L(e.n)) + '</p>' : '') + '</div></li>';
       }).join('') + '</ol></div></section>';
   }
-  function listsHtml(ls, outro) {
-    return '<section class="section"><div class="wrap"><div class="e-lists">' + ls.map(function (b, i) {
+  function listsHtml(ls, outro, g) {
+    return '<section class="section' + (g && g.alt ? ' section--alt' : '') + '"><div class="wrap">' + (g ? '<h2 class="h2" data-reveal>' + esc(L(g.h)) + '</h2>' + (g.note ? '<p class="e-outro e-outro--top" data-reveal>' + esc(L(g.note)) + '</p>' : '') : '') + '<div class="e-lists">' + ls.map(function (b, i) {
       var tag = b.ol ? 'ol' : 'ul';
       return '<div class="e-block" data-reveal style="--i:' + i + '"><h2 class="h3">' + esc(L(b.h)) + '</h2><' + tag + ' class="e-list">' +
         b.items.map(function (t) { return '<li>' + esc(L(t)) + '</li>'; }).join('') + '</' + tag + '>' + (b.note ? '<p class="e-note">' + esc(L(b.note)) + '</p>' : '') + '</div>';
@@ -564,7 +818,7 @@
   /* Visor de fotos (dialog nativo) */
   var lb = null, lbI = 0;
   function lbShow(i) {
-    var g = page.gal; lbI = (i + g.length) % g.length; var x = g[lbI];
+    var g = page.lbg || page.gal; lbI = (i + g.length) % g.length; var x = g[lbI];
     lb.querySelector('img').src = '../img/' + x[0] + '-xl.webp'; lb.querySelector('img').alt = L(x[3]);
     lb.querySelector('figcaption').textContent = L(x[3]) + '  ·  ' + (lbI + 1) + ' / ' + g.length;
   }
@@ -599,6 +853,7 @@
     var out = '';
     if (isHub) {
       out += '<section class="section"><div class="wrap">' + cards(PAGES) + '</div></section>';
+      if (HUB.groups) HUB.groups.forEach(function (g) { out += listsHtml(g.lists, null, g); });
     } else {
       if (page.topo && TK) page.facts = topoFacts();
       if (page.facts) out += factsHtml(page.facts);
@@ -606,7 +861,7 @@
         out += '<section class="section"><div class="wrap e-prose">' + page.body.map(function (b, i) {
           return '<div class="e-block" data-reveal style="--i:' + (i % 2) + '"><h2 class="h3">' + esc(L(b.h)) + '</h2>' + b.p.map(function (t) { return '<p>' + esc(L(t)) + '</p>'; }).join('') + '</div>';
         }).join('') + '</div></section>';
-      } else if (!page.hab) {
+      } else if (!page.hab && !page.finds) {
         out += '<section class="section"><div class="wrap e-prose"><p class="e-pending" data-reveal>{{texto_' + page.id.replace(/-/g, '_') + '}} · ' + esc(u('pending')) + '</p></div></section>';
       }
       if (page.hab) {
@@ -614,6 +869,7 @@
           '<p class="e-outro" data-reveal>' + esc(L(page.outro)) + '</p></div></section>';
       }
       if (page.topo && TK) out += topoHtml();
+      if (page.finds) out += findsHtml();
       if (page.ed) out += edHtml(page.ed);
       if (page.lists) out += listsHtml(page.lists, page.outro);
       if (page.gal) out += galHtml(page.gal);

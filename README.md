@@ -152,3 +152,10 @@ Os KMZ da Comunidade («Coñécenos camiñando») gárdanse en `data/roteiros/<s
 
 - Rutas con trazado: Sobreiras do Faro (4,5 km), Sobreiras do Faro II (5,5 km), Ruta na Groba (3,8 km), Roteiro na Aldea e O Faro (6,5 km), Roteiro no Pousiño (7 km), Roteiro no Faro e O Pousiño (12 km). A Ruta patrimonial segue co esquema.
 - `cultura/toponimia-do-monte.html`: mapa filtrable e lista dos 152 topónimos (bloque `topo` en `js/espazos.js`).
+
+## Patrimonio cultural (`cultura/`)
+
+- `cultura/index.html`: portada da sección (tarxetas + inventario do monte e da aldea, en `HUB_C.groups` de `js/espazos.js`).
+- Páxinas: Castro do Cano dos Mouros, Mámoa da Cruz do Pau, Pedra do Acordo, Outeiro Lobado (memoria das sondaxes de 2021), Novos achados (fichas do Instituto de Estudos Miñoráns, 2023), Toponimia e Festival do Rei Sol.
+- Novos achados: datos en `FINDS` e fotos en `FIMG` (`img/pc-<id>-N.webp`, miniatura 800 px e `-xl` 1800 px; o 4.º valor 1 marca captura de modelo 3D). O mapa reutiliza `js/tracks.js`.
+- Fóra por agora: a Caseta de Cazadores (pendente de debate) e os elementos marcados con «?» no inventario veciñal.

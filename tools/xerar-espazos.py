@@ -19,6 +19,12 @@ SOCIAL = [
     ('presa-de-regadio-dos-preans', 'Presa de regadío dos Preáns', 'Infraestrutura hidráulica construída pola Comunidade de Montes nos anos 90 para o regadío das terras agrícolas.'),
 ]
 CULTURA = [
+    ('index', 'Patrimonio cultural', 'Patrimonio cultural do monte veciñal de Viladesuso (Oia): castros, mámoas, petróglifos, o Outeiro Lobado, novos achados e inventario do patrimonio.'),
+    ('castro-cano-dos-mouros', 'Castro do Cano dos Mouros', 'Castro do Cano dos Mouros en Viladesuso (Oia): asentamento castrexo con foxo e muralla, e a lenda do Rei Sol.'),
+    ('mamoa-da-cruz-do-pau', 'Mámoa da Cruz do Pau', 'Mámoa da Cruz do Pau en Viladesuso (Oia): túmulo funerario neolítico e a súa protección na xestión forestal.'),
+    ('pedra-do-acordo', 'Pedra do Acordo', 'Pedra do Acordo: lugar de reunión no lindeiro de Baiona e Oia, onde se xuntan Viladesuso, Burgueira e Belesar.'),
+    ('outeiro-lobado', 'Outeiro Lobado', 'Outeiro Lobado (Oia): abrigos e muíño rupestre; sondaxes arqueolóxicas de 2021 que confirman un xacemento da Prehistoria Recente.'),
+    ('novos-achados', 'Novos achados', 'Novos petróglifos, unha mámoa e un muíño de man documentados en 2023 polo Instituto de Estudos Miñoráns no monte de Viladesuso.'),
     ('festival-do-rei-sol', 'Festival do Rei Sol', 'Festival do Rei Sol en Viladesuso (Oia): historia e edicións dende 2016 dunha festa veciñal para poñer en valor o Castro do Cano dos Mouros.'),
     ('toponimia-do-monte', 'Toponimia do monte', 'Mapa cos topónimos do Monte Veciñal en Man Común de Viladesuso (Oia): fontes, regueiras, outeiros, campos, camiños e patrimonio cultural.'),
 ]
