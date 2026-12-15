@@ -232,7 +232,7 @@
                 'O Cabezo es un lugar de referencia para la vida social de la parroquia. Durante un tiempo acogió la celebración de la Festa do Comuneiro, convirtiéndose en un punto de encuentro del vecindario y en un símbolo de la actividad comunitaria promovida por la Comunidad de Montes. En la actualidad sigue manteniendo esta función como espacio de convivencia, acogiendo celebraciones como la fiesta de San Juan y diferentes eventos organizados por las asociaciones de la parroquia.',
                 'O Cabezo is a landmark of parish social life. For a time it hosted the Festa do Comuneiro (Commoners’ Day), becoming a meeting point for residents and a symbol of the community forest’s work. It still plays that role today, hosting Saint John’s Eve celebrations and events organised by local associations.')] }
       ] },
-    { id: 'presa-de-regadio-dos-preans', img: null, ph: 'photo',
+    { id: 'presa-de-regadio-dos-preans', img: 's-preans.webp',
       n: T('Presa de regadío dos Preáns', 'Presa de riego de Os Preáns', 'Os Preáns irrigation dam'),
       s: T('Auga para as terras de cultivo', 'Agua para las tierras de cultivo', 'Water for the farmland'),
       card: T('Infraestrutura hidráulica construída pola Comunidade nos anos 90 para o regadío.', 'Infraestructura hidráulica construida por la Comunidad en los años 90 para el riego.', 'Water infrastructure built by the community in the 1990s for irrigation.'),
