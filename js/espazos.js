@@ -476,7 +476,7 @@
             T('19:00 h: espectáculo baseado en «Vento e chuvia», de Manuel Gago, adaptado por Sole Felloza, cos grupos de teatro de Mougás e O mellor de cada casa; contemplación do solpor', '19:00 h: espectáculo basado en «Vento e chuvia», de Manuel Gago, adaptado por Sole Felloza, con los grupos de teatro de Mougás y O mellor de cada casa; contemplación de la puesta de sol', '7 pm: a show based on “Vento e chuvia” by Manuel Gago, adapted by Sole Felloza, with the Mougás theatre group and O mellor de cada casa; watching the sunset'),
             T('21:00 h: narración oral con Sole Felloza', '21:00 h: narración oral con Sole Felloza', '9 pm: storytelling by Sole Felloza')],
           n: T('Organizaron o Concello de Oia, a Deputación de Pontevedra e Costa dos Castros, coa participación da Comunidade de Montes e da AAVV San Miguel de Viladesuso.', 'Organizaron el Concello de Oia, la Diputación de Pontevedra y Costa dos Castros, con la participación de la Comunidad de Montes y la AAVV San Miguel de Viladesuso.', 'Organised by Oia Council, Pontevedra Provincial Council and Costa dos Castros, with the community forest and the AAVV San Miguel de Viladesuso taking part.') },
-        { y: '2017', wide: true, cartel: ['f-cartel-2017', 360, 664], foto: ['f-teatro-2017', 360, 238, T('Narración oral no Cano dos Mouros, 2017', 'Narración oral en el Cano dos Mouros, 2017', 'Storytelling at Cano dos Mouros, 2017')], d: T('15–17 de setembro', '15–17 de septiembre', '15–17 September'), t: T('Narración oral', 'Narración oral', 'Storytelling'),
+        { y: '2017', wide: true, cartel: ['f-cartel-2017', 360, 664], d: T('15–17 de setembro', '15–17 de septiembre', '15–17 September'), t: T('Narración oral', 'Narración oral', 'Storytelling'),
           p: T('O festival xa tiña entidade propia e vinculaba o nome do Rei Sol co territorio, co castro e coa comunidade veciñal.', 'El festival ya tenía entidad propia y vinculaba el nombre del Rei Sol con el territorio, el castro y la comunidad vecinal.', 'The festival now had its own identity, linking the Rei Sol name to the land, the hillfort and the community.'),
           li: [T('Venres 15, Centro Cultural de Pedornes: 19:30 h, obradoiro infantil «Pequeno laboratorio arqueolóxico»; 20:30 h, teatro de Fulano, Mengano e Citano, «O que hai que ver» (Cultura no Camiño)', 'Viernes 15, Centro Cultural de Pedornes: 19:30 h, taller infantil «Pequeno laboratorio arqueolóxico»; 20:30 h, teatro de Fulano, Mengano e Citano, «O que hai que ver» (Cultura no Camiño)', 'Friday 15, Pedornes cultural centre: 7:30 pm, children’s workshop “Pequeno laboratorio arqueolóxico”; 8:30 pm, “O que hai que ver”, a play by Fulano, Mengano e Citano (Cultura no Camiño)'),
             T('Sábado 16: 10:00 h, andaina por Viladesuso; 17:00 h, Centro Cultural de Oia, obradoiro infantil de traxes castrexos', 'Sábado 16: 10:00 h, caminata por Viladesuso; 17:00 h, Centro Cultural de Oia, taller infantil de trajes castreños', 'Saturday 16: 10 am, walk around Viladesuso; 5 pm, Oia cultural centre, children’s workshop on Iron Age costumes'),
@@ -576,6 +576,7 @@
           T('Coidando o patrimonio e a contorna durante e despois do evento', 'Cuidando el patrimonio y el entorno durante y después del evento', 'Look after the heritage and surroundings during and after the event')],
           note: T('As datas e os programas varían en cada edición: consulta a programación oficial antes de asistir.', 'Las fechas y los programas varían en cada edición: consulta la programación oficial antes de asistir.', 'Dates and programmes change every year: check the official programme before you go.') }
       ],
+      outroImg: ['f-teatro-2017', 1600, 1060, T('Narración oral no Castro do Cano dos Mouros, Festival do Rei Sol 2017', 'Narración oral en el Castro do Cano dos Mouros, Festival do Rei Sol 2017', 'Storytelling at the Cano dos Mouros hillfort, Rei Sol Festival 2017')],
       outro: T('Por riba das datas e dos programas, o festival representa a capacidade da veciñanza de organizarse, de coidar o seu patrimonio e de converter o Castro do Cano dos Mouros nun lugar vivo. Desde a Comunidade de Montes seguiremos apoiando e difundindo esta cita, porque o Rei Sol tamén é noso.',
                'Más allá de las fechas y los programas, el festival representa la capacidad del vecindario para organizarse, cuidar su patrimonio y convertir el Castro do Cano dos Mouros en un lugar vivo. Desde la Comunidad de Montes seguiremos apoyando y difundiendo esta cita, porque el Rei Sol también es nuestro.',
                'Beyond dates and programmes, the festival shows how local people can organise themselves, care for their heritage and turn the Cano dos Mouros hillfort into a living place. The community forest will keep supporting and promoting it, because the Rei Sol belongs to us all.'),
@@ -896,7 +897,7 @@
     if (!a || !lb && typeof HTMLDialogElement !== 'function') return;
     e.preventDefault();
     var k = +a.dataset.lb;
-    lbL = a.dataset.lbs === 'ed' ? page.edLb : (page.lbg || page.gal);
+    lbL = a.dataset.lbs === 'ed' ? page.edLb : a.dataset.lbs === 'oi' ? page.oiLb : (page.lbg || page.gal);
     lbOpen(k);
   });
 
@@ -930,6 +931,8 @@
       if (page.finds) out += findsHtml();
       if (page.ed) out += edHtml(page.ed);
       if (page.lists) out += listsHtml(page.lists, page.outro);
+      if (page.outroImg) { var oi = page.outroImg; page.oiLb = [oi];
+        out += '<section class="section e-sec-oi"><div class="wrap"><figure class="e-oi" data-reveal><a href="../img/' + oi[0] + '-xl.webp" data-lb="0" data-lbs="oi" aria-label="' + esc(u('enlarge') + ': ' + L(oi[3])) + '"><img src="../img/' + oi[0] + '-xl.webp" alt="' + esc(L(oi[3])) + '" loading="lazy" width="' + oi[1] + '" height="' + oi[2] + '"></a><figcaption>' + esc(L(oi[3])) + '</figcaption></figure></div></section>'; }
       if (page.gal) out += galHtml(page.gal);
       if (page.video) out += vidHtml(page.video);
       if (page.links) out += linksHtml(page.links);
