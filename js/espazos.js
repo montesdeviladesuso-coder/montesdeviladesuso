@@ -24,9 +24,9 @@
 
   /* ---------- 1. Textos de interface ---------- */
   var UI = {
-    gl: { edT: 'Edicións', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber máis', close: 'Pechar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
-    es: { edT: 'Ediciones', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber más', close: 'Cerrar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
-    en: { edT: 'Editions', galT: 'Gallery', vidT: 'Video', linksT: 'Find out more', close: 'Close', enlarge: 'Enlarge photo', crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
+    gl: { topoT: 'Mapa da toponimia', topoAll: 'Todos', topoN: 'Topónimos', topoList: 'Todos os nomes', topoNote: 'Toca un punto ou un nome para velo no mapa. As liñas son as rutas do monte.', othersC: 'Máis patrimonio cultural', c_cult: 'Patrimonio cultural', c_auga: 'Fontes, regueiras e ríos', c_relevo: 'Outeiros, altos e penedos', c_campo: 'Campos, chans e pinais', c_const: 'Camiños e construcións', c_outros: 'Outros lugares', edT: 'Edicións', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber máis', close: 'Pechar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Máis patrimonio social', photo: 'Foto pendente', crumb1: 'Patrimonio natural', crumb2: 'Espazos naturais de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Coñecer', others: 'Outros espazos de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha xeral do hábitat', moreNote: 'Descrición xeral do tipo de hábitat a escala peninsular (non específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Que é', eco: 'Onde e como vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono do Inventario de zonas húmidas de Galicia (Xunta de Galicia). Proxección ETRS89 / UTM fuso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación da natureza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF)', gmaps: 'Ver en Google Maps', pending: 'Texto pendente de redacción pola comunidade.', habList: 'Hábitats presentes no monte' },
+    es: { topoT: 'Mapa de la toponimia', topoAll: 'Todos', topoN: 'Topónimos', topoList: 'Todos los nombres', topoNote: 'Toca un punto o un nombre para verlo en el mapa. Las líneas son las rutas del monte.', othersC: 'Más patrimonio cultural', c_cult: 'Patrimonio cultural', c_auga: 'Fuentes, regatos y ríos', c_relevo: 'Oteros, altos y peñas', c_campo: 'Campos, llanos y pinares', c_const: 'Caminos y construcciones', c_outros: 'Otros lugares', edT: 'Ediciones', galT: 'Galería', vidT: 'Vídeo', linksT: 'Para saber más', close: 'Cerrar', enlarge: 'Ampliar foto', crumbS1: 'Patrimonio', crumbS2: 'Patrimonio social', othersS: 'Más patrimonio social', photo: 'Foto pendiente', crumb1: 'Patrimonio natural', crumb2: 'Espacios naturales de alto valor', home: 'Inicio', back: 'Patrimonio', open: 'Conocer', others: 'Otros espacios de alto valor', soon: 'En preparación', facts: 'Datos clave', more: 'Ficha general del hábitat', moreNote: 'Descripción general del tipo de hábitat a escala peninsular (no específica de Viladesuso).', prio: 'Hábitat prioritario', def: 'Qué es', eco: 'Dónde y cómo vive', flora: 'Flora', fauna: 'Fauna', mapT: 'Cartografía oficial', mapNote: 'Polígono del Inventario de zonas húmedas de Galicia (Xunta de Galicia). Proyección ETRS89 / UTM huso 29N. Cuadrícula de 50 m.', geo: 'Descargar polígono (GeoJSON)', visor: 'Visor de conservación de la naturaleza (Xunta)', dog: 'Resolución de inclusión (DOG, 13/03/2023, PDF, en gallego)', gmaps: 'Ver en Google Maps', pending: 'Texto pendiente de redacción por la comunidad.', habList: 'Hábitats presentes en el monte' },
+    en: { topoT: 'Place-name map', topoAll: 'All', topoN: 'Place names', topoList: 'All the names', topoNote: 'Tap a dot or a name to see it on the map. Lines show the forest trails.', othersC: 'More cultural heritage', c_cult: 'Cultural heritage', c_auga: 'Springs, streams and rivers', c_relevo: 'Hills, heights and rocks', c_campo: 'Fields, flats and pine stands', c_const: 'Paths and structures', c_outros: 'Other places', edT: 'Editions', galT: 'Gallery', vidT: 'Video', linksT: 'Find out more', close: 'Close', enlarge: 'Enlarge photo', crumbS1: 'Heritage', crumbS2: 'Social heritage', othersS: 'More social heritage', photo: 'Photo coming soon', crumb1: 'Natural heritage', crumb2: 'High-value natural areas', home: 'Home', back: 'Heritage', open: 'Discover', others: 'Other high-value areas', soon: 'Coming soon', facts: 'Key facts', more: 'General habitat profile', moreNote: 'General description of the habitat type across the Iberian Peninsula (not specific to Viladesuso).', prio: 'Priority habitat', def: 'What it is', eco: 'Where and how it lives', flora: 'Flora', fauna: 'Fauna', mapT: 'Official mapping', mapNote: 'Polygon from the Galician Wetlands Inventory (Xunta de Galicia). ETRS89 / UTM zone 29N. 50 m grid.', geo: 'Download polygon (GeoJSON)', visor: 'Nature conservation viewer (Xunta)', dog: 'Inclusion resolution (DOG, 13/03/2023, PDF, in Galician)', gmaps: 'View on Google Maps', pending: 'Text pending from the community.', habList: 'Habitats found in the forest' }
   };
   var u = function (k) { return (UI[lang] || UI.gl)[k]; };
 
@@ -268,6 +268,7 @@
       crumb: [[T('Que facemos', 'Qué hacemos', 'What we do'), '../index.html#facemos']],
       n: T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'),
       s: T('Cultura e patrimonio no Castro do Cano dos Mouros', 'Cultura y patrimonio en el Castro do Cano dos Mouros', 'Culture and heritage at the Cano dos Mouros hillfort'),
+      card: T('Dende 2016, a festa veciñal que pon en valor o Castro do Cano dos Mouros.', 'Desde 2016, la fiesta vecinal que pone en valor el Castro do Cano dos Mouros.', 'Since 2016, the community festival celebrating the Cano dos Mouros hillfort.'),
       i: T('O Festival do Rei Sol é moito máis ca unha festa. En Viladesuso naceu e medrou arredor dun obxectivo claro: poñer en valor o Castro do Cano dos Mouros, o seu contorno e o patrimonio cultural e inmaterial da zona, xuntando veciñanza, cultura, natureza e patrimonio nun mesmo espazo.',
            'El Festival do Rei Sol es mucho más que una fiesta. En Viladesuso nació y creció alrededor de un objetivo claro: poner en valor el Castro do Cano dos Mouros, su entorno y el patrimonio cultural e inmaterial de la zona, reuniendo vecindario, cultura, naturaleza y patrimonio en un mismo espacio.',
            'The Rei Sol Festival is much more than a party. In Viladesuso it was born and grew around a clear goal: to showcase the Cano dos Mouros hillfort, its surroundings and the area’s cultural and intangible heritage, bringing together neighbours, culture, nature and heritage in one place.'),
@@ -370,13 +371,32 @@
       links: [
         [T('Ruta patrimonial: o camiño ata o castro', 'Ruta patrimonial: el camino hasta el castro', 'Heritage trail: the way to the hillfort'), '../rutas/ruta-patrimonial.html'],
         [T('A lenda do Rei Sol', 'La leyenda del Rei Sol', 'The Rei Sol legend'), '../index.html#patrimonio']
-      ] }
+      ] },
+    { id: 'toponimia-do-monte', img: 'r-pedra-acordo.webp', topo: true,
+      back: { t: T('Patrimonio', 'Patrimonio', 'Heritage'), h: '../index.html#patrimonio' },
+      crumb: [[T('Patrimonio', 'Patrimonio', 'Heritage'), '../index.html#patrimonio']],
+      n: T('Toponimia do monte', 'Toponimia del monte', 'Forest place names'),
+      s: T('Os nomes do Monte Veciñal de Viladesuso', 'Los nombres del Monte Vecinal de Viladesuso', 'The names of the Viladesuso community forest'),
+      card: T('Os nomes de lugar do monte, un a un, sobre o mapa.', 'Los nombres de lugar del monte, uno a uno, sobre el mapa.', 'The forest’s place names, one by one, on the map.'),
+      i: T('Cada outeiro, regueira, fonte e campo do monte ten o seu nome. Este mapa recolle os topónimos da capa de toponimia do Monte Veciñal en Man Común de Viladesuso elaborada pola Comunidade de Montes.',
+           'Cada otero, regato, fuente y campo del monte tiene su nombre. Este mapa recoge los topónimos de la capa de toponimia del Monte Vecinal en Mano Común de Viladesuso elaborada por la Comunidad de Montes.',
+           'Every hill, stream, spring and field in the forest has its own name. This map gathers the place names from the toponymy layer of the Viladesuso community forest, compiled by the Comunidade de Montes.'),
+      body: [
+        { h: T('Memoria no nome', 'Memoria en el nombre', 'Memory in a name'),
+          p: [T('Os nomes do monte falan de fontes e regueiras, de outeiros e penedos, de campos, pinais e camiños, e tamén de castros e petróglifos. Recollelos e situalos no mapa axuda a que non se perdan e a que se sigan usando.',
+                'Los nombres del monte hablan de fuentes y regatos, de oteros y peñas, de campos, pinares y caminos, y también de castros y petroglifos. Recogerlos y situarlos en el mapa ayuda a que no se pierdan y a que se sigan usando.',
+                'The forest’s names speak of springs and streams, hills and rocks, fields, pine stands and paths, and of hillforts and rock carvings too. Gathering them and placing them on the map helps keep them alive and in use.'),
+              T('Os topónimos escríbense tal como figuran na capa da Comunidade. Algúns levan unha nota (manancial, castro, petróglifos, enclavado…). Os grupos do mapa só serven para filtrar e fanse a partir do propio nome.',
+                'Los topónimos se escriben en gallego tal como figuran en la capa de la Comunidad. Algunos llevan una nota (manantial, castro, petroglifos, enclavado…). Los grupos del mapa solo sirven para filtrar y se hacen a partir del propio nombre.',
+                'Place names are written in Galician exactly as they appear in the community’s layer. Some carry a note (spring, hillfort, rock carvings, enclave…). The map groups are only for filtering and are based on the name itself.')] }
+      ],
+      links: [[T('Rutas polo monte', 'Rutas por el monte', 'Trails in the forest'), '../index.html#rutas'], [T('Descargar a capa (KMZ, Google Earth)', 'Descargar la capa (KMZ, Google Earth)', 'Download the layer (KMZ, Google Earth)'), '../data/toponimia-do-monte.kmz']] }
   ];
 
   /* Ligazóns co cartafol explícito: así funcionan tamén se o índice se serve como /social ou /espazos (sen barra final) */
   var SEC = document.body.dataset.seccion;
   var DIR = '../' + (SEC === 'social' ? 'social' : SEC === 'cultura' ? 'cultura' : 'espazos') + '/';
-  if (SEC === 'cultura') { PAGES = CULT; HUB = null; }
+  if (SEC === 'cultura') { PAGES = CULT; HUB = null; ['gl', 'es', 'en'].forEach(function (k) { UI[k].others = UI[k].othersC; }); }
   if (document.body.dataset.seccion === 'social') { PAGES = SOCIAL; HUB = HUB_S; UI.gl.crumb1 = UI.gl.crumbS1; UI.gl.crumb2 = UI.gl.crumbS2; UI.gl.others = UI.gl.othersS; UI.es.crumb1 = UI.es.crumbS1; UI.es.crumb2 = UI.es.crumbS2; UI.es.others = UI.es.othersS; UI.en.crumb1 = UI.en.crumbS1; UI.en.crumb2 = UI.en.crumbS2; UI.en.others = UI.en.othersS; }
 
   /* ---------- 3. Render ---------- */
@@ -450,6 +470,77 @@
       '<div class="e-video" data-reveal><iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '" title="' + esc(L(v.t)) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
       '<p class="e-links" data-reveal><a class="link" href="https://www.youtube.com/watch?v=' + v.id + '" target="_blank" rel="noopener">YouTube ↗</a></p></div></section>';
   }
+  /* ---------- Toponimia (js/tracks.js, xerado de data/toponimia-do-monte.kmz) ---------- */
+  var TK = window.MV_TRACKS || null, TCATS = ['cult', 'auga', 'relevo', 'campo', 'const', 'outros'], topoSel = 'all';
+  var TCOL = { cult: '#B07A4E', auga: '#4F87A6', relevo: '#7D7F5A', campo: '#5E9E7E', const: '#C9A227', outros: '#8E9B95' };
+  var TNOTE = { 'Manantial': ['Manancial', 'Manantial', 'Spring'], 'Castro': ['Castro', 'Castro', 'Hillfort'], 'Petróglifos': ['Petróglifos', 'Petroglifos', 'Rock carvings'],
+    'Enclavado': ['Enclavado', 'Enclavado', 'Enclave'], 'Árbores senlleiras': ['Árbores senlleiras', 'Árboles singulares', 'Remarkable trees'], 'Construcións': ['Construcións', 'Construcciones', 'Buildings'],
+    'Lugar de Interese Cultural': ['Lugar de interese cultural', 'Lugar de interés cultural', 'Site of cultural interest'], 'Elemento de Interese Cultural': ['Elemento de interese cultural', 'Elemento de interés cultural', 'Feature of cultural interest'],
+    'Xacemento arqueolóxico': ['Xacemento arqueolóxico', 'Yacimiento arqueológico', 'Archaeological site'], 'Xacementos arqueolóxicos': ['Xacementos arqueolóxicos', 'Yacimientos arqueológicos', 'Archaeological sites'],
+    'Muíño': ['Muíño', 'Molino', 'Mill'], 'Desaparecida': ['Desaparecida', 'Desaparecida', 'No longer exists'] };
+  var tNote = function (d) { var t = TNOTE[d]; return !d ? '' : t ? t[{ gl: 0, es: 1, en: 2 }[lang] || 0] : d; };
+  function topoFacts() {
+    var n = {}; TK.topo.forEach(function (t) { n[t[4]] = (n[t[4]] || 0) + 1; });
+    return [[T('Topónimos', 'Topónimos', 'Place names'), String(TK.topo.length)]].concat(['auga', 'relevo', 'campo', 'cult'].map(function (c) {
+      return [{ gl: UI.gl['c_' + c], es: UI.es['c_' + c], en: UI.en['c_' + c] }, String(n[c] || 0)];
+    }));
+  }
+  function topoProj() {
+    var pts = TK.topo.map(function (t) { return [t[2], t[3]]; });
+    var la = pts.map(function (p) { return p[0]; }), lo = pts.map(function (p) { return p[1]; });
+    var la0 = Math.min.apply(0, la), la1 = Math.max.apply(0, la), lo0 = Math.min.apply(0, lo), lo1 = Math.max.apply(0, lo);
+    var kx = Math.cos((la0 + la1) / 2 * Math.PI / 180), W = 1000, pad = 30, sc = (W - 2 * pad) / ((lo1 - lo0) * kx), H = Math.round((la1 - la0) * sc + 2 * pad);
+    return { W: W, H: H, sc: sc, P: function (p) { return [pad + (p[1] - lo0) * kx * sc, pad + (la1 - p[0]) * sc]; } };
+  }
+  function topoHtml() {
+    var pr = topoProj(), mpp = 111320 / pr.sc, bar = [250, 500, 1000].filter(function (m) { return m / mpp < 200; }).pop();
+    var trk = Object.keys(TK.routes).map(function (k) {
+      return '<path d="' + TK.routes[k].line.map(function (p, i) { var q = pr.P(p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + '"/>';
+    }).join('');
+    var dots = TK.topo.map(function (t, i) {
+      var q = pr.P([t[2], t[3]]);
+      return '<g class="tp" data-c="' + t[4] + '" data-i="' + i + '" tabindex="0" role="button" aria-label="' + esc(t[0]) + '"><circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="6" fill="' + TCOL[t[4]] + '"/><title>' + esc(t[0] + (t[1] ? ' · ' + tNote(t[1]) : '')) + '</title></g>';
+    }).join('');
+    var chips = '<button class="e-chip" data-c="all" aria-pressed="true">' + esc(u('topoAll')) + ' <b>' + TK.topo.length + '</b></button>' + TCATS.map(function (c) {
+      var n = TK.topo.filter(function (t) { return t[4] === c; }).length;
+      return '<button class="e-chip" data-c="' + c + '" aria-pressed="false"><i style="background:' + TCOL[c] + '"></i>' + esc(u('c_' + c)) + ' <b>' + n + '</b></button>';
+    }).join('');
+    var list = TCATS.map(function (c) {
+      return '<div class="e-tl" data-c="' + c + '"><h3><i style="background:' + TCOL[c] + '"></i>' + esc(u('c_' + c)) + '</h3><ul>' + TK.topo.map(function (t, i) {
+        return t[4] !== c ? '' : '<li><button data-i="' + i + '">' + esc(t[0]) + (t[1] ? ' <small>' + esc(tNote(t[1])) + '</small>' : '') + '</button></li>';
+      }).join('') + '</ul></div>';
+    }).join('');
+    return '<section class="section section--alt e-topo" id="mapa"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('topoT')) + '</h2>' +
+      '<div class="e-chips" role="group" data-reveal>' + chips + '</div>' +
+      '<figure class="r-mapbox e-topo__map" data-reveal><svg id="e-topo-svg" viewBox="0 0 ' + pr.W + ' ' + pr.H + '" role="img" aria-label="' + esc(u('topoT')) + '">' +
+      '<rect width="' + pr.W + '" height="' + pr.H + '" fill="#F5F9F6"/><g class="e-topo__trk">' + trk + '</g><g id="e-topo-dots">' + dots + '</g><g id="e-topo-lab"></g>' +
+      '<g font-family="Karla, sans-serif" font-size="13" fill="#4A665C"><path d="M' + (pr.W - 34) + ' 46l10-26 10 26-10-6z"/><text x="' + (pr.W - 24) + '" y="62" text-anchor="middle" font-weight="700">N</text>' +
+      '<path d="M24 ' + (pr.H - 22) + 'h' + (bar / mpp).toFixed(1) + '" stroke="#4A665C" stroke-width="3"/><text x="24" y="' + (pr.H - 30) + '">' + (bar >= 1000 ? '1 km' : bar + ' m') + '</text></g></svg>' +
+      '<figcaption>' + esc(u('topoNote')) + '</figcaption></figure>' +
+      '<h2 class="h3 e-topo__lt" data-reveal>' + esc(u('topoList')) + '</h2><div class="e-tls" data-reveal>' + list + '</div></div></section>';
+  }
+  function topoBind() {
+    var svg = $('#e-topo-svg'), pr = topoProj();
+    function filter(c) {
+      topoSel = c;
+      $$('.e-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.c === c); });
+      $$('#e-topo-dots .tp').forEach(function (g) { g.classList.toggle('is-off', c !== 'all' && g.dataset.c !== c); });
+      $$('.e-tl').forEach(function (d) { d.hidden = c !== 'all' && d.dataset.c !== c; });
+    }
+    function show(i, scroll) {
+      var t = TK.topo[i], q = pr.P([t[2], t[3]]), end = q[0] > pr.W - 260;
+      $$('#e-topo-dots .tp').forEach(function (g) { g.classList.toggle('is-on', +g.dataset.i === i); });
+      $$('.e-tl button').forEach(function (b) { b.classList.toggle('is-on', +b.dataset.i === i); });
+      $('#e-topo-lab').innerHTML = '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="13" fill="none" stroke="' + TCOL[t[4]] + '" stroke-width="3"/>' +
+        '<text class="r-pin__l" x="' + (q[0] + (end ? -18 : 18)).toFixed(1) + '" y="' + (q[1] + 5).toFixed(1) + '" text-anchor="' + (end ? 'end' : 'start') + '">' + esc(t[0]) + '</text>';
+      if (scroll) { var r = svg.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) svg.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'center' }); }
+    }
+    $('.e-chips').addEventListener('click', function (e) { var b = e.target.closest('.e-chip'); if (b) filter(b.dataset.c); });
+    $('#e-topo-dots').addEventListener('click', function (e) { var g = e.target.closest('.tp'); if (g) show(+g.dataset.i); });
+    $('#e-topo-dots').addEventListener('keydown', function (e) { var g = e.target.closest('.tp'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); show(+g.dataset.i); } });
+    $('.e-tls').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) { if (topoSel !== 'all' && TK.topo[+b.dataset.i][4] !== topoSel) filter('all'); show(+b.dataset.i, true); } });
+    filter(topoSel);
+  }
   function linksHtml(l) {
     return '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('linksT')) + '</h2><p class="e-links e-links--big" data-reveal>' +
       l.map(function (x) { var h = L(x[1]), ext = /^https?:/.test(h); return '<a class="btn btn--small" href="' + esc(h) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(L(x[0])) + ' <span class="arrow-i" aria-hidden="true">' + (ext ? '↗' : '→') + '</span></a>'; }).join(' ') + '</p></div></section>';
@@ -509,6 +600,7 @@
     if (isHub) {
       out += '<section class="section"><div class="wrap">' + cards(PAGES) + '</div></section>';
     } else {
+      if (page.topo && TK) page.facts = topoFacts();
       if (page.facts) out += factsHtml(page.facts);
       if (page.body) {
         out += '<section class="section"><div class="wrap e-prose">' + page.body.map(function (b, i) {
@@ -521,6 +613,7 @@
         out += '<section class="section"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('habList')) + '</h2><div class="e-habs">' + page.hab.map(habHtml).join('') + '</div>' +
           '<p class="e-outro" data-reveal>' + esc(L(page.outro)) + '</p></div></section>';
       }
+      if (page.topo && TK) out += topoHtml();
       if (page.ed) out += edHtml(page.ed);
       if (page.lists) out += listsHtml(page.lists, page.outro);
       if (page.gal) out += galHtml(page.gal);
@@ -531,6 +624,7 @@
         cards(PAGES.filter(function (x) { return x.id !== page.id; })) + '</div></section>';
     }
     $('#e-main').innerHTML = out;
+    if (page && page.topo && TK) topoBind();
     $$('.lang [data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
     reveal();
   }

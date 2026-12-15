@@ -433,10 +433,19 @@
       var minx = Math.min.apply(0, pts.map(function (p) { return p.x; })), maxx = Math.max.apply(0, pts.map(function (p) { return p.x; }));
       var miny = Math.min.apply(0, pts.map(function (p) { return p.y; })), maxy = Math.max.apply(0, pts.map(function (p) { return p.y; }));
       var norm = pts.map(function (p) { return { x: 10 + (p.x - minx) / Math.max(1, maxx - minx) * 180, y: 10 + (p.y - miny) / Math.max(1, maxy - miny) * 50 }; });
+      /* trazado real (js/tracks.js) se existe: silueta da ruta a escala */
+      var tk = window.MV_TRACKS && window.MV_TRACKS.routes[r.slug], shape = '';
+      if (tk) {
+        var la = tk.line.map(function (q) { return q[0]; }), lo = tk.line.map(function (q) { return q[1]; });
+        var a0 = Math.min.apply(0, la), a1 = Math.max.apply(0, la), o0 = Math.min.apply(0, lo), o1 = Math.max.apply(0, lo), kx = Math.cos(a0 * Math.PI / 180);
+        var sc = Math.min(180 / ((o1 - o0) * kx), 56 / (a1 - a0)), dx = (200 - (o1 - o0) * kx * sc) / 2, dy = (70 - (a1 - a0) * sc) / 2;
+        shape = '<path d="' + tk.line.map(function (q, k) { return (k ? 'L' : 'M') + (dx + (q[1] - o0) * kx * sc).toFixed(1) + ' ' + (dy + (a1 - q[0]) * sc).toFixed(1); }).join('') + '" fill="none" stroke="' + r.c + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+          '<circle cx="' + (dx + (tk.line[0][1] - o0) * kx * sc).toFixed(1) + '" cy="' + (dy + (a1 - tk.line[0][0]) * sc).toFixed(1) + '" r="4" fill="#1F3B33" stroke="#fff" stroke-width="1.5"/>';
+      }
       return '<article class="rcard" data-reveal style="--i:' + i + '">' +
-        '<svg viewBox="0 0 200 70" aria-hidden="true"><path d="' + smoothPath(norm) + '" fill="none" stroke="' + r.c + '" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>' +
-        norm.map(function (p) { return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#fff" stroke="' + r.c + '" stroke-width="2"/>'; }).join('') + '</svg>' +
-        '<h4>' + esc(L(r.n)) + '</h4><p>' + esc(L(r.s)) + '</p><span class="meta">' + esc(tr('ui.km')) + '</span>' +
+        '<svg viewBox="0 0 200 70" aria-hidden="true">' + (shape || '<path d="' + smoothPath(norm) + '" fill="none" stroke="' + r.c + '" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/>' +
+        norm.map(function (p) { return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#fff" stroke="' + r.c + '" stroke-width="2"/>'; }).join('')) + '</svg>' +
+        '<h4>' + esc(L(r.n)) + '</h4><p>' + esc(L(r.s)) + '</p><span class="meta">' + esc(tk ? (lang === 'en' ? tk.km.replace(',', '.') : tk.km) + ' km · ' + tr('ui.circ') : tr('ui.km')) + '</span>' +
         '<p><a class="link" href="rutas/' + r.slug + '.html">' + esc(tr('ui.pdf')) + '</a> · <a class="link" href="#mapa" data-route-focus="' + r.id + '">' + esc(tr('ui.seeMap')) + '</a></p></article>';
     }).join('');
     observeReveal($('#route-grid'));

@@ -17,7 +17,7 @@
 <link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/logo-320.webp">
 <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-960.webp 960w, img/hero.webp 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
-<link rel="stylesheet" href="css/styles.css?v=20261215b">
+<link rel="stylesheet" href="css/styles.css?v=20261215c">
 <!-- Marca de "JS activo" + decisión da intro antes do primeiro pintado (evita parpadeo) -->
 <script>
   (function () {
@@ -375,7 +375,7 @@
   <div class="wrap routes" id="rutas">
     <h3 class="h3" data-reveal data-i18n="rut.title">Coñécenos camiñando</h3>
     <div class="route-grid" id="route-grid"></div>
-    <p class="note" data-i18n="rut.topo">Tamén: capa de toponimia do monte ({{enlace_capa_toponimia}}).</p>
+    <p class="note"><span data-i18n="rut.topo">Tamén, os nomes do monte nun mapa:</span> <a class="link" href="cultura/toponimia-do-monte.html"><span data-i18n="rut.topoL">Toponimia do monte</span> →</a></p>
   </div>
 </section>
 
@@ -512,6 +512,7 @@
       <li><a class="link" href="espazos/index.html" data-i18n="pat.esp">Espazos naturais de alto valor</a></li>
       <li><a class="link" href="social/index.html" data-i18n="pat.soc">Patrimonio social</a></li>
       <li><a class="link" href="cultura/festival-do-rei-sol.html">Festival do Rei Sol</a></li>
+      <li><a class="link" href="cultura/toponimia-do-monte.html" data-i18n="rut.topoL">Toponimia do monte</a></li>
       <li><a class="link" href="#participa" data-i18n="nav.participa">Participa</a></li>
     </ul>
     <ul>
@@ -542,9 +543,10 @@
 
 <svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
 
-<script src="js/config.js?v=20261215b"></script>
-<script src="js/data.js?v=20261215b"></script>
+<script src="js/config.js?v=20261215c"></script>
+<script src="js/data.js?v=20261215c"></script>
+<script src="js/tracks.js?v=20261215c"></script>
 <script src="js/i18n.js"></script>
-<script src="js/main.js?v=20261215b"></script>
+<script src="js/main.js?v=20261215c"></script>
 </body>
 </html>

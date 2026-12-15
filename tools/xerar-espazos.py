@@ -20,11 +20,16 @@ SOCIAL = [
 ]
 CULTURA = [
     ('festival-do-rei-sol', 'Festival do Rei Sol', 'Festival do Rei Sol en Viladesuso (Oia): historia e edicións dende 2016 dunha festa veciñal para poñer en valor o Castro do Cano dos Mouros.'),
+    ('toponimia-do-monte', 'Toponimia do monte', 'Mapa cos topónimos do Monte Veciñal en Man Común de Viladesuso (Oia): fontes, regueiras, outeiros, campos, camiños e patrimonio cultural.'),
 ]
+# A toponimia usa os datos xerados en js/tracks.js (tools/xerar-tracks.py)
+import re
+VER = re.search(r'espazos\.js\?v=([\w]+)', tpl).group(1)
+EXTRA = {'cultura': f'<script src="../js/tracks.js?v={VER}"></script>\n'}
 for folder, sec, lst in (('espazos', 'natural', PAGES), ('social', 'social', SOCIAL), ('cultura', 'cultura', CULTURA)):
     (base / folder).mkdir(exist_ok=True)
     for pid, name, desc in lst:
         out = (tpl.replace('{ID}', pid).replace('{SLUG}', pid).replace('{DIR}', folder).replace('{SEC}', sec)
-                  .replace('{NAME}', name).replace('{DESC}', desc.replace('"', '&quot;')))
+                  .replace('{EXTRA}', EXTRA.get(folder, '')).replace('{NAME}', name).replace('{DESC}', desc.replace('"', '&quot;')))
         (base / folder / f'{pid}.html').write_text(out, encoding='utf-8')
         print(folder + '/' + pid + '.html')

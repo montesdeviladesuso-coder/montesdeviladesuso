@@ -38,7 +38,7 @@ window.I18N = {
     'map.kicker': 'el monte en el mapa', 'map.title': 'Parajes, patrimonio y rutas', 'map.intro': 'Esquema orientativo (no a escala) del monte y su entorno. Las coordenadas están pendientes de incorporar desde la cartografía de la comunidad.', 'map.vMap': 'Mapa', 'map.vList': 'Lista', 'map.aria': 'Mapa esquemático del monte de Viladesuso. La misma información está en la vista de lista.',
     'pat.kicker': 'nuestro patrimonio', 'pat.esp': 'Espacios naturales de alto valor', 'pat.soc': 'Patrimonio social', 'pat.title': 'Natural, cultural y social', 'pat.aria': 'Galería de patrimonio: desplázate en horizontal',
     'ald.kicker': 'la aldea', 'ald.title': 'Rincones de la parroquia', 'ald.p': 'El monte no se entiende sin la aldea que lo cuida. Del Eirado hasta A Foz, estos son algunos de los lugares de Viladesuso que merece la pena conocer con calma.', 'ald.alt': 'La aldea de Viladesuso entre el monte y el mar, vista desde las peñas del monte',
-    'rut.title': 'Conócenos caminando', 'rut.topo': 'También: capa de toponimia del monte ({{enlace_capa_toponimia}}).',
+    'rut.title': 'Conócenos caminando', 'rut.topo': 'También, los nombres del monte en un mapa:', 'rut.topoL': 'Toponimia del monte',
     'part.kicker': 'participa', 'part.title': 'Cómo hacerse comunero o comunera', 'part.intro': 'La condición de comunero/a está ligada al vecindario de la parroquia de Viladesuso, con casa abierta y residencia habitual, según la ley de montes vecinales y nuestros estatutos. Si vives aquí, este monte también es tuyo.',
     'part.s1': 'Conoce la comunidad', 'part.s1p': 'Lee los estatutos y la última memoria. Pregúntanos lo que quieras: no hay preguntas tontas sobre el monte.',
     'part.s2': 'Solicita el alta', 'part.s2p': 'Rellena el formulario y aporta la documentación que acredite la vecindad. La junta rectora revisa la solicitud y la asamblea toma conocimiento.', 'part.dl': 'Descargar formulario de alta',
@@ -51,7 +51,7 @@ window.I18N = {
     'fab.bubble': '¿Tienes dudas sobre el monte? Escríbenos.', 'fab.close': 'Cerrar aviso', 'fab.aria': 'Escribir a la comunidad por correo electrónico', 'fab.label': 'Escríbenos',
     /* textos de JS */
     'toast.coords': 'Coordenadas copiadas', 'toast.mail': 'Correo copiado', 'toast.dl': 'Descargando el formulario de alta…', 'toast.nocoords': 'Coordenadas pendientes de incorporar',
-    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Cerrar', 'ui.more': 'ver más', 'ui.seeMap': 'Ver en el mapa', 'ui.pdf': 'Ver la ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
+    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Cerrar', 'ui.more': 'ver más', 'ui.seeMap': 'Ver en el mapa', 'ui.pdf': 'Ver la ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Circular', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
   },
   en: {
     'skip': 'Skip to content',
@@ -85,7 +85,7 @@ window.I18N = {
     'map.kicker': 'the forest on the map', 'map.title': 'Places, heritage and trails', 'map.intro': 'An indicative sketch (not to scale) of the forest and surroundings. Coordinates will be added from the community’s maps.', 'map.vMap': 'Map', 'map.vList': 'List', 'map.aria': 'Sketch map of Viladesuso forest. The same information is in the list view.',
     'pat.kicker': 'our heritage', 'pat.esp': 'High-value natural areas', 'pat.soc': 'Social heritage', 'pat.title': 'Natural, cultural and social', 'pat.aria': 'Heritage gallery: scroll horizontally',
     'ald.kicker': 'the village', 'ald.title': 'Corners of the parish', 'ald.p': 'The forest makes no sense without the village that looks after it. From the Eirado to A Foz, these are some places in Viladesuso worth discovering slowly.', 'ald.alt': 'The village of Viladesuso between the hills and the sea, seen from the rocks on the hillside',
-    'rut.title': 'Get to know us on foot', 'rut.topo': 'Also: place-name layer of the forest ({{enlace_capa_toponimia}}).',
+    'rut.title': 'Get to know us on foot', 'rut.topo': 'Also, the forest’s place names on a map:', 'rut.topoL': 'Forest place names',
     'part.kicker': 'get involved', 'part.title': 'How to become a commoner', 'part.intro': 'Being a commoner is tied to living in the parish of Viladesuso, with a household and habitual residence, under Galician commons law and our statutes. If you live here, this forest is yours too.',
     'part.s1': 'Get to know the community', 'part.s1p': 'Read the statutes and the latest report. Ask us anything: there are no silly questions about the forest.',
     'part.s2': 'Apply to join', 'part.s2p': 'Fill in the form and provide proof of residence. The governing board reviews it and the assembly is informed.', 'part.dl': 'Download the membership form',
@@ -97,12 +97,12 @@ window.I18N = {
     'foot.loc': 'Parish of San Miguel de Viladesuso · Oia · Baixo Miño · Pontevedra, Galicia', 'foot.legal': 'Legal notice', 'foot.priv': 'Privacy', 'foot.cookies': 'Cookies (this site uses none)', 'foot.a11y': 'Accessibility', 'foot.cred': 'Texts: Viladesuso commons community. Placeholder illustrations to be replaced with the community’s photographs. Fraunces, Karla and Caveat typefaces (SIL OFL).',
     'fab.bubble': 'Questions about the forest? Write to us.', 'fab.close': 'Dismiss', 'fab.aria': 'Email the community', 'fab.label': 'Write to us',
     'toast.coords': 'Coordinates copied', 'toast.mail': 'Email copied', 'toast.dl': 'Downloading the membership form…', 'toast.nocoords': 'Coordinates not yet available',
-    'ui.copyCoords': 'Copy coordinates', 'ui.close': 'Close', 'ui.more': 'see more', 'ui.seeMap': 'See on map', 'ui.pdf': 'See the trail', 'ui.layer': 'Layer', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Open details for', 'ui.layers': 'Layers'
+    'ui.copyCoords': 'Copy coordinates', 'ui.close': 'Close', 'ui.more': 'see more', 'ui.seeMap': 'See on map', 'ui.pdf': 'See the trail', 'ui.layer': 'Layer', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Loop', 'ui.openCard': 'Open details for', 'ui.layers': 'Layers'
   },
   /* Textos de JS en galego (o resto do galego está no HTML) */
   gl: {
     'menu.open': 'Abrir menú', 'menu.close': 'Pechar menú',
     'toast.coords': 'Coordenadas copiadas', 'toast.mail': 'Correo copiado', 'toast.dl': 'Descargando o formulario de alta…', 'toast.nocoords': 'Coordenadas pendentes de incorporar',
-    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Pechar', 'ui.more': 'ver máis', 'ui.seeMap': 'Ver no mapa', 'ui.pdf': 'Ver a ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
+    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Pechar', 'ui.more': 'ver máis', 'ui.seeMap': 'Ver no mapa', 'ui.pdf': 'Ver a ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Circular', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
   }
 };

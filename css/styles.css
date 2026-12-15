@@ -734,3 +734,25 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-ed--wide .e-ed__b ul { grid-template-columns: minmax(0, 1fr); gap: .5em; }
 .e-ed__b .e-ed__n { margin-top: .7em; font-style: italic; color: var(--ink-soft); }
 @media (max-width: 700px) { .e-ed { grid-template-columns: minmax(0, 1fr); gap: 10px; } .e-ed__b ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* Toponimia do monte (cultura/toponimia-do-monte) */
+.e-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.e-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(31, 59, 51, .14); background: var(--surface); color: var(--ink); font: 600 .88rem var(--f-body); cursor: pointer; }
+.e-chip i, .e-tl h3 i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.e-chip b { font-weight: 700; color: var(--ink-soft); font-size: .8rem; }
+.e-chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: transparent; }
+.e-chip[aria-pressed="true"] b { color: rgba(255, 255, 255, .8); }
+.e-topo__trk path { fill: none; stroke: #9FC3AF; stroke-width: 2.4; stroke-linejoin: round; opacity: .7; }
+.tp { cursor: pointer; outline: none; }
+.tp circle { stroke: #fff; stroke-width: 1.6; transition: r .2s, opacity .2s; }
+.tp:hover circle, .tp:focus-visible circle, .tp.is-on circle { r: 9; }
+.tp.is-off { opacity: .12; pointer-events: none; }
+.e-topo__lt { margin: clamp(28px, 4vw, 44px) 0 16px; }
+.e-tls { columns: 3 260px; column-gap: clamp(20px, 3vw, 40px); }
+.e-tl { break-inside: avoid; margin-bottom: 22px; }
+.e-tl h3 { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; margin-bottom: .4em; }
+.e-tl ul { list-style: none; margin: 0; padding: 0; }
+.e-tl button { background: none; border: 0; padding: 3px 6px; margin-left: -6px; border-radius: 6px; font: inherit; font-size: .95rem; color: var(--ink); text-align: left; cursor: pointer; }
+.e-tl button:hover, .e-tl button.is-on { background: rgba(94, 158, 126, .14); }
+.e-tl small { color: var(--ink-soft); font-size: .78rem; }
+.e-topo__map svg { display: block; max-height: 82vh; margin: 0 auto; }
