@@ -779,3 +779,7 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-fpin:hover circle, .e-fpin:focus circle { r: 19; }
 @media (max-width: 860px) { .e-find { grid-template-columns: minmax(0, 1fr); } }
 .e-find__ph a.is-3d { background: #fff; } .e-find__ph a.is-3d img { object-fit: contain; }
+/* Galerías curtas: unha fila coa mesma altura */
+.e-gal--row { columns: auto; display: flex; gap: 18px; align-items: flex-start; }
+.e-gal--row .e-gal__it { flex: var(--r) 1 0; min-width: 0; margin: 0; }
+@media (max-width: 700px) { .e-gal--row { flex-direction: column; } .e-gal--row .e-gal__it { flex: none; width: 100%; } }

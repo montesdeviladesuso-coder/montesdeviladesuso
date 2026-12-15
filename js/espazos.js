@@ -221,7 +221,8 @@
         [T('Festas', 'Fiestas', 'Celebrations'), T('San Xoán e eventos das asociacións', 'San Juan y eventos de las asociaciones', 'Saint John’s Eve and local association events')],
         [T('Coordenadas', 'Coordenadas', 'Coordinates'), '42.0423596, -8.882472']
       ],
-      gal: [['g-cabezo-02', 540, 1198, T('Música e festa veciñal baixo a árbore do Cabezo', 'Música y fiesta vecinal bajo el árbol de O Cabezo', 'Music and a neighbourhood party under the O Cabezo tree')]],
+      gal: [['g-cabezo-01', 800, 361, T('Fogueira de San Xoán na Área de lecer O Cabezo', 'Hoguera de San Juan en el área recreativa O Cabezo', 'Saint John’s Eve bonfire at O Cabezo leisure area')],
+        ['g-cabezo-02', 540, 1198, T('Música e festa veciñal baixo a árbore do Cabezo', 'Música y fiesta vecinal bajo el árbol de O Cabezo', 'Music and a neighbourhood party under the O Cabezo tree')]],
       links: [[T('Como chegar (Google Maps)', 'Cómo llegar (Google Maps)', 'Directions (Google Maps)'), 'https://www.google.com/maps/search/?api=1&query=42.0423596%2C-8.882472']],
       body: [
         { h: T('Unha segunda vida', 'Una segunda vida', 'A second life'),
@@ -685,9 +686,9 @@
   }
 
   function galHtml(g) {
-    return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal">' +
+    return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal' + (g.length <= 3 ? ' e-gal--row' : '') + '">' +
       g.map(function (x, i) {
-        return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + '"><a href="../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
+        return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + ';--r:' + (x[1] / x[2]).toFixed(3) + '"><a href="../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
           '<img src="../img/' + x[0] + '.webp" alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
       }).join('') + '</div></div></section>';
   }
