@@ -358,7 +358,7 @@
                 'Dada su situación y la vegetación que la rodea, se establece una franja perimetral de protección de 40 m desde el yacimiento (cantones y mouteiras 004 y 005, con objetivo protector). En estos rodales se eliminó la masa arbolada de Pinus pinaster en el año 2020, evitando en años posteriores el rebrote, para mantener la zona libre de vegetación.',
                 'Given its location and the surrounding vegetation, a 40 m protective buffer was set around the site (stands 004 and 005, managed for protection). The maritime pines (Pinus pinaster) in these stands were removed in 2020, and regrowth is prevented to keep the area clear.')] }
       ],
-      links: [[T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), '../rutas/ruta-patrimonial.html'], [T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), '../rutas/ruta-na-groba.html']] },
+      links: [[T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), '../rutas/ruta-na-groba.html']] },
     { id: 'castro-cano-dos-mouros', img: 'r-castro.webp',
       n: T('Castro do Cano dos Mouros', 'Castro do Cano dos Mouros', 'Cano dos Mouros hillfort'),
       s: T('Un asentamento castrexo sobre o outeiro', 'Un asentamiento castreño sobre el otero', 'An Iron Age settlement on the knoll'),
@@ -392,7 +392,7 @@
                 'His balcony over the ocean was part of the Cano dos Mouros hillfort, where he hid a great treasure reached through a tunnel. No one in the parish knows whether it was ever found, but the hiding place was sealed so that animals would not fall in.')] }
       ],
       gal: [['pc-castro-escavacion-1', 1200, 1200, T('Escavación arqueolóxica no Castro do Cano dos Mouros', 'Excavación arqueológica en el Castro do Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort')], ['pc-castro-escavacion-2', 1200, 1200, T('Escavación arqueolóxica no Castro do Cano dos Mouros', 'Excavación arqueológica en el Castro do Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort')], ['pc-castro-escavacion-3', 1200, 1200, T('Escavación arqueolóxica no Castro do Cano dos Mouros', 'Excavación arqueológica en el Castro do Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort')]],
-      links: [[T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'), 'festival-do-rei-sol.html'], [T('Roteiro na Aldea e O Faro', 'Ruta por la aldea y O Faro', 'Village and O Faro trail'), '../rutas/roteiro-na-aldea-e-o-faro.html'], [T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), '../rutas/ruta-patrimonial.html']] },
+      links: [[T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'), 'festival-do-rei-sol.html'], [T('Roteiro na Aldea e O Faro', 'Ruta por la aldea y O Faro', 'Village and O Faro trail'), '../rutas/roteiro-na-aldea-e-o-faro.html']] },
     { id: 'outeiro-lobado', img: 'pc-hero-lobado.webp',
       n: T('Outeiro Lobado', 'Outeiro Lobado', 'Outeiro Lobado'),
       s: T('Abrigos e muíño rupestre da Prehistoria Recente', 'Abrigos y molino rupestre de la Prehistoria Reciente', 'Rock shelters and a Late Prehistoric quern'),
@@ -615,7 +615,7 @@
                'Más allá de las fechas y los programas, el festival representa la capacidad del vecindario para organizarse, cuidar su patrimonio y convertir el Castro do Cano dos Mouros en un lugar vivo. Desde la Comunidad de Montes seguiremos apoyando y difundiendo esta cita, porque el Rei Sol también es nuestro.',
                'Beyond dates and programmes, the festival shows how local people can organise themselves, care for their heritage and turn the Cano dos Mouros hillfort into a living place. The community forest will keep supporting and promoting it, because the Rei Sol belongs to us all.'),
       links: [
-        [T('Ruta patrimonial: o camiño ata o castro', 'Ruta patrimonial: el camino hasta el castro', 'Heritage trail: the way to the hillfort'), '../rutas/ruta-patrimonial.html'],
+        [T('Roteiro na Aldea e O Faro: o camiño ata o castro', 'Ruta por la aldea y O Faro: el camino hasta el castro', 'Village and O Faro trail: the way to the hillfort'), '../rutas/roteiro-na-aldea-e-o-faro.html'],
         [T('A lenda do Rei Sol', 'La leyenda del Rei Sol', 'The Rei Sol legend'), '../index.html#patrimonio']
       ] }
   ];

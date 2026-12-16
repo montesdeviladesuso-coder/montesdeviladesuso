@@ -150,7 +150,7 @@ Landing en `cultura/festival-do-rei-sol.html` (bloque `CULT` de `js/espazos.js`,
 
 Os KMZ da Comunidade («Coñécenos camiñando») gárdanse en `data/roteiros/<slug>.kmz` e `data/toponimia-do-monte.kmz`. `python3 tools/xerar-tracks.py` xera `js/tracks.js` (trazados, paradas e topónimos) e `rutas/gpx/<slug>.gpx`. As paradas de cada ruta defínense en `ROUTES` dentro do script, só con puntos dos KMZ. Despois, `python3 tools/xerar-rutas.py` crea as páxinas das rutas novas (definidas en `routes` de `js/data.js`).
 
-- Rutas con trazado: Sobreiras do Faro (4,5 km), Sobreiras do Faro II (5,5 km), Ruta na Groba (3,8 km), Roteiro na Aldea e O Faro (6,5 km), Roteiro no Pousiño (7 km), Roteiro no Faro e O Pousiño (12 km). A Ruta patrimonial segue co esquema.
+- Rutas con trazado: Sobreiras do Faro (4,5 km), Sobreiras do Faro II (5,5 km), Ruta na Groba (3,8 km), Roteiro na Aldea e O Faro (6,5 km), Roteiro no Pousiño (7 km), Roteiro no Faro e O Pousiño (12 km).
 - `cultura/toponimia-do-monte.html`: mapa filtrable e lista dos 152 topónimos (bloque `topo` en `js/espazos.js`).
 
 ## Patrimonio cultural (`cultura/`)
