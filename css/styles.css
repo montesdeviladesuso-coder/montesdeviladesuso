@@ -800,3 +800,4 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-oi figcaption { font-size: .86rem; color: var(--ink-soft); margin-top: 8px; padding: 0 4px; }
 .e-ed-vid { margin: 0; width: 100%; }
 .e-ed-vid .e-links { margin-top: 10px; }
+.e-linde { fill: rgba(94, 158, 126, .13); stroke: #3F7A5E; stroke-width: 2; stroke-dasharray: 7 5; stroke-linejoin: round; }

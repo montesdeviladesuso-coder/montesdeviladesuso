@@ -83,6 +83,24 @@ for p in placemarks(kml(base / 'data/toponimia-do-monte.kmz')):
 topo.sort(key=lambda t: re.sub(r'^(O|A|Os|As)\s+', '', t[0]).lower())
 tmap = {t[0]: t for t in topo}
 
+# Linde do monte veciñal (LINDE 2023): perímetro e parcelas interiores excluídas.
+# O KMZ gárdase en tools/data/ para que non se publique.
+linde = None
+_lk = base / 'tools/data/linde-2023.kmz'
+if _lk.exists():
+    _s = kml(_lk)
+    _per, _enc = None, []
+    for _m in re.finditer(r'<Placemark>(.*?)</Placemark>', _s, re.S):
+        _b = _m.group(1)
+        _n = re.search(r'<name>([^<]*)</name>', _b).group(1).strip()
+        _c = re.search(r'<coordinates>\s*(.*?)\s*</coordinates>', _b, re.S).group(1)
+        _pts = [[round(float(x.split(',')[1]), 6), round(float(x.split(',')[0]), 6)] for x in _c.split()]
+        if _n.lower().startswith('linea perimetro'):
+            _per = _pts
+        else:
+            _enc.append({'n': _n, 'p': _pts})
+    linde = {'per': _per, 'enc': _enc}
+
 routes = {}
 (base / 'rutas/gpx').mkdir(exist_ok=True)
 for slug, cfg in ROUTES.items():
@@ -109,6 +127,6 @@ for slug, cfg in ROUTES.items():
     print(f'rutas/gpx/{slug}.gpx  {len(line)} puntos, {cum[-1] / 1000:.2f} km, {len(stops)} paradas')
 
 js = ('/* Xerado por tools/xerar-tracks.py a partir de data/*.kmz: non editar a man. */\n'
-      'window.MV_TRACKS = ' + json.dumps({'routes': routes, 'topo': topo}, ensure_ascii=False, separators=(',', ':')) + ';\n')
+      'window.MV_TRACKS = ' + json.dumps({'routes': routes, 'topo': topo, 'linde': linde}, ensure_ascii=False, separators=(',', ':')) + ';\n')
 (base / 'js/tracks.js').write_text(js, encoding='utf-8')
 print('js/tracks.js', len(js) // 1024, 'KB,', len(topo), 'topónimos')
