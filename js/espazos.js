@@ -679,7 +679,7 @@
         note: T('Inventario de patrimonio elaborado pola Comunidade de Montes. Os nomes escríbense como figuran nel.', 'Inventario de patrimonio elaborado por la Comunidad de Montes. Los nombres se escriben en gallego tal como figuran en él.', 'Heritage inventory compiled by the Comunidade de Montes. Names are given in Galician as they appear there.'),
         lists: [
           { h: T('Castros', 'Castros', 'Hillforts'), items: ['Curucha', 'Cividá', 'Cano dos Mouros'] },
-          { h: T('Mámoas', 'Mámoas', 'Burial mounds'), items: ['Cruz do Pau', 'Lourido', 'Cruz de Pou (Burgueira)'] },
+          { h: T('Mámoas', 'Mámoas', 'Burial mounds'), items: ['Cruz do Pau', 'Lourido'] },
           { h: T('Petróglifos', 'Petroglifos', 'Rock carvings'), items: ['Cruz do Arieiro', 'Chan da Perdiz', 'Fonte da Lama', 'Campo da Maceira', 'Campo das Abrutias', 'Os Outeiros da Bosta', 'Outeiros da Perdiz', 'Piñeirón', 'A Secreta', 'Cerro das Aradelas', 'Ladeira das Aradelas', 'Fonte de Campo de Bras', 'O Arieiro', 'Regueiro do Arieiro', 'Fonte de Estirpeiro', 'O Capiado 01', 'O Capiado 02', 'Lourido 01', 'Lourido 03'] },
           { h: T('Outros xacementos (non catalogados)', 'Otros yacimientos (no catalogados)', 'Other sites (not catalogued)'), items: ['Refuxio do Outeiro da Chan do Lobado', 'Pedra do Acordo', 'Silla do Rei Sol'] },
           { h: T('Edificacións destacadas', 'Edificaciones destacadas', 'Notable buildings'), items: ['Refuxio da Fonte do Toxo', 'Caseta das Veigas', 'Caseta do Niño do Corvo', 'Caseta do Corroubel', 'Caseta de Pardapicota', 'Curro de Torroña', 'Caseta da Serriña'] },
