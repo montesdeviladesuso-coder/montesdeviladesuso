@@ -130,7 +130,7 @@ Foco visible propio, «saltar ao contido», pastillas como `tablist` con frechas
 
 Textos: CMVMC de Viladesuso. Tipografías: Fraunces (Undercase Type), Karla (Jonny Pinhorn), Caveat (Impallari Type) — SIL Open Font License, vía Fontsource.
 
-## Espazos naturais de alto valor (Patrimonio natural)
+## Patrimonio natural
 
 Landings en `espazos/` (índice + Humidal da Groba, Sobreiras do Faro, Hábitats de interese comunitario, As burras).
 
