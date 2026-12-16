@@ -125,7 +125,7 @@ main, .nav__links { transition: opacity .25s; }
 .btn:active { transform: translate(var(--mx), var(--my)) scale(.97); }
 .btn--solid { background: #4E8B6C; border-color: #4E8B6C; color: #fff; } /* un chisco máis escuro para AA co texto branco */
 .btn--ghost { color: var(--ink); background: rgba(255,255,255,.4); }
-.btn--small { padding: .55em 1.1em; font-size: .9rem; }
+.btn--small { padding: .55em 1.1em; font-size: .9rem; white-space: nowrap; }
 
 /* Pastilla deslizante común (menú, filtros, vista do mapa, idioma) */
 .pill-group { position: relative; display: flex; gap: 2px; list-style: none; margin: 0; padding: 4px; }
@@ -365,7 +365,8 @@ main, .nav__links { transition: opacity .25s; }
 .map-card h3 { font-size: 1.25rem; margin-bottom: .3em; }
 .map-card p { font-size: .93rem; color: var(--ink-soft); }
 .map-card .x { position: absolute; top: 10px; right: 10px; border: 0; background: none; font-size: 1.3rem; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
-.coords { display: flex; align-items: center; gap: 10px; font-size: .85rem; font-family: ui-monospace, monospace; }
+.coords { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: .85rem; font-family: ui-monospace, monospace; }
+.coords > span { white-space: nowrap; }
 .list-panel { padding: clamp(18px, 3vw, 36px); }
 .place-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 40px; }
 .place-list li { padding: 14px 0; border-bottom: 1px solid rgba(31, 59, 51, .08); }

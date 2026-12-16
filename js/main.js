@@ -332,9 +332,10 @@
     $$('#place-list [data-layer]').forEach(function (li) { li.hidden = !layerOn[li.dataset.layer]; });
   }
   function coordsHtml(p) {
-    var c = p.ll ? p.ll[0].toFixed(6) + ', ' + p.ll[1].toFixed(6) : '{{lat, lon}}';
+    var ll = p.ll || p.g; // g = posición xa medida para o mapa
+    var c = ll ? ll[0].toFixed(6) + ', ' + ll[1].toFixed(6) : '{{lat, lon}}';
     return '<span>' + c + '</span> <button class="btn btn--small" data-copy="' + c + '" data-toast="toast.coords">' + esc(tr('ui.copyCoords')) + '</button>' +
-      (p.ll ? ' <a class="btn btn--small" href="https://www.google.com/maps/search/?api=1&amp;query=' + p.ll[0] + '%2C' + p.ll[1] + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '');
+      (ll ? ' <a class="btn btn--small" href="https://www.google.com/maps/search/?api=1&amp;query=' + ll[0] + '%2C' + ll[1] + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '');
   }
   function renderList() {
     var html = D.places.map(function (p) {
