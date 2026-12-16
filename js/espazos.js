@@ -500,7 +500,7 @@
                 'The community forest considers it essential to support initiatives like this, because they showcase the forest, the hillfort and our shared heritage, and strengthen the bond between local people and their land.')] }
       ],
       ed: [
-        { y: '2016', wide: true, cartel: ['f-cartel-2016', 360, 509], d: T('30 de setembro – 2 de outubro', '30 de septiembre – 2 de octubre', '30 September – 2 October'), t: T('A primeira festa ao Rei Sol', 'La primera fiesta al Rei Sol', 'The first Rei Sol celebration'),
+        { y: '2016', wide: true, vid: { id: 'e-bPYti9O98', t: T('Festival do Rei Sol (vídeo)', 'Festival do Rei Sol (vídeo)', 'Rei Sol Festival (video)') }, cartel: ['f-cartel-2016', 360, 509], d: T('30 de setembro – 2 de outubro', '30 de septiembre – 2 de octubre', '30 September – 2 October'), t: T('A primeira festa ao Rei Sol', 'La primera fiesta al Rei Sol', 'The first Rei Sol celebration'),
           p: T('Primeira referencia documentada: unha festa para poñer en valor o castro, dar visibilidade ao xacemento e implicar á veciñanza.', 'Primera referencia documentada: una fiesta para poner en valor el castro, dar visibilidad al yacimiento e implicar al vecindario.', 'First documented reference: a celebration to showcase the hillfort, raise the site’s profile and involve local people.'),
           li: [T('Venres 30, 22:00 h, Centro Cultural de Santa María de Oia: «Contos do Mar de Irlanda», contada con música de Xurxo Souto', 'Viernes 30, 22:00 h, Centro Cultural de Santa María de Oia: «Contos do Mar de Irlanda», sesión contada con música de Xurxo Souto', 'Friday 30, 10 pm, Santa María de Oia cultural centre: “Contos do Mar de Irlanda”, stories with music by Xurxo Souto'),
             T('Sábado 1, 10:30 e 12:30 h, Centro Cultural de Pedornes: obradoiro infantil de monicreques, con Viravolta Teatro', 'Sábado 1, 10:30 y 12:30 h, Centro Cultural de Pedornes: taller infantil de títeres, con Viravolta Teatro', 'Saturday 1, 10:30 am and 12:30 pm, Pedornes cultural centre: children’s puppet workshop with Viravolta Teatro'),
@@ -895,7 +895,8 @@
           (e.cartel ? thumb(e.cartel, u('poster') + ' ' + e.y) : '') + (e.foto ? thumb(e.foto, L(e.foto[3]), ' e-ed__c--foto') : '') + '</div>' +
           '<div class="e-ed__b"><h3>' + esc(L(e.t)) + '</h3>' + (e.p ? '<p>' + esc(L(e.p)) + '</p>' : '') +
           (e.li ? '<ul>' + e.li.map(function (t) { return '<li>' + esc(L(t)) + '</li>'; }).join('') + '</ul>' : '') +
-          (e.n ? '<p class="e-ed__n">' + esc(L(e.n)) + '</p>' : '') + '</div></li>';
+          (e.n ? '<p class="e-ed__n">' + esc(L(e.n)) + '</p>' : '') + '</div></li>' +
+          (e.vid ? '<li class="e-ed-vid" data-reveal><div class="e-video"><iframe src="https://www.youtube-nocookie.com/embed/' + e.vid.id + '" title="' + esc(L(e.vid.t)) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="e-links"><a class="link" href="https://www.youtube.com/watch?v=' + e.vid.id + '" target="_blank" rel="noopener">YouTube ↗</a></p></li>' : '');
       }).join('') + '</ol></div></section>';
   }
   function listsHtml(ls, outro, g) {

@@ -798,3 +798,5 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-oi img { display: block; width: 100%; height: auto; max-height: 78vh; object-fit: cover; transition: transform .8s var(--ease); }
 .e-oi a:hover img { transform: scale(1.02); }
 .e-oi figcaption { font-size: .86rem; color: var(--ink-soft); margin-top: 8px; padding: 0 4px; }
+.e-ed-vid { margin: 0 auto; width: 100%; max-width: 960px; }
+.e-ed-vid .e-links { margin-top: 10px; }
