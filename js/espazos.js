@@ -163,7 +163,7 @@
           flora: T('Domina o xénero Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con outros brións. Entre as plantas con flor hai insectívoras como Drosera, ciperáceas como Eriophorum angustifolium ou Carex e ericáceas como Erica tetralix.', 'Domina el género Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con otros briófitos. Entre las plantas con flor hay insectívoras como Drosera, ciperáceas como Eriophorum angustifolium o Carex y ericáceas como Erica tetralix.', 'Sphagnum dominates (S. capillifolium, S. subnitens, S. compactum…) with other mosses. Flowering plants include insect-eating Drosera, sedges such as Eriophorum angustifolium or Carex, and heaths such as Erica tetralix.'),
           fauna: T('Organismos acuáticos que viven na turba (anfibios, insectos…), a miúdo especies de montaña e de distribución restrinxida.', 'Organismos acuáticos que viven en la turba (anfibios, insectos…), a menudo especies de montaña y de distribución restringida.', 'Aquatic organisms living in the peat (amphibians, insects…), often mountain species with restricted ranges.') }
       ] },
-    { id: 'as-burras', img: 'e-burras.webp', soon: false,
+    { id: 'as-burras', img: 'e-burras.webp', pos: '50% 82%', soon: false,
       n: T('As burras', 'As burras', 'As burras'),
       s: T('Sistema tradicional de cabalos salvaxes', 'Sistema tradicional de caballos salvajes', 'Traditional wild-horse grazing system'),
       card: T('As greas de cabalos salvaxes da Groba, o morfotipo máis enxebre do poni galego.', 'Las manadas de caballos salvajes de A Groba, el morfotipo más genuino del poni gallego.', 'The wild-horse herds of A Groba, the most authentic type of Galician pony.'),
@@ -727,7 +727,7 @@
   }
   function cards(list) {
     return '<div class="e-cards">' + list.map(function (p, i) {
-      var media = p.img ? '<img src="../img/' + p.img + '" alt="" loading="lazy" width="900" height="990">' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
+      var media = p.img ? '<img src="../img/' + p.img + '" alt="" loading="lazy" width="900" height="990"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
       return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + DIR + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
         '<div><h3>' + esc(L(p.n)) + '</h3><span class="sci">' + esc(L(p.s)) + '</span><p>' + esc(L(p.card)) + '</p>' +
         '<span class="meta">' + esc(p.soon ? u('soon') : u('open')) + ' <span class="arrow-i">→</span></span></div></a>';
