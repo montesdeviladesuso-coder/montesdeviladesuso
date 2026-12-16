@@ -52,7 +52,6 @@ window.MV_DATA = (function () {
     { id: 'lumes', t: T('Prevención de incendios', 'Prevención de incendios', 'Fire prevention') },
     { id: 'biodiv', t: T('Biodiversidade', 'Biodiversidad', 'Biodiversity') },
     { id: 'patrimonio', t: T('Patrimonio', 'Patrimonio', 'Heritage') },
-    { id: 'madeira', t: T('Madeira', 'Madera', 'Timber') },
     { id: 'educacion', t: T('Educación e cultura', 'Educación y cultura', 'Education & culture') }
   ];
   var ICON = {
@@ -60,7 +59,6 @@ window.MV_DATA = (function () {
     lumes: '<path d="M24 42c-8 0-13-5-13-12 0-8 7-11 8-20 5 4 6 8 6 12 2-2 3-4 3-7 5 4 9 9 9 15 0 7-5 12-13 12z"/>',
     biodiv: '<path d="M10 38C10 20 22 10 40 10c0 18-10 30-28 30z M10 38L28 20"/>',
     patrimonio: '<path d="M6 38h36 M10 38l4-14h20l4 14 M14 24l4-8h12l4 8"/>',
-    madeira: '<path d="M8 30l22-22 6 6-22 22z M30 8l4-2 8 8-2 4 M10 40h28"/>',
     educacion: '<path d="M6 16l18-8 18 8-18 8z M12 19v10c4 4 20 4 24 0V19 M42 16v12"/>'
   };
   var works = [
@@ -74,8 +72,8 @@ window.MV_DATA = (function () {
     { c: 'biodiv', t: T('Do eucalipto ás frondosas', 'Del eucalipto a las frondosas', 'From eucalyptus to native broadleaves'), d: T('No cuartel protector cortamos eucalipto e plantamos frondosas autóctonas para protexer solo, auga e paisaxe.', 'En el cuartel protector cortamos eucalipto y plantamos frondosas autóctonas para proteger suelo, agua y paisaje.', 'In the protection unit we fell eucalyptus and plant native broadleaves to protect soil, water and landscape.') },
     { c: 'patrimonio', t: T('Protección da mámoa', 'Protección de la mámoa', 'Protecting the burial mound'), d: T('Franxa de protección de 40 m arredor do túmulo da Cruz do Pau, libre de arborado dende 2020.', 'Franja de protección de 40 m alrededor del túmulo de Cruz do Pau, libre de arbolado desde 2020.', 'A 40 m protection strip around the Cruz do Pau mound, kept clear of trees since 2020.') },
     { c: 'patrimonio', t: T('Muíños, fontes e camiños', 'Molinos, fuentes y caminos', 'Mills, springs and paths'), d: T('Restauramos muíños e fontes, melloramos camiños e alumeado e reformamos a presa de regadío dos Preáns.', 'Restauramos molinos y fuentes, mejoramos caminos y alumbrado y reformamos la presa de riego de Os Preáns.', 'We restore mills and springs, improve paths and lighting, and renovated the Os Preáns irrigation dam.') },
-    { c: 'madeira', t: T('Madeira de calidade', 'Madera de calidad', 'Quality timber'), d: T('O cuartel 001 (270 ha) produce madeira compatible co pasto, a paisaxe e o lecer. Os ingresos volven á parroquia.', 'El cuartel 001 (270 ha) produce madera compatible con el pasto, el paisaje y el ocio. Los ingresos vuelven a la parroquia.', 'Unit 001 (270 ha) produces timber alongside grazing, landscape and leisure. Income returns to the parish.') },
-    { c: 'madeira', t: T('Certificación forestal', 'Certificación forestal', 'Forest certification'),
+    { c: 'xestion', t: T('Madeira de calidade', 'Madera de calidad', 'Quality timber'), d: T('O cuartel 001 (270 ha) produce madeira compatible co pasto, a paisaxe e o lecer. Os ingresos volven á parroquia.', 'El cuartel 001 (270 ha) produce madera compatible con el pasto, el paisaje y el ocio. Los ingresos vuelven a la parroquia.', 'Unit 001 (270 ha) produces timber alongside grazing, landscape and leisure. Income returns to the parish.') },
+    { c: 'xestion', t: T('Certificación forestal', 'Certificación forestal', 'Forest certification'),
       d: T('As 503,91 ha do monte teñen xestión forestal sostible certificada PEFC en grupo dende 2022. Certificado válido ata 2029.',
            'Las 503,91 ha del monte tienen gestión forestal sostenible certificada PEFC en grupo desde 2022. Certificado válido hasta 2029.',
            'All 503.91 ha of the forest have PEFC group-certified sustainable management since 2022. Certificate valid until 2029.'),
