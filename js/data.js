@@ -110,12 +110,11 @@ window.MV_DATA = (function () {
     { id: 'casetas', l: 'social', x: 880, y: 380, n: 'Casetas das Veigas e do Niño do Corvo', d: T('Patrimonio forestal: antigas casetas do monte.', 'Patrimonio forestal: antiguas casetas del monte.', 'Forest heritage: old forest huts.') },
     { id: 'pousino', l: 'social', x: 540, y: 470, n: 'Caseta do Pousiño', d: T('Caseta do monte no Pousiño, no Roteiro no Pousiño.', 'Caseta del monte en O Pousiño, en la ruta de O Pousiño.', 'Forest hut at O Pousiño, on the O Pousiño trail.') },
     { id: 'centro', l: 'social', x: 188, y: 512, ll: [42.0353742, -8.8735933], n: 'Centro Cultural de Viladesuso', h: 'social/centro-cultural-de-viladesuso.html', d: T('Equipamento polivalente da parroquia construído pola Comunidade de Montes; acolle a Casa do Maior.', 'Equipamiento polivalente de la parroquia construido por la Comunidad de Montes; acoge la Casa do Maior.', 'The parish’s multi-purpose hall, built by the community forest; it houses the Casa do Maior.') },
-    { id: 'aldea', l: 'social', x: 170, y: 470, n: 'Viladesuso (aldea)', d: T('Camiño da Igrexa 7, Os Loureiros. Sede da comunidade.', 'Camiño da Igrexa 7, Os Loureiros. Sede de la comunidad.', 'Camiño da Igrexa 7, Os Loureiros. Community seat.') }
   ];
   /* Rutas: percorridos esquemáticos entre puntos (ids) para o mapa da portada.
      O trazado real de cada ruta está en js/tracks.js (xerado dos KMZ de data/roteiros/). */
   var routes = [
-    { id: 'r1', slug: 'sobreiras-do-faro', img: 'r-sobreiras.webp', via: ['aldea', 'miradores', 'sobreiras'], c: '#5E9E7E',
+    { id: 'r1', slug: 'sobreiras-do-faro', img: 'r-sobreiras.webp', via: ['centro', 'miradores', 'sobreiras'], c: '#5E9E7E',
       n: T('Ruta Sobreiras do Faro', 'Ruta Sobreiras do Faro', 'Sobreiras do Faro trail'), s: T('Dende a aldea', 'Desde la aldea', 'From the village'),
       i: T('Saímos da aldea e subimos ao monte a pé, como se fixo sempre, ata o sobreiral do Faro: o bosque de carácter mediterráneo máis occidental de Europa, no canón do río Broi.', 'Salimos de la aldea y subimos al monte a pie, como se hizo siempre, hasta el alcornocal del Faro: el bosque de carácter mediterráneo más occidental de Europa, en el cañón del río Broi.', 'We leave the village and climb the hill on foot, as people always have, to the Faro cork oak wood: Europe’s westernmost Mediterranean-type forest, in the Broi river gorge.'),
       see: [0, 5] },
@@ -127,7 +126,7 @@ window.MV_DATA = (function () {
       n: T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), s: T('Polas chairas altas', 'Por las llanuras altas', 'Across the high plateaus'),
       i: T('Arriba, preto dos cumios da Groba e do Alto de Corroubel, o monte ábrese en chairas de turbeiras e uceiras. Unha ruta de horizonte, refuxios e casetas do monte.', 'Arriba, cerca de las cumbres de A Groba y del Alto de Corroubel, el monte se abre en llanuras de turberas y brezales. Una ruta de horizonte, refugios y casetas del monte.', 'Up high, near the summits of A Groba and Alto de Corroubel, the forest opens into plateaus of peat bog and heath. A trail of wide horizons, shelters and old forest huts.'),
       see: [3, 2, 4] },
-    { id: 'r5', slug: 'roteiro-na-aldea-e-o-faro', img: 'r-rei-sol.webp', via: ['aldea', 'sobreiras', 'cano', 'reisol'], c: '#C9A227',
+    { id: 'r5', slug: 'roteiro-na-aldea-e-o-faro', img: 'r-rei-sol.webp', via: ['centro', 'sobreiras', 'cano', 'reisol'], c: '#C9A227',
       n: T('Roteiro na Aldea e O Faro', 'Ruta por la aldea y O Faro', 'Village and O Faro trail'), s: T('Circular dende a aldea', 'Circular desde la aldea', 'A loop from the village'),
       i: T('Unha volta circular de 6,5 km que sae da aldea e sobe ao Faro: pasa polos Sobreiros do Faro, o Castro Cano dos Mouros e a Silla do Rei Sol, e volve polo Castro da Curucha, a Sobreira de Belarmina, o Muíño de Budiño e a Fonte de Colón.', 'Una vuelta circular de 6,5 km que sale de la aldea y sube a O Faro: pasa por los alcornoques de O Faro, el Castro Cano dos Mouros y la Silla do Rei Sol, y vuelve por el Castro da Curucha, la Sobreira de Belarmina, el Muíño de Budiño y la Fonte de Colón.', 'A 6.5 km loop that leaves the village and climbs to O Faro: it passes the Faro cork oaks, the Cano dos Mouros hillfort and the Silla do Rei Sol, and returns past the Curucha hillfort, the Belarmina cork oak, the Budiño mill and the Fonte de Colón spring.'),
       see: [0, 8, 10] },
@@ -135,7 +134,7 @@ window.MV_DATA = (function () {
       n: T('Roteiro no Pousiño', 'Ruta de O Pousiño', 'O Pousiño trail'), s: T('Circular polo monte do Pousiño', 'Circular por el monte de O Pousiño', 'A loop around O Pousiño'),
       i: T('Unha volta circular de 7 km polo Pousiño: o Outeiro do Carballo, O Corno, a Mámoa Lourido, a Caseta do Pousiño, os petróglifos do Arieiro e o Outeiro dos Pintos.', 'Una vuelta circular de 7 km por O Pousiño: el Outeiro do Carballo, O Corno, la Mámoa Lourido, la Caseta do Pousiño, los petroglifos de O Arieiro y el Outeiro dos Pintos.', 'A 7 km loop around O Pousiño: Outeiro do Carballo, O Corno, the Lourido burial mound, the Pousiño hut, the Arieiro rock carvings and Outeiro dos Pintos.'),
       see: [9, 2, 5] },
-    { id: 'r7', slug: 'roteiro-no-faro-e-o-pousino', img: 'r-broi.webp', via: ['aldea', 'pousino', 'petro', 'sobreiras', 'cano', 'reisol'], c: '#D06A4E',
+    { id: 'r7', slug: 'roteiro-no-faro-e-o-pousino', img: 'r-broi.webp', via: ['centro', 'pousino', 'petro', 'sobreiras', 'cano', 'reisol'], c: '#D06A4E',
       n: T('Roteiro no Faro e O Pousiño', 'Ruta de O Faro y O Pousiño', 'O Faro and O Pousiño trail'), s: T('A volta longa dende a aldea', 'La vuelta larga desde la aldea', 'The long loop from the village'),
       i: T('A ruta máis longa: 12 km circulares dende a aldea que xuntan o Pousiño e O Faro, cos petróglifos do Chan do Arieiro, os Sobreiros do Faro, o Cano dos Mouros e a Silla do Rei.', 'La ruta más larga: 12 km circulares desde la aldea que unen O Pousiño y O Faro, con los petroglifos de Chan do Arieiro, los alcornoques de O Faro, el Cano dos Mouros y la Silla do Rei.', 'The longest trail: a 12 km loop from the village linking O Pousiño and O Faro, with the Chan do Arieiro rock carvings, the Faro cork oaks, Cano dos Mouros and the Silla do Rei.'),
       see: [9, 0, 8, 5] }

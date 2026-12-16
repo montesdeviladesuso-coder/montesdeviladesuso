@@ -14,20 +14,20 @@ base = pathlib.Path(__file__).resolve().parent.parent
 # slug: km oficiais (LISTA DE RECURSOS), saída, itinerario propio (it) e paradas
 # parada = (nome no KMZ, nome a mostrar ou None, id de place en data.js ou None)
 ROUTES = {
-    'sobreiras-do-faro': {'km': '4,5', 'start': 'Viladesuso (aldea)', 'it': False, 'stops': [
+    'sobreiras-do-faro': {'km': '4,5', 'start': 'Centro Cultural de Viladesuso', 'it': False, 'stops': [
         ('Os Sobreiros do Faro', None, None), ('Ponte da Aciviñeira', None, None), ('O Rio de Broi', None, None), ('O Xogo dos Bolos', None, None)]},
     'sobreiras-do-faro-ii': {'km': '5,5', 'start': 'Cano dos Mouros', 'it': False, 'stops': [
         ('Cano dos Mouros', None, None), ('Os Sobreiros do Faro', None, None), ('Ponte da Aciviñeira', None, None), ('O Rio de Broi', None, None)]},
     'ruta-na-groba': {'km': '3,8', 'start': 'C. Cazadores', 'it': True, 'stops': [
         ('Caseta das Veigas', None, 'casetas'), ('Refuxio Prehistórico', None, None), ('Turbeira', None, 'turbeiras'),
         ('Pedra do Acordo', None, 'acordo'), ('Mámoa da Cruz de Pau', None, 'mamoa')]},
-    'roteiro-na-aldea-e-o-faro': {'km': '6,5', 'start': 'Viladesuso (aldea)', 'it': True, 'stops': [
+    'roteiro-na-aldea-e-o-faro': {'km': '6,5', 'start': 'Centro Cultural de Viladesuso', 'it': True, 'stops': [
         ('Os Sobreiros do Faro', None, 'sobreiras'), ('Castro Cano dos Mouros', None, 'cano'), ('Silla do Rei Sol', None, 'reisol'),
         ('Castro da Curucha', None, None), ('Sobreira de Belarmina', None, None), ('Muiño de Budiño', 'Muíño de Budiño', None), ('Fonte de Colón', None, None)]},
     'roteiro-no-pousino': {'km': '7', 'start': None, 'it': True, 'stops': [
         ('Outeiro do Carballo', None, None), ('O Corno', None, None), ('Mámoa Lourido', None, None), ('Caseta do Pousiño', None, 'pousino'),
         ('Petrog. do Arieiro', 'Petróglifo do Arieiro', 'petro'), ('Petrog. Arieiro II', 'Petróglifo do Arieiro II', None), ('Outeiro dos Pintos', None, None)]},
-    'roteiro-no-faro-e-o-pousino': {'km': '12', 'start': 'Viladesuso (aldea)', 'it': True, 'stops': [
+    'roteiro-no-faro-e-o-pousino': {'km': '12', 'start': 'Centro Cultural de Viladesuso', 'it': True, 'stops': [
         ('O Outeiro do Carballo', None, None), ('As Laxes do Corno', None, None), ('Fonte do Capiado', None, None), ('Chan do Arieiro', None, 'petro'),
         ('O Alto do Pousiño', None, None), ('Os Sobreiros do Faro', None, 'sobreiras'), ('Ponte da Aciviñeira', None, None),
         ('Cano dos Mouros', None, 'cano'), ('A Silla do Rei', None, 'reisol'), ('As Cortes das Ovellas', None, None), ('O Budiño', None, None)]},
