@@ -721,6 +721,42 @@
       }
     });
   }
+  /* Solicitude de alta: formulario emerxente que prepara o correo (a web non garda datos) */
+  function alta() {
+    var dlg = $('#alta'), f = $('#alta-f'), err = $('#alta-err');
+    if (!dlg || !f || typeof dlg.showModal !== 'function') return; // sen <dialog>: queda o mailto do botón
+    var MES = ['xaneiro', 'febreiro', 'marzo', 'abril', 'maio', 'xuño', 'xullo', 'agosto', 'setembro', 'outubro', 'novembro', 'decembro'];
+    function v(n) { return (f.elements[n].value || '').trim().replace(/\s+/g, ' '); }
+    function texto() {
+      var d = new Date(), num = v('num');
+      return 'C.M.V.M.C. VILADESUSO\nSOLICITUDE NOVO COMUNEIRO\n\n' +
+        'Don / Dona ' + v('nome') + ', con D.N.I. ' + v('dni').toUpperCase() + ', con domicilio no Barrio ' + v('barrio') +
+        (num ? ', nº ' + num : '') + ', de Viladesuso no Concello de Oia, solicito ser admitido/a como comuneiro/a da C.M.V.M.C. de Viladesuso, ' +
+        'aceptando as condicións dos Estatutos polos que se rixe dita Comunidade.\n\n' +
+        'Declaro cumprir os requisitos:\n- Ter casa aberta con fume.\n- Vivir habitualmente en Viladesuso.\n\n' +
+        'Documentación que achego:\n- Fotocopia do D.N.I.\n- Certificado de empadroamento.\n\n' +
+        'Viladesuso, a ' + d.getDate() + ' de ' + MES[d.getMonth()] + ' de ' + d.getFullYear() + '.\n\n' + v('nome');
+    }
+    function ok() {
+      var bad = null;
+      ['nome', 'dni', 'barrio'].forEach(function (n) { var el = f.elements[n], e = !v(n); el.setAttribute('aria-invalid', e); if (e && !bad) bad = el; });
+      ['req', 'est'].forEach(function (n) { var el = f.elements[n]; el.setAttribute('aria-invalid', !el.checked); if (!el.checked && !bad) bad = el; });
+      err.hidden = !bad; if (bad) bad.focus();
+      return !bad;
+    }
+    $$('[data-alta]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); err.hidden = true; dlg.showModal(); document.body.style.overflow = 'hidden'; setTimeout(function () { f.elements.nome.focus(); }, 30); });
+    });
+    f.addEventListener('input', function (e) { var t = e.target; if (t.type === 'checkbox' ? t.checked : t.value.trim()) t.removeAttribute('aria-invalid'); if (!$('[aria-invalid="true"]', f)) err.hidden = true; });
+    dlg.addEventListener('close', function () { document.body.style.overflow = ''; });
+    $('[data-alta-x]', dlg).addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); }); // clic fóra da caixa
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); if (!ok()) return;
+      location.href = 'mailto:info@montesdeviladesuso.gal?subject=' + encodeURIComponent('Solicitude novo comuneiro/a – ' + v('nome')) + '&body=' + encodeURIComponent(texto());
+    });
+    $('[data-alta-copy]', dlg).addEventListener('click', function () { if (ok()) { var b = this, t0 = b.innerHTML; copyText(texto()).then(function () { b.textContent = tr('toast.alta'); setTimeout(function () { b.innerHTML = t0; }, 2200); }); } });
+  }
   function fab() {
     var bub = $('#fab-bubble'), ms = C.fabBubbleMs;
     if (!ms || store.sget('mv-bubble')) return;
@@ -748,6 +784,7 @@
   magnetic();
   mobileMenu();
   clicks();
+  alta();
   fab();
   startIntro();
   window.addEventListener('resize', function () { gallerySize(); sY = -1; updateNavPill(true); var lg = $('.nav > .lang'); movePill(lg, $('[aria-selected="true"]', lg)); movePill($('#filter'), $('#filter [aria-selected="true"]')); movePill($('#mapview'), $('#mapview [aria-selected="true"]')); });

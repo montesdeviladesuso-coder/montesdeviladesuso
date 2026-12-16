@@ -17,7 +17,7 @@
 <link rel="preload" href="fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/logo-320.webp">
 <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-960.webp 960w, img/hero.webp 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
-<link rel="stylesheet" href="css/styles.css?v=20261216p">
+<link rel="stylesheet" href="css/styles.css?v=20261216q">
 <!-- Marca de "JS activo" + decisión da intro antes do primeiro pintado (evita parpadeo) -->
 <script>
   (function () {
@@ -402,7 +402,6 @@
         <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V18L24 7l16 11v22z M19 40V28h10v12"/></svg>
         <h3 class="h3" data-i18n="part.s2">Solicita a alta</h3>
         <p data-i18n="part.s2p">Cubre o formulario e achega a documentación que acredite a veciñanza. A xunta reitora revisa a solicitude e a asemblea toma coñecemento.</p>
-        <a class="link dl" href="docs/{{formulario_alta}}.pdf" data-toast="toast.dl" data-i18n="part.dl">Descargar formulario de alta</a>
       </li>
       <li class="step" data-reveal style="--i:2">
         <span class="step__n">03</span>
@@ -411,7 +410,7 @@
         <p data-i18n="part.s3p">Ven ás asembleas, ás xornadas de traballo e de plantación, e axúdanos a decidir o futuro do monte.</p>
       </li>
     </ol>
-    <div class="center" data-reveal><a class="btn btn--solid magnetic" href="mailto:info@montesdeviladesuso.gal?subject=Alta%20como%20comuneiro%2Fa"><span data-i18n="cta.join">Faite comuneiro/a</span></a></div>
+    <div class="center" data-reveal><a class="btn btn--solid magnetic" href="mailto:info@montesdeviladesuso.gal?subject=Alta%20como%20comuneiro%2Fa" data-alta aria-haspopup="dialog"><span data-i18n="cta.join">Faite comuneiro/a</span></a></div>
   </div>
 </section>
 
@@ -541,14 +540,40 @@
   </a>
 </div>
 
+
+<!-- Solicitude de alta como comuneiro/a (formulario web; prepara un correo, non garda datos) -->
+<dialog class="alta" id="alta" aria-labelledby="alta-t">
+  <form class="alta__f" id="alta-f" novalidate>
+    <button type="button" class="alta__x" data-alta-x aria-label="Pechar" data-i18n-aria="alta.close">×</button>
+    <p class="kicker hand" data-i18n="alta.k">C.M.V.M.C. de Viladesuso</p>
+    <h2 class="h3" id="alta-t" data-i18n="alta.t">Solicitude de novo comuneiro ou comuneira</h2>
+    <div class="alta__g">
+      <label class="alta__fl alta__fl--w"><span data-i18n="alta.nome">Nome e apelidos</span><input name="nome" autocomplete="name" required></label>
+      <label class="alta__fl"><span data-i18n="alta.dni">D.N.I.</span><input name="dni" required maxlength="12" autocomplete="off"></label>
+      <label class="alta__fl"><span data-i18n="alta.barrio">Barrio</span><input name="barrio" required></label>
+      <label class="alta__fl alta__fl--n"><span data-i18n="alta.num">Número</span><input name="num" inputmode="numeric" maxlength="6"></label>
+    </div>
+    <div class="alta__box">
+      <h3 data-i18n="alta.reqT">Requisitos</h3>
+      <ul><li data-i18n="alta.req1">Ter casa aberta con fume.</li><li data-i18n="alta.req2">Vivir habitualmente en Viladesuso.</li></ul>
+      <h3 data-i18n="alta.docT">Documentación que hai que achegar</h3>
+      <ul><li data-i18n="alta.doc1">Fotocopia do D.N.I.</li><li data-i18n="alta.doc2">Certificado de empadroamento.</li></ul>
+    </div>
+    <label class="alta__ck"><input type="checkbox" name="req" required> <span data-i18n="alta.ckReq">Cumpro os requisitos.</span></label>
+    <label class="alta__ck"><input type="checkbox" name="est" required> <span data-i18n="alta.ckEst">Acepto as condicións dos <a class="link" href="https://drive.google.com/file/d/1uktoAB9RZhE7kFkqyfmdIWi6XPKwFUuP/view?usp=sharing" target="_blank" rel="noopener">Estatutos</a> polos que se rixe a Comunidade.</span></label>
+    <p class="alta__err" id="alta-err" role="alert" hidden data-i18n="alta.err">Cubre os campos obrigatorios e marca as dúas casiñas.</p>
+    <p class="alta__note" data-i18n="alta.note">Ao premer o botón ábrese o teu correo coa solicitude xa redactada para info@montesdeviladesuso.gal. Achega nel a fotocopia do D.N.I. e o certificado de empadroamento e envíao. Esta web non garda os teus datos.</p>
+    <div class="alta__b"><button class="btn btn--solid" type="submit" data-i18n="alta.send">Preparar o correo da solicitude</button><button class="btn" type="button" data-alta-copy data-i18n="alta.copy">Copiar o texto</button></div>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>
 
-<script src="js/config.js?v=20261216p"></script>
-<script src="js/data.js?v=20261216p"></script>
-<script src="js/tracks.js?v=20261216p"></script>
+<script src="js/config.js?v=20261216q"></script>
+<script src="js/data.js?v=20261216q"></script>
+<script src="js/tracks.js?v=20261216q"></script>
 <script src="js/i18n.js"></script>
-<script src="js/main.js?v=20261216p"></script>
+<script src="js/main.js?v=20261216q"></script>
 </body>
 </html>

@@ -802,3 +802,35 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-ed-vid .e-links { margin-top: 10px; }
 .e-linde { fill: rgba(94, 158, 126, .13); stroke: #3F7A5E; stroke-width: 2; stroke-dasharray: 7 5; stroke-linejoin: round; }
 #mapsvg .linde { fill: rgba(94, 158, 126, .12); stroke: #3F7A5E; stroke-width: 2; stroke-dasharray: 7 5; stroke-linejoin: round; }
+
+/* ---------- Solicitude de alta (dialog) ---------- */
+.alta { width: min(640px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: var(--r-m); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-h); overflow: auto; overscroll-behavior: contain; }
+.alta::backdrop { background: rgba(31, 59, 51, .55); backdrop-filter: blur(3px); }
+.alta[open] { animation: altaIn .35s var(--ease); }
+@keyframes altaIn { from { opacity: 0; transform: translateY(16px); } }
+.alta__f { position: relative; display: grid; gap: 16px; padding: clamp(22px, 4vw, 36px); }
+.alta__f .kicker { margin: 0; }
+.alta__f h2 { margin: 0 40px 4px 0; }
+.alta__x { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--bg); color: var(--ink); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.alta__x:hover, .alta__x:focus-visible { background: var(--ink); color: #fff; }
+.alta__g { display: grid; grid-template-columns: 1fr 1fr 110px; gap: 12px 14px; }
+.alta__fl { display: grid; gap: 6px; font-size: .9rem; font-weight: 600; }
+.alta__fl--w { grid-column: 1 / -1; }
+.alta__fl input { font: inherit; font-weight: 400; font-size: 1rem; width: 100%; padding: .7em .9em; border: 1.5px solid rgba(31, 59, 51, .22); border-radius: 12px; background: #fff; color: var(--ink); }
+.alta__fl input:focus { outline: 2px solid #4E8B6C; outline-offset: 1px; border-color: #4E8B6C; }
+.alta [aria-invalid="true"] { border-color: #B3412E; outline-color: #B3412E; }
+.alta__box { padding: 14px 18px; border-radius: var(--r-s); background: var(--bg); font-size: .94rem; }
+.alta__box h3 { margin: 6px 0 4px; font-size: .95rem; }
+.alta__box ul { margin: 0 0 6px; padding-left: 1.2em; }
+.alta__ck { display: flex; gap: 10px; align-items: flex-start; font-size: .95rem; cursor: pointer; }
+.alta__ck input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #4E8B6C; }
+.alta__ck input[aria-invalid="true"] { outline: 2px solid #B3412E; outline-offset: 2px; }
+.alta__err { margin: 0; color: #B3412E; font-weight: 600; font-size: .92rem; }
+.alta__note { margin: 0; font-size: .86rem; opacity: .8; }
+.alta__b { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 560px) {
+  .alta__g { grid-template-columns: 1fr 96px; }
+  .alta__fl:nth-child(2) { grid-column: 1 / -1; }
+  .alta__b .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .alta[open] { animation: none; } }
