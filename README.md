@@ -68,7 +68,7 @@ Todo o que vai entre `{{chaves}}` é un **marcador**: non se inventou ningunha c
 grep -rn "{{" index.html js/
 ```
 
-Principais: `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{{orde_do_dia}}`, `{{data_xornada}}`, `{{titulo_aviso}}`, PDFs (`{{estatutos}}`, `{{plan_ordenacion}}`, `{{acta}}`, `{{memoria}}`, `{{formulario_alta}}`, `{{ruta_r1…r4}}`), `{{lat, lon}}` das paraxes, `{{km}}`/`{{dificultade}}` das rutas, descricións de petróglifos, Silla do Rei Sol, Festival do Rei Sol, emprego e certificación, e enlaces legais do footer.
+Principais: `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{{orde_do_dia}}`, `{{data_xornada}}`, `{{titulo_aviso}}`, PDFs (`{{plan_ordenacion}}`, `{{acta}}`, `{{memoria}}`, `{{formulario_alta}}`, `{{ruta_r1…r4}}`), `{{lat, lon}}` das paraxes, `{{km}}`/`{{dificultade}}` das rutas, descricións de petróglifos, Silla do Rei Sol, Festival do Rei Sol, emprego e certificación, e enlaces legais do footer.
 
 ### Datos a revisar pola comunidade
 
