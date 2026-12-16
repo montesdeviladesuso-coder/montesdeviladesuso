@@ -163,7 +163,7 @@
           flora: T('Domina o xénero Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con outros brións. Entre as plantas con flor hai insectívoras como Drosera, ciperáceas como Eriophorum angustifolium ou Carex e ericáceas como Erica tetralix.', 'Domina el género Sphagnum (S. capillifolium, S. subnitens, S. compactum…), con otros briófitos. Entre las plantas con flor hay insectívoras como Drosera, ciperáceas como Eriophorum angustifolium o Carex y ericáceas como Erica tetralix.', 'Sphagnum dominates (S. capillifolium, S. subnitens, S. compactum…) with other mosses. Flowering plants include insect-eating Drosera, sedges such as Eriophorum angustifolium or Carex, and heaths such as Erica tetralix.'),
           fauna: T('Organismos acuáticos que viven na turba (anfibios, insectos…), a miúdo especies de montaña e de distribución restrinxida.', 'Organismos acuáticos que viven en la turba (anfibios, insectos…), a menudo especies de montaña y de distribución restringida.', 'Aquatic organisms living in the peat (amphibians, insects…), often mountain species with restricted ranges.') }
       ] },
-    { id: 'as-burras', img: null, ph: 'photo', soon: false,
+    { id: 'as-burras', img: 'e-burras.webp', soon: false,
       n: T('As burras', 'As burras', 'As burras'),
       s: T('Sistema tradicional de cabalos salvaxes', 'Sistema tradicional de caballos salvajes', 'Traditional wild-horse grazing system'),
       card: T('As greas de cabalos salvaxes da Groba, o morfotipo máis enxebre do poni galego.', 'Las manadas de caballos salvajes de A Groba, el morfotipo más genuino del poni gallego.', 'The wild-horse herds of A Groba, the most authentic type of Galician pony.'),
@@ -194,7 +194,8 @@
           p: [T('A comunidade participa no proxecto RUTALtXA!, que pretende impulsar as actividades tradicionais vinculadas á conservación de hábitats, e que elaborou un plan de manexo conxunto para a Serra da Groba que mapeou os hábitats de turbeiras e queirogais no territorio da comunidade para propoñer actuacións orientadas a recuperar ou manter o estado de conservación favorábel destes hábitats.',
                 'La comunidad participa en el proyecto RUTALtXA!, que busca impulsar las actividades tradicionales vinculadas a la conservación de hábitats. El proyecto elaboró un plan de manejo conjunto para la Sierra de A Groba que cartografió los hábitats de turberas y brezales en el territorio de la comunidad para proponer actuaciones orientadas a recuperar o mantener su estado de conservación favorable.',
                 'The community takes part in the RUTALtXA! project, which promotes traditional activities linked to habitat conservation. The project drew up a joint management plan for the Serra da Groba, mapping the bog and heath habitats on the community’s land in order to propose measures to restore or maintain their favourable conservation status.')] }
-      ] }
+      ],
+      gal: [['e-burras-01', 1600, 1060, T('Burras pastando á luz da tardiña', 'Burras pastando con la luz de la tarde', 'Burras grazing in the late-afternoon light')]] }
   ];
   var HUB = { n: T('Espazos naturais de alto valor', 'Espacios naturales de alto valor', 'High-value natural areas'),
     s: T('Patrimonio natural do monte veciñal', 'Patrimonio natural del monte vecinal', 'Natural heritage of the community forest'),
