@@ -62,7 +62,7 @@
       return { n: t.n, d: pl ? pl.d : tyL(t.ty), km: t.km };
     }) : route.via.map(function (id) { return place[id]; });
     var start = TR ? '<a class="link" href="' + gmaps(TR.line[0]) + '" target="_blank" rel="noopener">' + esc(TR.start || u('seeMap')) + ' ↗</a>' : esc(stops[0].n);
-    var ficha = [['dist', esc((TR ? kmF(TR.km) : '{{km}}') + ' km')], ['des', '{{desnivel}} m'], ['dur', '{{duracion}}'], ['dif', '{{dificultade}}'], ['tipo', esc(TR ? u('circ') : '{{tipo}}')], ['start', start]];
+    var ficha = [['dist', esc((TR ? kmF(TR.km) : '{{km}}') + ' km')], ['des', route.des ? esc(route.des) + ' m' : '{{desnivel}} m'], ['dur', route.dur ? esc(L(route.dur)) : '{{duracion}}'], ['dif', route.dif ? esc(L(route.dif)) : '{{dificultade}}'], ['tipo', esc(TR ? u('circ') : '{{tipo}}')], ['start', start]];
 
     $('#r-back').textContent = u('back');
     $('#r-home').textContent = u('home');
