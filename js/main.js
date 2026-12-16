@@ -252,8 +252,46 @@
     }
     return d;
   }
+  /* Mapa xeográfico: se hai límite do monte (js/tracks.js), os puntos colócanse nas súas coordenadas reais */
+  var GEO = window.MV_TRACKS && window.MV_TRACKS.linde ? (function () {
+    var TK = window.MV_TRACKS, per = TK.linde.per, H = 760, padY = 40, xE = 820;
+    var la = per.map(function (p) { return p[0]; }), lo = per.map(function (p) { return p[1]; });
+    var la0 = Math.min.apply(0, la), la1 = Math.max.apply(0, la), lo1 = Math.max.apply(0, lo);
+    var kx = Math.cos((la0 + la1) / 2 * Math.PI / 180), sc = (H - 2 * padY) / (la1 - la0);
+    function P(p) { return [xE - (lo1 - p[1]) * kx * sc, padY + (la1 - p[0]) * sc]; }
+    function path(pts, close) { return pts.map(function (p, i) { var q = P(p); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + (close ? 'Z' : ''); }
+    D.places.forEach(function (p) { if (p.g) { var q = P(p.g); p.x = Math.round(q[0]); p.y = Math.round(q[1]); } });
+    return { TK: TK, H: H, P: P, path: path, sc: sc };
+  })() : null;
+  function renderMapGeo(svg) {
+    var G = GEO, TK = G.TK, mpp = 111320 / G.sc, bar = [250, 500, 1000].filter(function (m) { return m / mpp < 160; }).pop();
+    svg.setAttribute('viewBox', '0 0 1000 ' + G.H);
+    var lab = function (ll, txt, cls) { var q = G.P(ll); return '<text x="' + q[0].toFixed(0) + '" y="' + q[1].toFixed(0) + '"' + (cls || '') + '>' + txt + '</text>'; };
+    var bg = '<defs><linearGradient id="sea" x1="0" x2="1"><stop offset="0" stop-color="#D3E6F0"/><stop offset="1" stop-color="#D3E6F0" stop-opacity="0"/></linearGradient></defs>' +
+      '<rect width="1000" height="' + G.H + '" fill="#F5F9F6"/><rect width="170" height="' + G.H + '" fill="url(#sea)"/>' +
+      '<path class="linde" fill-rule="evenodd" d="' + G.path(TK.linde.per, 1) + TK.linde.enc.map(function (e) { return G.path(e.p, 1); }).join('') + '"><title>' + esc(tr('map.linde')) + '</title></path>' +
+      '<g font-family="Karla, sans-serif" fill="#4A665C" font-size="13">' +
+      '<text x="24" y="' + (G.H / 2) + '" fill="#5F93AE" font-style="italic" font-size="18" font-family="Fraunces, serif">← Atlántico</text>' +
+      lab([42.043267, -8.858139], 'río Broi', ' fill="#5F93AE" font-style="italic" text-anchor="end" dx="-10" dy="18"') +
+      lab([42.057976, -8.835518], '▲ A Groba', ' font-weight="700" dx="-8" dy="-10"') +
+      '<text x="500" y="24" text-anchor="middle">Baiona ↑</text><text x="500" y="' + (G.H - 14) + '" text-anchor="middle">A Guarda ↓</text>' +
+      '<path d="M' + (1000 - 24 - bar / mpp).toFixed(1) + ' ' + (G.H - 22) + 'h' + (bar / mpp).toFixed(1) + '" stroke="#4A665C" stroke-width="3"/><text x="' + (1000 - 24) + '" y="' + (G.H - 30) + '" text-anchor="end">' + (bar >= 1000 ? '1 km' : bar + ' m') + '</text></g>';
+    var routes = D.routes.map(function (r) {
+      var t = TK.routes[r.slug]; if (!t) return '';
+      return '<g class="route" data-layer="rutas" data-route="' + r.id + '"><path d="' + G.path(t.line) + '" stroke="' + r.c + '"/><title>' + esc(L(r.n)) + '</title></g>';
+    }).join('');
+    var pts = D.places.filter(function (p) { return p.g; }).map(function (p) {
+      var c = layerById[p.l].c, tx = p.la ? '<text x="' + (p.x - 13) + '" y="' + (p.y + 4) + '" text-anchor="end">' : '<text x="' + (p.x + 13) + '" y="' + (p.y + 4) + '">';
+      return '<g class="mp" tabindex="0" role="button" data-id="' + p.id + '" data-layer="' + p.l + '" style="color:' + c + '" aria-label="' + esc(p.n) + '">' +
+        '<circle class="halo" cx="' + p.x + '" cy="' + p.y + '" r="12"/><circle class="core" cx="' + p.x + '" cy="' + p.y + '" r="6.5" fill="' + c + '" stroke="#fff" stroke-width="2"/>' +
+        tx + esc(p.n) + '</text></g>';
+    }).join('');
+    svg.innerHTML = bg + routes + pts;
+    applyLayers();
+  }
   function renderMap() {
     var svg = $('#mapsvg');
+    if (GEO) return renderMapGeo(svg);
     var bg = '' +
       '<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><line x1="0" y1="0" x2="0" y2="8" stroke="#A6CBE0" stroke-width="1" opacity=".5"/></pattern></defs>' +
       '<rect width="1000" height="640" fill="#F5F9F6"/>' +

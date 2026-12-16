@@ -35,7 +35,7 @@ window.I18N = {
     'cif.s1': 'de monte vecinal (cabida)', 'cif.s2': 'arboladas (77 %)', 'cif.s3': 'de pistas, vías de saca y senderos', 'cif.s4': 'en el Registro de terrenos de pastoreo', 'cif.s5': 'declaración como monte vecinal', 'cif.s6': 'casas comuneras hoy (39 en la primera junta, 1984)',
     'cif.cuarteis': 'Usos del monte por cuarteles', 'cif.src': '(Plan de ordenación 2020–2029)', 'cif.especies': 'Superficie arbolada por especie', 'cif.src2': '(Inventario 2020)',
     'fac.kicker': 'qué hacemos', 'fac.title': 'El trabajo de cada día en el monte', 'fac.intro': 'Ordenamos el monte con un plan, prevenimos los incendios, recuperamos frondosas, protegemos el patrimonio y devolvemos a la parroquia lo que el monte genera.', 'fac.aria': 'Filtrar líneas de trabajo',
-    'map.kicker': 'el monte en el mapa', 'map.title': 'Parajes, patrimonio y rutas', 'map.intro': 'Esquema orientativo (no a escala) del monte y su entorno. Las coordenadas reales se van incorporando lugar a lugar (ver la vista de lista).', 'map.vMap': 'Mapa', 'map.vList': 'Lista', 'map.aria': 'Mapa esquemático del monte de Viladesuso. La misma información está en la vista de lista.',
+    'map.kicker': 'el monte en el mapa', 'map.title': 'Parajes, patrimonio y rutas', 'map.intro': 'Esquema orientativo (no a escala) del monte y su entorno. Las coordenadas reales se van incorporando lugar a lugar (ver la vista de lista).', 'map.vMap': 'Mapa', 'map.vList': 'Lista', 'map.aria': 'Mapa del monte de Viladesuso con su límite, las rutas y los lugares. La misma información está en la vista de lista.',
     'pat.kicker': 'nuestro patrimonio', 'pat.esp': 'Patrimonio natural', 'pat.soc': 'Patrimonio social', 'pat.cul': 'Patrimonio cultural', 'pat.title': 'Natural, cultural y social', 'pat.aria': 'Galería de patrimonio: desplázate en horizontal',
     'ald.kicker': 'la aldea', 'ald.title': 'Rincones de la parroquia', 'ald.p': 'El monte no se entiende sin la aldea que lo cuida. Del Eirado hasta A Foz, estos son algunos de los lugares de Viladesuso que merece la pena conocer con calma.', 'ald.alt': 'La aldea de Viladesuso entre el monte y el mar, vista desde las peñas del monte',
     'rut.title': 'Conócenos caminando', 'rut.topo': 'También, los nombres del monte en un mapa:', 'rut.topoL': 'Toponimia del monte',
@@ -51,7 +51,7 @@ window.I18N = {
     'fab.bubble': '¿Tienes dudas sobre el monte? Escríbenos.', 'fab.close': 'Cerrar aviso', 'fab.aria': 'Escribir a la comunidad por correo electrónico', 'fab.label': 'Escríbenos',
     /* textos de JS */
     'toast.coords': 'Coordenadas copiadas', 'toast.mail': 'Correo copiado', 'toast.dl': 'Descargando el formulario de alta…', 'toast.nocoords': 'Coordenadas pendientes de incorporar',
-    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Cerrar', 'ui.more': 'ver más', 'ui.seeMap': 'Ver en el mapa', 'ui.pdf': 'Ver la ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Circular', 'ui.know': 'Conocer', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
+    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Cerrar', 'ui.more': 'ver más', 'ui.seeMap': 'Ver en el mapa', 'ui.pdf': 'Ver la ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Circular', 'ui.know': 'Conocer', 'map.linde': 'Límite del monte vecinal (2023)', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
   },
   en: {
     'skip': 'Skip to content',
@@ -82,7 +82,7 @@ window.I18N = {
     'cif.s1': 'of community forest', 'cif.s2': 'wooded (77%)', 'cif.s3': 'of tracks, skid trails and paths', 'cif.s4': 'registered for grazing', 'cif.s5': 'declared a commons forest', 'cif.s6': 'commoner households today (39 on the first board, 1984)',
     'cif.cuarteis': 'Land use by management unit', 'cif.src': '(Management plan 2020–2029)', 'cif.especies': 'Wooded area by species', 'cif.src2': '(2020 inventory)',
     'fac.kicker': 'what we do', 'fac.title': 'Everyday work in the forest', 'fac.intro': 'We manage the forest to a plan, prevent fires, bring back native broadleaves, protect heritage and return to the parish what the forest produces.', 'fac.aria': 'Filter areas of work',
-    'map.kicker': 'the forest on the map', 'map.title': 'Places, heritage and trails', 'map.intro': 'An indicative sketch (not to scale) of the forest and surroundings. Real coordinates are being added place by place (see the list view).', 'map.vMap': 'Map', 'map.vList': 'List', 'map.aria': 'Sketch map of Viladesuso forest. The same information is in the list view.',
+    'map.kicker': 'the forest on the map', 'map.title': 'Places, heritage and trails', 'map.intro': 'An indicative sketch (not to scale) of the forest and surroundings. Real coordinates are being added place by place (see the list view).', 'map.vMap': 'Map', 'map.vList': 'List', 'map.aria': 'Map of Viladesuso forest with its boundary, trails and places. The same information is in the list view.',
     'pat.kicker': 'our heritage', 'pat.esp': 'Natural heritage', 'pat.soc': 'Social heritage', 'pat.cul': 'Cultural heritage', 'pat.title': 'Natural, cultural and social', 'pat.aria': 'Heritage gallery: scroll horizontally',
     'ald.kicker': 'the village', 'ald.title': 'Corners of the parish', 'ald.p': 'The forest makes no sense without the village that looks after it. From the Eirado to A Foz, these are some places in Viladesuso worth discovering slowly.', 'ald.alt': 'The village of Viladesuso between the hills and the sea, seen from the rocks on the hillside',
     'rut.title': 'Get to know us on foot', 'rut.topo': 'Also, the forest’s place names on a map:', 'rut.topoL': 'Forest place names',
@@ -97,12 +97,12 @@ window.I18N = {
     'foot.loc': 'Parish of San Miguel de Viladesuso · Oia · Baixo Miño · Pontevedra, Galicia', 'foot.legal': 'Legal notice', 'foot.priv': 'Privacy', 'foot.cookies': 'Cookies (this site uses none)', 'foot.a11y': 'Accessibility', 'foot.cred': 'Texts: Viladesuso commons community. Placeholder illustrations to be replaced with the community’s photographs. Fraunces, Karla and Caveat typefaces (SIL OFL).',
     'fab.bubble': 'Questions about the forest? Write to us.', 'fab.close': 'Dismiss', 'fab.aria': 'Email the community', 'fab.label': 'Write to us',
     'toast.coords': 'Coordinates copied', 'toast.mail': 'Email copied', 'toast.dl': 'Downloading the membership form…', 'toast.nocoords': 'Coordinates not yet available',
-    'ui.copyCoords': 'Copy coordinates', 'ui.close': 'Close', 'ui.more': 'see more', 'ui.seeMap': 'See on map', 'ui.pdf': 'See the trail', 'ui.layer': 'Layer', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Loop', 'ui.know': 'Discover', 'ui.openCard': 'Open details for', 'ui.layers': 'Layers'
+    'ui.copyCoords': 'Copy coordinates', 'ui.close': 'Close', 'ui.more': 'see more', 'ui.seeMap': 'See on map', 'ui.pdf': 'See the trail', 'ui.layer': 'Layer', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Loop', 'ui.know': 'Discover', 'map.linde': 'Community forest boundary (2023)', 'ui.openCard': 'Open details for', 'ui.layers': 'Layers'
   },
   /* Textos de JS en galego (o resto do galego está no HTML) */
   gl: {
     'menu.open': 'Abrir menú', 'menu.close': 'Pechar menú',
     'toast.coords': 'Coordenadas copiadas', 'toast.mail': 'Correo copiado', 'toast.dl': 'Descargando o formulario de alta…', 'toast.nocoords': 'Coordenadas pendentes de incorporar',
-    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Pechar', 'ui.more': 'ver máis', 'ui.seeMap': 'Ver no mapa', 'ui.pdf': 'Ver a ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Circular', 'ui.know': 'Coñecer', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
+    'ui.copyCoords': 'Copiar coordenadas', 'ui.close': 'Pechar', 'ui.more': 'ver máis', 'ui.seeMap': 'Ver no mapa', 'ui.pdf': 'Ver a ruta', 'ui.layer': 'Capa', 'ui.km': '{{km}} km · {{dificultade}}', 'ui.circ': 'Circular', 'ui.know': 'Coñecer', 'map.linde': 'Límite do monte veciñal (2023)', 'ui.openCard': 'Abrir detalle de', 'ui.layers': 'Capas'
   }
 };
