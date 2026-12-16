@@ -391,6 +391,7 @@
                 'Su balcón sobre el océano formaba parte del castro de Cano dos Mouros, donde escondió un gran tesoro al que se accedía desde un túnel. En la parroquia no saben si se encontró, pero su escondite se tapó para que no cayeran animales en él.',
                 'His balcony over the ocean was part of the Cano dos Mouros hillfort, where he hid a great treasure reached through a tunnel. No one in the parish knows whether it was ever found, but the hiding place was sealed so that animals would not fall in.')] }
       ],
+      gal: [['pc-castro-escavacion-1', 1200, 1200, T('Escavación arqueolóxica no Castro do Cano dos Mouros', 'Excavación arqueológica en el Castro do Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort')], ['pc-castro-escavacion-2', 1200, 1200, T('Escavación arqueolóxica no Castro do Cano dos Mouros', 'Excavación arqueológica en el Castro do Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort')], ['pc-castro-escavacion-3', 1200, 1200, T('Escavación arqueolóxica no Castro do Cano dos Mouros', 'Excavación arqueológica en el Castro do Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort')]],
       links: [[T('Festival do Rei Sol', 'Festival do Rei Sol', 'Rei Sol Festival'), 'festival-do-rei-sol.html'], [T('Roteiro na Aldea e O Faro', 'Ruta por la aldea y O Faro', 'Village and O Faro trail'), '../rutas/roteiro-na-aldea-e-o-faro.html'], [T('Ruta patrimonial', 'Ruta patrimonial', 'Heritage trail'), '../rutas/ruta-patrimonial.html']] },
     { id: 'outeiro-lobado', img: 'pc-hero-lobado.webp',
       n: T('Outeiro Lobado', 'Outeiro Lobado', 'Outeiro Lobado'),
@@ -763,7 +764,7 @@
   }
 
   function galHtml(g) {
-    return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal' + (g.length <= 2 ? ' e-gal--row' : g.length === 3 ? ' e-gal--row e-gal--lead' : '') + '">' +
+    return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal' + (g.length <= 2 ? ' e-gal--row' : g.length === 3 ? (g[0][1] > g[0][2] * 1.2 ? ' e-gal--row e-gal--lead' : ' e-gal--row') : '') + '">' +
       g.map(function (x, i) {
         return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + ';--r:' + (x[1] / x[2]).toFixed(3) + '"><a href="../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
           '<img src="../img/' + x[0] + '.webp" alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
