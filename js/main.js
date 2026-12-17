@@ -85,7 +85,7 @@
   function ready() { root.classList.add('ready'); windGo(); }
   function startIntro() {
     var intro = $('#intro');
-    if (!root.classList.contains('intro-on') || !on('intro')) { root.classList.remove('intro-on'); requestAnimationFrame(ready); return; }
+    if (!root.classList.contains('intro-on') || !on('intro')) { root.classList.remove('intro-on', 'intro-shown'); requestAnimationFrame(ready); return; }
     store.sset('mv-intro', '1');
     var done = false;
     var finish = function () { if (done) return; done = true; root.classList.remove('intro-on'); ready(); };

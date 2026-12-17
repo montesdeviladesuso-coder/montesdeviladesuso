@@ -138,6 +138,8 @@ main, .nav__links { transition: opacity .25s; }
 .js [data-reveal].in { opacity: 1; transform: none; }
 /* Cabeceiras de subpáxina: animación só CSS, non agarda ao JS (mellora o LCP) */
 .js [data-rise] { animation: rise .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+/* Portada coa intro: o texto xa está pintado debaixo da néboa e é a néboa ao abrirse a que o descobre */
+.intro-shown .hero [data-rise] { animation: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
 /* Titulares troceados por palabras */

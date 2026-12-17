@@ -36,7 +36,7 @@
 <link rel="preload" href="../fonts/fraunces-latin-lite-normal.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="../fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" as="image" href="../img/logo-320.webp">
-<link rel="stylesheet" href="../css/styles.css?v=20261217m">
+<link rel="stylesheet" href="../css/styles.css?v=20261217n">
 <!-- Marca de "JS activo" + decisión da intro antes do primeiro pintado (evita parpadeo) -->
 <script>
   (function () {
@@ -45,7 +45,7 @@
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var seen = false;
     try { seen = sessionStorage.getItem('mv-intro') === '1'; } catch (e) {}
-    if (!reduce && !seen) d.classList.add('intro-on');
+    if (!reduce && !seen) d.classList.add('intro-on', 'intro-shown');   // intro-shown non se quita
   })();
 </script>
 </head>
@@ -143,14 +143,14 @@
 
   <div class="hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow" data-reveal="" style="--i:0"><span data-i18n="hero.eyebrow">Viladesuso Community Commons Forest · Oia, Galicia</span></p>
+      <p class="eyebrow" data-rise="" style="--i:0"><span data-i18n="hero.eyebrow">Viladesuso Community Commons Forest · Oia, Galicia</span></p>
       <h1 class="hero__title" id="hero-title">
         <span class="line"><span data-i18n="hero.l1">The forest</span></span>
         <span class="line"><span data-i18n="hero.l2">belongs to all.</span></span>
         <span class="line"><em data-i18n="hero.l3">We care for it together.</em></span>
       </h1>
-      <p class="hero__lead" data-reveal="" style="--i:3" data-i18n="hero.lead">We are the commoners of the parish of San Miguel de Viladesuso. Together we manage and look after 503 hectares of forest on the Serra da Groba, facing the Atlantic. This is our digital home: to share and celebrate the natural, historical and cultural heritage of our community forest.</p>
-      <div class="hero__ctas" data-reveal="" style="--i:4">
+      <p class="hero__lead" data-rise="" style="--i:3" data-i18n="hero.lead">We are the commoners of the parish of San Miguel de Viladesuso. Together we manage and look after 503 hectares of forest on the Serra da Groba, facing the Atlantic. This is our digital home: to share and celebrate the natural, historical and cultural heritage of our community forest.</p>
+      <div class="hero__ctas" data-rise="" style="--i:4">
         <a class="btn btn--solid magnetic" href="#participa"><span data-i18n="cta.join">Become a commoner</span></a>
         <a class="btn btn--ghost magnetic" href="#monte"><span data-i18n="cta.know">Explore the forest</span></a>
       </div>
@@ -596,12 +596,12 @@
 
 <svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainF)"></rect></svg>
 
-<script src="../js/config.js?v=20261217m"></script>
-<script src="../js/imgw.js?v=20261217m"></script>
-<script src="../js/data.js?v=20261217m"></script>
-<script src="../js/tracks.js?v=20261217m"></script>
-<script src="../js/i18n.js?v=20261217m"></script>
-<script src="../js/main.js?v=20261217m"></script>
+<script src="../js/config.js?v=20261217n"></script>
+<script src="../js/imgw.js?v=20261217n"></script>
+<script src="../js/data.js?v=20261217n"></script>
+<script src="../js/tracks.js?v=20261217n"></script>
+<script src="../js/i18n.js?v=20261217n"></script>
+<script src="../js/main.js?v=20261217n"></script>
 
 
 </body></html>
