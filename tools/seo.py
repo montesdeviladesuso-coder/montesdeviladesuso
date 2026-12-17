@@ -22,6 +22,8 @@ SITE = 'https://montesdeviladesuso.gal'
 NAME = 'Comunidade de Montes Veciñais en Man Común de Viladesuso'
 SHORT = 'Montes de Viladesuso'
 PORT = 8766
+SOCIAL = [('YouTube', 'https://www.youtube.com/@COMUNIDADEMONTESVILADESUSO'),
+          ('Instagram', 'https://www.instagram.com/omontenviladesuso/')]
 
 SEC = {  # cartafol → (nome da sección, URL da sección)
     'espazos': ('Patrimonio natural', '/espazos'),
@@ -215,7 +217,7 @@ center = D['center']
 
 ORG = {
     '@type': 'Organization', '@id': SITE + '/#org', 'name': NAME, 'alternateName': [SHORT, 'C.M.V.M.C. de Viladesuso'],
-    'sameAs': ['https://www.youtube.com/@COMUNIDADEMONTESVILADESUSO', 'https://www.instagram.com/omontenviladesuso/'],
+    'sameAs': [u for _, u in SOCIAL],
     'url': SITE + '/', 'logo': SITE + '/img/logo-512.png', 'email': 'info@montesdeviladesuso.gal',
     'address': {'@type': 'PostalAddress', 'streetAddress': 'Camiño da Igrexa 7, Os Loureiros', 'postalCode': '36309',
                 'addressLocality': 'Viladesuso, Oia', 'addressRegion': 'Pontevedra', 'addressCountry': 'ES'},
@@ -395,6 +397,7 @@ Lx = [f'# {NAME}', '',
       '- Rede: 41,8 km de pistas e sendeiros.',
       '- Enderezo: Camiño da Igrexa 7, Os Loureiros · 36309 Viladesuso · Oia (Pontevedra).',
       '- Contacto: info@montesdeviladesuso.gal', '',
+      '## Redes sociais', '', *[f'- [{n}]({u}): perfil oficial da comunidade.' for n, u in SOCIAL], '',
       '## Portada', '', f'- [{SHORT}]({SITE}/): a comunidade, o monte en datos, que facemos, mapa, patrimonio, rutas, como facerse comuneiro/a, avisos e contacto.',
       f'- [Versión en castelán]({SITE}/es): {INDEX_META["es"][1]}',
       f'- [English version]({SITE}/en): {INDEX_META["en"][1]}', '']
