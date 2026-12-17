@@ -22,9 +22,9 @@ SHORT = 'Montes de Viladesuso'
 PORT = 8766
 
 SEC = {  # cartafol → (nome da sección, URL da sección)
-    'espazos': ('Patrimonio natural', '/espazos/'),
-    'social': ('Patrimonio social', '/social/'),
-    'cultura': ('Patrimonio cultural', '/cultura/'),
+    'espazos': ('Patrimonio natural', '/espazos'),
+    'social': ('Patrimonio social', '/social'),
+    'cultura': ('Patrimonio cultural', '/cultura'),
     'rutas': ('Rutas', '/#rutas'),
 }
 # Páxina → lugar do mapa (para as coordenadas) cando o lugar non ten ligazón h
@@ -47,8 +47,9 @@ def esc(s):
     return html.escape(s or '', quote=True)
 
 
-def clean_url(rel):  # cultura/index.html → /cultura/ ; cultura/x.html → /cultura/x
-    rel = re.sub(r'(^|/)index\.html$', r'\1', rel)
+def clean_url(rel):  # Como Firebase (cleanUrls): cultura/index.html → /cultura ; cultura/x.html → /cultura/x
+    rel = re.sub(r'/index\.html$', '', rel)
+    rel = '' if rel == 'index.html' else rel
     return SITE + '/' + re.sub(r'\.html$', '', rel)
 
 
@@ -290,7 +291,7 @@ L = [f'# {NAME}', '',
      '## Portada', '', f'- [{SHORT}]({SITE}/): a comunidade, o monte en datos, que facemos, mapa, patrimonio, rutas, como facerse comuneiro/a, avisos e contacto.', '']
 for folder, head in (('espazos', 'Patrimonio natural'), ('cultura', 'Patrimonio cultural'), ('social', 'Patrimonio social'), ('rutas', 'Rutas de sendeirismo')):
     L += [f'## {head}', '']
-    for n, u, d in sorted(llms_pages[folder], key=lambda x: (not x[1].endswith('/'), x[0])):
+    for n, u, d in sorted(llms_pages[folder], key=lambda x: (x[1].count('/') > 3, x[0])):
         L.append(f'- [{n}]({u}): {d}')
     L.append('')
 L += ['## Lugares con coordenadas', '']

@@ -18,7 +18,7 @@ Idiomas: galego (principal), castelán e inglés (selector na propia páxina, me
 
 ## Patrimonio natural
 
-- [Patrimonio natural](https://montesdeviladesuso.gal/espazos/): Humidais, bosques e hábitats de interese comunitario do monte veciñal de Viladesuso.
+- [Patrimonio natural](https://montesdeviladesuso.gal/espazos): Humidais, bosques e hábitats de interese comunitario do monte veciñal de Viladesuso.
 - [As Sobreiras do Faro](https://montesdeviladesuso.gal/espazos/sobreiras-do-faro): O bosque de carácter mediterráneo máis occidental de Europa: primeiro EPIN de Galicia (2011) e formación senlleira (2017).
 - [As burras](https://montesdeviladesuso.gal/espazos/as-burras): Sistema tradicional de cabalos salvaxes da Serra da Groba: as greas de «burras» e o pastoreo libre no monte veciñal de Viladesuso.
 - [Humidal da Groba](https://montesdeviladesuso.gal/espazos/humidal-da-groba): Zona húmida «Vila de Suso» (IZHG 114041, 2,36 ha) do Inventario de zonas húmidas de Galicia, no monte de Viladesuso.
@@ -26,7 +26,7 @@ Idiomas: galego (principal), castelán e inglés (selector na propia páxina, me
 
 ## Patrimonio cultural
 
-- [Patrimonio cultural](https://montesdeviladesuso.gal/cultura/): Patrimonio cultural do monte veciñal de Viladesuso (Oia): castros, mámoas, petróglifos, o Outeiro Lobado, novos achados e inventario do patrimonio.
+- [Patrimonio cultural](https://montesdeviladesuso.gal/cultura): Patrimonio cultural do monte veciñal de Viladesuso (Oia): castros, mámoas, petróglifos, o Outeiro Lobado, novos achados e inventario do patrimonio.
 - [Castro do Cano dos Mouros](https://montesdeviladesuso.gal/cultura/castro-cano-dos-mouros): Castro do Cano dos Mouros en Viladesuso (Oia): asentamento castrexo con foxo e muralla, e a lenda do Rei Sol.
 - [Festival do Rei Sol](https://montesdeviladesuso.gal/cultura/festival-do-rei-sol): Festival do Rei Sol en Viladesuso (Oia): historia e edicións dende 2016 dunha festa veciñal para poñer en valor o Castro do Cano dos Mouros.
 - [Mámoa da Cruz do Pau](https://montesdeviladesuso.gal/cultura/mamoa-da-cruz-do-pau): Mámoa da Cruz do Pau en Viladesuso (Oia): túmulo funerario neolítico e a súa protección na xestión forestal.
@@ -37,7 +37,7 @@ Idiomas: galego (principal), castelán e inglés (selector na propia páxina, me
 
 ## Patrimonio social
 
-- [Patrimonio social](https://montesdeviladesuso.gal/social/): Centro Cultural, área de lecer O Cabezo e presa de regadío dos Preáns: o patrimonio social construído pola Comunidade de Montes de Viladesuso.
+- [Patrimonio social](https://montesdeviladesuso.gal/social): Centro Cultural, área de lecer O Cabezo e presa de regadío dos Preáns: o patrimonio social construído pola Comunidade de Montes de Viladesuso.
 - [Centro Cultural de Viladesuso](https://montesdeviladesuso.gal/social/centro-cultural-de-viladesuso): Equipamento polivalente da parroquia construído pola Comunidade de Montes dende arredor de 2000; acolle a Casa do Maior de Viladesuso.
 - [Presa de regadío dos Preáns](https://montesdeviladesuso.gal/social/presa-de-regadio-dos-preans): A antiga «Presa de rego de auga», reformada pola Comunidade de Montes nos anos 90 para mellorar o regadío das terras agrícolas.
 - [Área de lecer O Cabezo](https://montesdeviladesuso.gal/social/area-de-lecer-o-cabezo): Antigo vertedoiro recuperado pola Comunidade de Montes como zona de lecer de arredor de 1.500 m².
