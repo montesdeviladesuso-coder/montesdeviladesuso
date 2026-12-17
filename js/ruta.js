@@ -21,10 +21,14 @@
   /* srcset coa copia lixeira de 640 px (js/imgw.js, tools/xerar-variantes.py) */
   var SS = function (d, f, s) { return window.imgSet ? window.imgSet(d, f, s) : ''; };
   var S43 = function (d, f) { return window.imgSrc43 ? window.imgSrc43(d, f) : ''; };
+  /* sizes do móbil: 88vw e non os 90vw reais a propósito. Nos Android habituais (412 px a 1,75×)
+     a foto precisa 649 px e a copia de 640 quedaba un 1,4 % curta, así que o navegador baixaba
+     o orixinal (até 70 KB máis por foto). Estirar un 1,4 % non se nota. */
+  var SEE_SIZES = '(max-width: 700px) 88vw, 400px';
   var seeImg = function (n) {
     var m = /^g-(.+)\.webp$/.exec(n);
-    return m ? '<img class="is-photo" src="' + AR + '../img/rv-' + m[1] + '.webp"' + SS(AR + '../img/', 'rv-' + m[1] + '.webp', '(max-width: 700px) 92vw, 400px') + ' alt="" loading="lazy" width="900" height="562">'
-      : '<img src="' + AR + '../img/' + imgFile(n) + '"' + SS(AR + '../img/', imgFile(n), '(max-width: 700px) 92vw, 400px') + ' alt="" loading="lazy" width="900" height="1100">';
+    return m ? '<img class="is-photo" src="' + AR + '../img/rv-' + m[1] + '.webp"' + SS(AR + '../img/', 'rv-' + m[1] + '.webp', SEE_SIZES) + ' alt="" loading="lazy" width="900" height="562">'
+      : '<img src="' + AR + '../img/' + imgFile(n) + '"' + SS(AR + '../img/', imgFile(n), SEE_SIZES) + ' alt="" loading="lazy" width="900" height="1100">';
   };
   var imgFile = function (n) { return /\.[a-z0-9]+$/i.test(n) ? n : n + '.svg'; };
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };

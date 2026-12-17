@@ -736,7 +736,10 @@
       return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(L(x[0])) + '</span><strong>' + esc(L(x[1])) + '</strong></div>';
     }).join('') + '</div>';
   }
-  var CARD_SIZES = '(max-width: 700px) 92vw, 400px';
+  /* sizes do móbil: 88vw e non os 90vw reais a propósito. Nos Android habituais (412 px a 1,75×)
+     a foto precisa 649 px e a copia de 640 quedaba un 1,4 % curta, así que o navegador baixaba
+     o orixinal (até 70 KB máis por foto). Estirar un 1,4 % non se nota. */
+  var CARD_SIZES = '(max-width: 700px) 88vw, 400px';
   function cards(list) {
     return '<div class="e-cards">' + list.map(function (p, i) {
       /* recorte 16:10 xa feito na posición da tarxeta (tools/xerar-variantes.py) ou, se non hai, a foto enteira */
@@ -782,7 +785,7 @@
     return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal' + (g.length <= 2 ? ' e-gal--row' : g.length === 3 ? (g[0][1] > g[0][2] * 1.2 ? ' e-gal--row e-gal--lead' : ' e-gal--row') : '') + '">' +
       g.map(function (x, i) {
         return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + ';--r:' + (x[1] / x[2]).toFixed(3) + '"><a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
-          '<img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', '(max-width: 700px) 92vw, 400px') + ' alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
+          '<img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', CARD_SIZES) + ' alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
       }).join('') + '</div></div></section>';
   }
   function vidHtml(v) {
