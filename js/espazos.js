@@ -717,16 +717,16 @@
   if (!page && !isHub) return;
 
   function hero(p) {
-    var img = p.img ? '<figure class="r-hero__img"><img src="' + AR + '../img/' + p.img + '" alt="" width="900" height="990"></figure>'
+    var img = p.img ? '<figure class="r-hero__img"><img src="' + AR + '../img/' + p.img + '" alt="" width="900" height="990" fetchpriority="high"></figure>'
       : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
-      '<nav class="e-crumb" aria-label="Breadcrumb" data-reveal>' + (p.crumb ?
+      '<nav class="e-crumb" aria-label="Breadcrumb" data-rise>' + (p.crumb ?
         p.crumb.map(function (c) { return '<a class="link" href="' + c[1] + '">' + esc(L(c[0])) + '</a><span aria-hidden="true">›</span>'; }).join('') + '<span aria-current="page">' + esc(L(p.n)) + '</span>' :
         '<a class="link" href="../index.html#patrimonio">' + esc(u('crumb1')) + '</a><span aria-hidden="true">›</span>' +
         (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="' + DIR + 'index.html">' + esc(u('crumb2')) + '</a>')) + '</nav>' +
-      '<h1 class="r-title" data-reveal style="--i:1">' + esc(L(p.n)) + '</h1>' +
-      '<p class="r-sub" data-reveal style="--i:2">' + esc(L(p.s)) + '</p>' +
-      '<p class="r-intro" data-reveal style="--i:3">' + esc(L(p.i)) + '</p></div>' + img;
+      '<h1 class="r-title" data-rise style="--i:1">' + esc(L(p.n)) + '</h1>' +
+      '<p class="r-sub" data-rise style="--i:2">' + esc(L(p.s)) + '</p>' +
+      '<p class="r-intro" data-rise style="--i:3">' + esc(L(p.i)) + '</p></div>' + img;
   }
   function factsHtml(f) {
     return '<div class="wrap r-ficha e-ficha" style="--n:' + f.length + '">' + f.map(function (x, i) {

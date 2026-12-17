@@ -123,6 +123,12 @@ Na galería, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`
 - Os botóns de idioma levan `data-href` coa páxina equivalente no outro idioma; ao premelos gárdase a preferencia en `localStorage` (`mv-lang`) e navégase a esa URL (conservando o `#ancla`).
 - **Engadir un idioma:** novo obxecto en `I18N`, botón `<button role="tab" data-lang="xx">` no menú (e no menú móbil), terceiro/cuarto argumento nos `T()`, e o código en `LANGS`/`LOCALE` de `tools/seo.py`.
 
+## Seguridade e caché (`firebase.json`)
+
+- **Cabeceiras de seguridade** en todas as respostas: `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` e `Cross-Origin-Opener-Policy`. HTTPS e HSTS póñeos Firebase.
+- A **CSP** só permite recursos da propia web e iframes de `www.youtube-nocookie.com` (vídeos) e `www.google.com` (mapas). Se se engade outro servizo incrustado (outro mapa, un formulario externo, analítica…), hai que engadir o seu dominio en `frame-src` / `script-src` / `connect-src`, ou o navegador bloquearao.
+- **Caché:** HTML e `data/` revalídanse sempre (os cambios vense ao momento); CSS e JS gárdanse un ano, por iso **cada cambio en CSS/JS precisa subir o `?v=`** (paso 1 da orde de publicación). `tools/seo.py` para cun erro se atopa un CSS/JS sen `?v=`. As imaxes gárdanse 1 día; se se substitúe unha foto mantendo o nome, pode tardar ata un día en verse en navegadores que xa a tiñan. As fontes gárdanse un ano: se se cambia unha, débese cambiar tamén o nome do ficheiro.
+
 ## Accesibilidade
 
 Foco visible propio, «saltar ao contido», pastillas como `tablist` con frechas ←→/Inicio/Fin, mapa con puntos enfocables (Intro/Espazo) e lista alternativa completa, `aria-live` en toasts e contador da galería, `aria-label` no selo, botón flotante e controis. Cores de texto e CTA axustadas a contraste AA (`--accent-ink`, `--link-ink`).

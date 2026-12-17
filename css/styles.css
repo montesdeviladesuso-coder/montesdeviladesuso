@@ -136,6 +136,9 @@ main, .nav__links { transition: opacity .25s; }
 /* Reveal escalonado */
 .js [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i) * 90ms); }
 .js [data-reveal].in { opacity: 1; transform: none; }
+/* Cabeceiras de subpáxina: animación só CSS, non agarda ao JS (mellora o LCP) */
+.js [data-rise] { animation: rise .9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
 /* Titulares troceados por palabras */
 [data-split] .w { display: inline-block; opacity: 0; transform: translateY(6px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 45ms); }
@@ -424,7 +427,7 @@ body:has(.mobile-menu.open) .nav { background: var(--bg-alt); -webkit-backdrop-f
 .rcard { padding: 22px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; transition: transform .5s var(--ease); }
 .rcard:hover { transform: translateY(-5px); }
 .rcard svg { width: 100%; height: 70px; }
-.rcard h4 { margin: 0; font-family: var(--f-display); font-weight: 450; font-size: 1.15rem; line-height: 1.2; }
+.rcard h3, .rcard h4 { margin: 0; font-family: var(--f-display); font-weight: 450; font-size: 1.15rem; line-height: 1.2; }
 .rcard p { margin: 0; font-size: .9rem; color: var(--ink-soft); }
 .rcard .meta { font-size: .8rem; font-weight: 700; color: var(--accent-ink); letter-spacing: .04em; }
 

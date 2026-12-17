@@ -75,16 +75,16 @@
     $('#r-home').textContent = u('home');
     $('#r-hero').innerHTML =
       '<div class="r-hero__copy">' +
-        '<p class="kicker hand" data-reveal>' + esc(u('kicker')) + '</p>' +
-        '<h1 class="r-title" data-reveal style="--i:1">' + esc(L(route.n)) + '</h1>' +
-        '<p class="r-sub" data-reveal style="--i:2">' + esc(L(route.s)) + '</p>' +
-        '<p class="r-intro" data-reveal style="--i:3">' + esc(L(route.i)) + '</p>' +
-        '<div class="hero__ctas" data-reveal style="--i:4">' +
+        '<p class="kicker hand" data-rise>' + esc(u('kicker')) + '</p>' +
+        '<h1 class="r-title" data-rise style="--i:1">' + esc(L(route.n)) + '</h1>' +
+        '<p class="r-sub" data-rise style="--i:2">' + esc(L(route.s)) + '</p>' +
+        '<p class="r-intro" data-rise style="--i:3">' + esc(L(route.i)) + '</p>' +
+        '<div class="hero__ctas" data-rise style="--i:4">' +
           '<a class="btn btn--solid" href="#mapa-ruta"><span>' + esc(u('map')) + '</span></a>' +
           '<button class="btn btn--ghost" data-toast="toastPdf"><span>' + esc(u('pdf')) + '</span></button>' +
         '</div>' +
       '</div>' +
-      '<figure class="r-hero__img"><img src="' + AR + '../img/' + imgFile(route.img) + '" alt="" width="900" height="1100"></figure>';
+      '<figure class="r-hero__img"><img src="' + AR + '../img/' + imgFile(route.img) + '" alt="" width="900" height="1100" fetchpriority="high"></figure>';
 
     $('#r-ficha').innerHTML = ficha.map(function (f, i) {
       return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(u(f[0])) + '</span><strong>' + f[1] + '</strong></div>';
@@ -125,7 +125,7 @@
     $('#r-other-title').textContent = u('other');
     $('#r-other').innerHTML = D.routes.filter(function (r) { return r.id !== route.id; }).map(function (r, i) {
       return '<a class="rcard r-other" href="' + r.slug + '.html" data-reveal style="--i:' + i + '"><span class="dot" style="background:' + r.c + '"></span>' +
-        '<h4>' + esc(L(r.n)) + '</h4><p>' + esc(L(r.s)) + '</p><span class="meta">' + esc(u('open')) + ' <span class="arrow-i">→</span></span></a>';
+        '<h3>' + esc(L(r.n)) + '</h3><p>' + esc(L(r.s)) + '</p><span class="meta">' + esc(u('open')) + ' <span class="arrow-i">→</span></span></a>';
     }).join('');
 
     $$('.lang [data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });

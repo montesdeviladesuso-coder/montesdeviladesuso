@@ -413,4 +413,12 @@ for p in D['places']:
         Lx.append(f"- {p['n']['gl']} ({p['g'][0]:.6f}, {p['g'][1]:.6f}){': ' + d if d else ''}")
 Lx.append('')
 (base / 'llms.txt').write_text('\n'.join(Lx), encoding='utf-8')
+
+# ------------------------------------------------- CSS/JS sen ?v= (caché dun ano)
+# firebase.json serve css/js con max-age dun ano (immutable): toda referencia local
+# debe levar ?v=… ou os visitantes quedarían cunha copia vella.
+sinv = sorted({f'{h.relative_to(base)}: {m}' for h in base.rglob('*.html') if 'tools' not in h.parts
+               for m in re.findall(r'(?:src|href)="((?!https?:)[^"?]*\.(?:css|js))"', h.read_text(encoding='utf-8'))})
+if sinv:
+    sys.exit('ERRO: referencias a CSS/JS sen ?v= (engádeo e volve executar):\n  ' + '\n  '.join(sinv))
 print('sitemap.xml, robots.txt, llms.txt:', len(sitemap), 'URL')
