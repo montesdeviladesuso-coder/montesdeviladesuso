@@ -35,7 +35,14 @@
   if (!motion) root.classList.add('no-motion');
 
   var GL = {};
-  var lang = store.get('mv-lang') || C.defaultLang || 'gl';
+  var lang = document.documentElement.getAttribute('data-lang-page') || store.get('mv-lang') || C.defaultLang || 'gl';
+  /* Cada idioma ten a súa URL (/, /es/, /en/): os botóns de idioma levan data-href á páxina equivalente.
+     AR = prefixo ata a raíz dos recursos (img/, data/, docs/) dende as páxinas /es/ e /en/ */
+  var AR = document.documentElement.getAttribute('data-ar') || '';
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lang][data-href]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); store.set('mv-lang', b.dataset.lang); location.href = b.dataset.href + location.hash;
+  }, true);
   var L = function (v) { return v == null ? '' : (typeof v === 'string' ? v : (v[lang] || v.gl)); };
   var tr = function (k) { return (I[lang] && I[lang][k]) || GL[k] || (I.gl && I.gl[k]) || k; };
 
@@ -394,7 +401,7 @@
     tr_.innerHTML = D.gallery.map(function (g, i) {
       var name = L(g.n), more = L(g.m);
       return '<figure class="gcard" data-i="' + i + '">' +
-        '<img src="img/' + imgFile(g.img) + '" alt="" loading="lazy" width="900" height="1100">' +
+        '<img src="' + AR + 'img/' + imgFile(g.img) + '" alt="" loading="lazy" width="900" height="1100">' +
         '<span class="gcard__badge">' + esc(L(g.b)) + '</span>' +
         '<figcaption class="gcard__panel"><h3>' + esc(name) + '</h3>' + (L(g.sci) ? '<span class="sci">' + esc(L(g.sci)) + '</span>' : '') +
         '<p>' + esc(L(g.d)) + '</p><div class="gcard__more" id="gm-' + i + '"><p>' + esc(more) + '</p>' + (g.h ? '<p><a class="link" href="' + g.h + '">' + esc(tr('ui.know')) + ' →</a></p>' : '') + '</div>' +
@@ -568,7 +575,7 @@
   }
   function loadIrdi() {
     if (!$('#irdi') || !window.fetch) return;
-    fetch('data/irdi.json', { cache: 'no-cache' })
+    fetch(AR + 'data/irdi.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { irdi = j; renderIrdi(); })
       .catch(function () { irdiFailed = true; renderIrdi(); });

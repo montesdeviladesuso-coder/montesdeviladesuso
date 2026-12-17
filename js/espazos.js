@@ -16,7 +16,14 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var lang = store.get('mv-lang') || C.defaultLang || 'gl';
+  var lang = document.documentElement.getAttribute('data-lang-page') || store.get('mv-lang') || C.defaultLang || 'gl';
+  /* Cada idioma ten a súa URL (/, /es/, /en/): os botóns de idioma levan data-href á páxina equivalente.
+     AR = prefixo ata a raíz dos recursos (img/, data/, docs/) dende as páxinas /es/ e /en/ */
+  var AR = document.documentElement.getAttribute('data-ar') || '';
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lang][data-href]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); store.set('mv-lang', b.dataset.lang); location.href = b.dataset.href + location.hash;
+  }, true);
   var L = function (v) { return v == null ? '' : (typeof v === 'string' ? v : (v[lang] || v.gl)); };
   var T = function (gl, es, en) { return { gl: gl, es: es, en: en }; };
   var pid = document.body.dataset.espazo;
@@ -466,7 +473,7 @@
                 'Los topónimos se escriben en gallego tal como figuran en la capa de la Comunidad. Algunos llevan una nota (manantial, castro, petroglifos, enclavado…). Los grupos del mapa solo sirven para filtrar y se hacen a partir del propio nombre.',
                 'Place names are written in Galician exactly as they appear in the community’s layer. Some carry a note (spring, hillfort, rock carvings, enclave…). The map groups are only for filtering and are based on the name itself.')] }
       ],
-      links: [[T('Rutas polo monte', 'Rutas por el monte', 'Trails in the forest'), '../index.html#rutas'], [T('Descargar a capa (KMZ, Google Earth)', 'Descargar la capa (KMZ, Google Earth)', 'Download the layer (KMZ, Google Earth)'), '../data/toponimia-do-monte.kmz']] },
+      links: [[T('Rutas polo monte', 'Rutas por el monte', 'Trails in the forest'), '../index.html#rutas'], [T('Descargar a capa (KMZ, Google Earth)', 'Descargar la capa (KMZ, Google Earth)', 'Download the layer (KMZ, Google Earth)'), AR + '../data/toponimia-do-monte.kmz']] },
     { id: 'festival-do-rei-sol', img: 'f-festival.webp',
       back: { t: T('Que facemos', 'Qué hacemos', 'What we do'), h: '../index.html#facemos' },
       crumb: [[T('Que facemos', 'Qué hacemos', 'What we do'), '../index.html#facemos']],
@@ -710,7 +717,7 @@
   if (!page && !isHub) return;
 
   function hero(p) {
-    var img = p.img ? '<figure class="r-hero__img"><img src="../img/' + p.img + '" alt="" width="900" height="990"></figure>'
+    var img = p.img ? '<figure class="r-hero__img"><img src="' + AR + '../img/' + p.img + '" alt="" width="900" height="990"></figure>'
       : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
       '<nav class="e-crumb" aria-label="Breadcrumb" data-reveal>' + (p.crumb ?
@@ -728,7 +735,7 @@
   }
   function cards(list) {
     return '<div class="e-cards">' + list.map(function (p, i) {
-      var media = p.img ? '<img src="../img/' + p.img + '" alt="" loading="lazy" width="900" height="990"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
+      var media = p.img ? '<img src="' + AR + '../img/' + p.img + '" alt="" loading="lazy" width="900" height="990"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
       return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + DIR + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
         '<div><h3>' + esc(L(p.n)) + '</h3><span class="sci">' + esc(L(p.s)) + '</span><p>' + esc(L(p.card)) + '</p>' +
         '<span class="meta">' + esc(p.soon ? u('soon') : u('open')) + ' <span class="arrow-i">→</span></span></div></a>';
@@ -756,9 +763,9 @@
         '<g transform="translate(40 600)"><rect width="' + bar + '" height="8" fill="#1F3B33"/><rect width="' + (bar / 2) + '" height="8" fill="#fff" stroke="#1F3B33"/><text y="-8" font-size="14">0</text><text x="' + bar + '" y="-8" font-size="14" text-anchor="middle">100 m</text></g>' +
         '<text x="40" y="52" font-family="Fraunces, serif" font-size="24">Vila de Suso</text><text x="40" y="78" font-size="14" fill="#4A665C">IZHG 114041 · 2,36 ha</text></g>' +
       '</svg><figcaption>' + esc(u('mapNote')) + '</figcaption></figure>' +
-      '<p class="e-links" data-reveal><a class="link" href="../data/humidal-vila-de-suso.geojson" download>' + esc(u('geo')) + ' ↓</a>' +
+      '<p class="e-links" data-reveal><a class="link" href="' + AR + '../data/humidal-vila-de-suso.geojson" download>' + esc(u('geo')) + ' ↓</a>' +
       '<a class="link" href="https://mapas.xunta.gal/visores/conservaciondanatureza/" target="_blank" rel="noopener">' + esc(u('visor')) + ' ↗</a>' +
-      '<a class="link" href="../docs/DOG-2023-inventario-zonas-humidas.pdf" target="_blank" rel="noopener">' + esc(u('dog')) + ' ↗</a>' +
+      '<a class="link" href="' + AR + '../docs/DOG-2023-inventario-zonas-humidas.pdf" target="_blank" rel="noopener">' + esc(u('dog')) + ' ↗</a>' +
       '<a class="link" href="https://www.google.com/maps/search/?api=1&query=42.052137,-8.838926" target="_blank" rel="noopener">' + esc(u('gmaps')) + ' ↗</a></p>' +
       '</div></section>';
   }
@@ -766,8 +773,8 @@
   function galHtml(g) {
     return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal' + (g.length <= 2 ? ' e-gal--row' : g.length === 3 ? (g[0][1] > g[0][2] * 1.2 ? ' e-gal--row e-gal--lead' : ' e-gal--row') : '') + '">' +
       g.map(function (x, i) {
-        return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + ';--r:' + (x[1] / x[2]).toFixed(3) + '"><a href="../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
-          '<img src="../img/' + x[0] + '.webp" alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
+        return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + ';--r:' + (x[1] / x[2]).toFixed(3) + '"><a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
+          '<img src="' + AR + '../img/' + x[0] + '.webp" alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
       }).join('') + '</div></div></section>';
   }
   function vidHtml(v) {
@@ -872,7 +879,7 @@
     var items = FINDS.map(function (f, i) {
       var ph = (FIMG[f.id] || []).map(function (x) {
         var cap = f.n + ' · ' + u(x[3] ? 'f3d' : 'fPh'), k = lbg.length; lbg.push([x[0], x[1], x[2], cap]);
-        return '<a href="../img/' + x[0] + '-xl.webp" data-lb="' + k + '"' + (x[3] ? ' class="is-3d"' : '') + ' aria-label="' + esc(u('enlarge')) + ': ' + esc(cap) + '"><img src="../img/' + x[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '">' + (x[3] ? '<span>3D</span>' : '') + '</a>';
+        return '<a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '"' + (x[3] ? ' class="is-3d"' : '') + ' aria-label="' + esc(u('enlarge')) + ': ' + esc(cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '">' + (x[3] ? '<span>3D</span>' : '') + '</a>';
       }).join('');
       var ll = f.ll[0].toFixed(6) + ', ' + f.ll[1].toFixed(6);
       return '<article class="e-find" id="f-' + f.id + '" data-reveal style="--i:' + (i % 2) + '"><div class="e-find__ph">' + ph + '</div><div class="e-find__b">' +
@@ -892,7 +899,7 @@
     var lbs = []; page.edLb = lbs;
     function thumb(x, cap, cls) {
       var k = lbs.length; lbs.push([x[0], x[1], x[2], cap]);
-      return '<a class="e-ed__c' + (cls || '') + '" href="../img/' + x[0] + '-xl.webp" data-lb="' + k + '" data-lbs="ed" aria-label="' + esc(u('enlarge') + ': ' + cap) + '"><img src="../img/' + x[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a>';
+      return '<a class="e-ed__c' + (cls || '') + '" href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '" data-lbs="ed" aria-label="' + esc(u('enlarge') + ': ' + cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a>';
     }
     return '<section class="section section--alt"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('edT')) + '</h2><ol class="e-eds">' +
       ed.map(function (e, i) {
@@ -915,7 +922,7 @@
   var lb = null, lbI = 0, lbL = [];
   function lbShow(i) {
     var g = lbL; lbI = (i + g.length) % g.length; var x = g[lbI];
-    lb.querySelector('img').src = '../img/' + x[0] + '-xl.webp'; lb.querySelector('img').alt = L(x[3]);
+    lb.querySelector('img').src = AR + '../img/' + x[0] + '-xl.webp'; lb.querySelector('img').alt = L(x[3]);
     lb.querySelector('figcaption').textContent = L(x[3]) + '  ·  ' + (lbI + 1) + ' / ' + g.length;
   }
   function lbOpen(i) {
@@ -972,7 +979,7 @@
       if (page.ed) out += edHtml(page.ed);
       if (page.lists) out += listsHtml(page.lists, page.outro);
       if (page.outroImg) { var oi = page.outroImg; page.oiLb = [oi];
-        out += '<section class="section e-sec-oi"><div class="wrap"><figure class="e-oi" data-reveal><a href="../img/' + oi[0] + '-xl.webp" data-lb="0" data-lbs="oi" aria-label="' + esc(u('enlarge') + ': ' + L(oi[3])) + '"><img src="../img/' + oi[0] + '-xl.webp" alt="' + esc(L(oi[3])) + '" loading="lazy" width="' + oi[1] + '" height="' + oi[2] + '"></a><figcaption>' + esc(L(oi[3])) + '</figcaption></figure></div></section>'; }
+        out += '<section class="section e-sec-oi"><div class="wrap"><figure class="e-oi" data-reveal><a href="' + AR + '../img/' + oi[0] + '-xl.webp" data-lb="0" data-lbs="oi" aria-label="' + esc(u('enlarge') + ': ' + L(oi[3])) + '"><img src="' + AR + '../img/' + oi[0] + '-xl.webp" alt="' + esc(L(oi[3])) + '" loading="lazy" width="' + oi[1] + '" height="' + oi[2] + '"></a><figcaption>' + esc(L(oi[3])) + '</figcaption></figure></div></section>'; }
       if (page.gal) out += galHtml(page.gal);
       if (page.video) out += vidHtml(page.video);
       if (page.links) out += linksHtml(page.links);

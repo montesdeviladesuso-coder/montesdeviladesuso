@@ -2,7 +2,7 @@
 
 > Web oficial da comunidade de montes veciñais en man común de Viladesuso (Oia, Pontevedra, Galicia). A veciñanza comuneira da parroquia de San Miguel de Viladesuso xestiona e coida 503 ha de monte na Serra da Groba, mirando ao Atlántico: patrimonio natural (Sobreiras do Faro, humidais, hábitats de interese comunitario), patrimonio cultural (castro do Cano dos Mouros, mámoas, petróglifos), patrimonio social e rutas de sendeirismo.
 
-Idiomas: galego (principal), castelán e inglés (selector na propia páxina, mesma URL). Un monte veciñal en man común é unha propiedade privada colectiva da veciñanza: non é do Concello nin do Estado.
+Idiomas: galego (principal, na raíz), castelán (https://montesdeviladesuso.gal/es) e inglés (https://montesdeviladesuso.gal/en), coas mesmas páxinas. Un monte veciñal en man común é unha propiedade privada colectiva da veciñanza: non é do Concello nin do Estado.
 
 ## Datos clave
 
@@ -15,6 +15,8 @@ Idiomas: galego (principal), castelán e inglés (selector na propia páxina, me
 ## Portada
 
 - [Montes de Viladesuso](https://montesdeviladesuso.gal/): a comunidade, o monte en datos, que facemos, mapa, patrimonio, rutas, como facerse comuneiro/a, avisos e contacto.
+- [Versión en castelán](https://montesdeviladesuso.gal/es): Casa digital de la Comunidad de Montes Vecinales en Mano Común de Viladesuso (Oia, Baixo Miño): nuestro monte, nuestra historia, el patrimonio y cómo participar.
+- [English version](https://montesdeviladesuso.gal/en): Digital home of the Viladesuso community commons forest (Oia, Baixo Miño, Galicia): our forest, our history, its heritage and how to get involved.
 
 ## Patrimonio natural
 

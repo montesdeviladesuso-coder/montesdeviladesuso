@@ -118,9 +118,10 @@ Na galería, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`
 
 - O **galego** está escrito directamente no HTML. Cada texto traducible leva `data-i18n="clave"` (ou `data-i18n-alt` / `data-i18n-aria`).
 - **ES** e **EN** están en `js/i18n.js` coas mesmas claves; os datos dinámicos levan `T(gl, es, en)` en `js/data.js`.
-- O idioma escollido gárdase en `localStorage` (`mv-lang`); o cambio fai un fundido curto de opacidade sen mover o layout.
-- **Engadir un idioma:** novo obxecto en `I18N`, botón `<button role="tab" data-lang="xx">` no menú (e no menú móbil), e terceiro/cuarto argumento nos `T()`.
-- Para SEO, considerar no futuro versións estáticas por idioma (`/es/`, `/en/`) con `hreflang`.
+- **Cada idioma ten URL propia:** galego na raíz (`/cultura/…`), castelán en `/es/…` e inglés en `/en/…`. As copias `es/` e `en/` xéraas `tools/seo.py` a partir das páxinas galegas: **non se editan a man** (sobrescríbense en cada execución).
+- Cada copia leva `<html lang="xx" data-lang-page="xx" data-ar="../">`: `data-lang-page` fixa o idioma da páxina e `data-ar` é o prefixo que os JS (`AR`) poñen ás rutas de `img/`, `data/`… O texto vai xa traducido no HTML (pre-renderizado), con `<title>`, descrición, canonical e `hreflang` (gl/es/en + `x-default`) propios.
+- Os botóns de idioma levan `data-href` coa páxina equivalente no outro idioma; ao premelos gárdase a preferencia en `localStorage` (`mv-lang`) e navégase a esa URL (conservando o `#ancla`).
+- **Engadir un idioma:** novo obxecto en `I18N`, botón `<button role="tab" data-lang="xx">` no menú (e no menú móbil), terceiro/cuarto argumento nos `T()`, e o código en `LANGS`/`LOCALE` de `tools/seo.py`.
 
 ## Accesibilidade
 

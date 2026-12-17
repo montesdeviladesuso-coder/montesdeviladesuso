@@ -20,13 +20,20 @@
   /* Fotos (.webp): recorte apaisado propio rv-*.webp para «Que verás»; ilustracións SVG: a de sempre */
   var seeImg = function (n) {
     var m = /^g-(.+)\.webp$/.exec(n);
-    return m ? '<img class="is-photo" src="../img/rv-' + m[1] + '.webp" alt="" loading="lazy" width="900" height="562">'
-      : '<img src="../img/' + imgFile(n) + '" alt="" loading="lazy" width="900" height="1100">';
+    return m ? '<img class="is-photo" src="' + AR + '../img/rv-' + m[1] + '.webp" alt="" loading="lazy" width="900" height="562">'
+      : '<img src="' + AR + '../img/' + imgFile(n) + '" alt="" loading="lazy" width="900" height="1100">';
   };
   var imgFile = function (n) { return /\.[a-z0-9]+$/i.test(n) ? n : n + '.svg'; };
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
   var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
-  var lang = store.get('mv-lang') || C.defaultLang || 'gl';
+  var lang = document.documentElement.getAttribute('data-lang-page') || store.get('mv-lang') || C.defaultLang || 'gl';
+  /* Cada idioma ten a súa URL (/, /es/, /en/): os botóns de idioma levan data-href á páxina equivalente.
+     AR = prefixo ata a raíz dos recursos (img/, data/, docs/) dende as páxinas /es/ e /en/ */
+  var AR = document.documentElement.getAttribute('data-ar') || '';
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lang][data-href]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); store.set('mv-lang', b.dataset.lang); location.href = b.dataset.href + location.hash;
+  }, true);
   var L = function (v) { return v == null ? '' : (typeof v === 'string' ? v : (v[lang] || v.gl)); };
   var route = null, rid = document.body.dataset.route;
   D.routes.forEach(function (r) { if (r.id === rid) route = r; });
@@ -77,7 +84,7 @@
           '<button class="btn btn--ghost" data-toast="toastPdf"><span>' + esc(u('pdf')) + '</span></button>' +
         '</div>' +
       '</div>' +
-      '<figure class="r-hero__img"><img src="../img/' + imgFile(route.img) + '" alt="" width="900" height="1100"></figure>';
+      '<figure class="r-hero__img"><img src="' + AR + '../img/' + imgFile(route.img) + '" alt="" width="900" height="1100"></figure>';
 
     $('#r-ficha').innerHTML = ficha.map(function (f, i) {
       return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(u(f[0])) + '</span><strong>' + f[1] + '</strong></div>';
