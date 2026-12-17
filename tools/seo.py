@@ -215,6 +215,7 @@ center = D['center']
 
 ORG = {
     '@type': 'Organization', '@id': SITE + '/#org', 'name': NAME, 'alternateName': [SHORT, 'C.M.V.M.C. de Viladesuso'],
+    'sameAs': ['https://www.youtube.com/@COMUNIDADEMONTESVILADESUSO', 'https://www.instagram.com/omontenviladesuso/'],
     'url': SITE + '/', 'logo': SITE + '/img/logo-512.png', 'email': 'info@montesdeviladesuso.gal',
     'address': {'@type': 'PostalAddress', 'streetAddress': 'Camiño da Igrexa 7, Os Loureiros', 'postalCode': '36309',
                 'addressLocality': 'Viladesuso, Oia', 'addressRegion': 'Pontevedra', 'addressCountry': 'ES'},
