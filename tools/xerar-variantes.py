@@ -6,12 +6,14 @@ substitúa unha foto en img/ (antes de xerar-espazos.py):
     python3 tools/xerar-variantes.py
 
 Para cada foto img/NOME.webp crea copias reducidas img/NOME-400.webp e
-img/NOME-640.webp e img/NOME-800.webp (mesma proporción). Os orixinais non se tocan. Unha copia
+img/NOME-640.webp e img/NOME-800.webp (mesma proporción; se a foto é
+estreita de máis para a de 800, p. ex. 900 px, faise img/NOME-720.webp). Os orixinais non se tocan. Unha copia
 só se fai se a foto é bastante máis ancha (×1,15) e se aforra polo menos un
 25 % do peso; se non, non paga a pena.
   · 400 px: miniaturas, tarxetas e galerías.
   · 640 px: fotos a todo o ancho en móbiles de densidade media.
-  · 800 px: móbiles de alta densidade e tarxetas en pantallas retina.
+  · 720/800 px: móbiles Android habituais (~650 px reais), móbiles de alta
+    densidade e tarxetas en pantallas retina.
 As fotos NOME-xl.webp (as da caixa de ampliación) só se reducen se non hai
 un NOME.webp: hai páxinas que as amosan directamente.
 Escribe tamén js/imgw.js (anchos das copias e a función imgSet(), que os JS
@@ -23,7 +25,7 @@ from PIL import Image
 
 base = pathlib.Path(__file__).resolve().parent.parent
 img = base / 'img'
-SIZES = (400, 640, 800)
+SIZES = (400, 640, 720, 800)
 VARIANT = re.compile(r'-(m|\d{3,4}|43)$')            # copias e recortes xa existentes
 manifest, made, kept = {}, 0, 0
 SKIPF = img / '.variantes-descartadas.json'          # copias que non aforraban: non refacelas
@@ -40,8 +42,8 @@ for f in sorted(img.glob('*.webp')):
         ws = []
         for W in SIZES:
             out = img / f'{stem}-{W}.webp'
-            if w < W * 1.15:
-                out.unlink(missing_ok=True)
+            if w < W * 1.15 or (W == 720 and w >= 800 * 1.15):
+                out.unlink(missing_ok=True)       # 720 só cando non pode haber copia de 800
                 continue
             key = f'{stem}-{W}'
             if skip.get(key) == f.stat().st_mtime:
@@ -110,7 +112,7 @@ if f.exists():
         print(f'portada: hero-m.webp {cw}×{h} e hero-m-720.webp (lembra o ancho {cw}w en index.html)')
 
 js = ('/* Xerado por tools/xerar-variantes.py: non editar a man. */\n'
-      '/* NOME: [ancho do orixinal, anchos das copias NOME-400/640/800.webp] */\n'
+      '/* NOME: [ancho do orixinal, anchos das copias NOME-400/640/720/800.webp] */\n'
       'window.IMGW = ' + json.dumps(manifest, separators=(',', ':')) + ';\n'
       '/* Atributos srcset/sizes para img/NOME.webp se ten copias; se non, nada. */\n'
       '/* NOME: anchos dos recortes 4:3 para a cabeceira no móbil (o último = NOME-43.webp) */\n'
