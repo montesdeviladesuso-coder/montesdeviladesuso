@@ -102,8 +102,8 @@ def fill(s, cid, inner):
 pages = []
 for f in sorted(base.glob('*.html')) + sorted(base.glob('*/*.html')):
     rel = f.relative_to(base).as_posix()
-    if rel.startswith('tools/') or rel == '404.html':
-        continue
+    if rel.startswith('tools/') or rel == '404.html' or re.match(r'google[0-9a-f]+\.html$', rel):
+        continue  # 404 e ficheiro de verificación de Google Search Console (non son páxinas)
     s = f.read_text(encoding='utf-8')
     kind = 'index' if rel == 'index.html' else ('ruta' if 'data-route=' in s else 'espazo')
     pages.append({'file': rel, 'ids': IDS[kind], 'kind': kind})
