@@ -1,0 +1,6 @@
+# montesdeviladesuso.gal: contido público para buscadores e asistentes de IA
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://montesdeviladesuso.gal/sitemap.xml

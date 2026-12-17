@@ -159,3 +159,18 @@ Os KMZ da Comunidade («Coñécenos camiñando») gárdanse en `data/roteiros/<s
 - Páxinas: Castro do Cano dos Mouros, Mámoa da Cruz do Pau, Pedra do Acordo, Outeiro Lobado (memoria das sondaxes de 2021), Novos achados (fichas do Instituto de Estudos Miñoráns, 2023), Toponimia e Festival do Rei Sol.
 - Novos achados: datos en `FINDS` e fotos en `FIMG` (`img/pc-<id>-N.webp`, miniatura 800 px e `-xl` 1800 px; o 4.º valor 1 marca captura de modelo 3D). O mapa reutiliza `js/tracks.js`.
 - Fóra por agora: a Caseta de Cazadores (pendente de debate) e os elementos marcados con «?» no inventario veciñal.
+
+## SEO e GEO (buscadores e motores de IA)
+
+Despois de calquera cambio de contido (e sempre tras `xerar-espazos.py` / `xerar-rutas.py`), executar:
+
+```
+python3 tools/seo.py
+```
+
+Fai, sen inventar datos (todo sae do propio sitio):
+- **Pre-render en galego** do contido que pinta o JS (`#e-main`, `#r-it`, lista de lugares, rutas…) dentro do HTML, entre `<!--pre-->` e `<!--/pre-->`. O JS substitúeo ao cargar; serve para os rastreadores que non executan JS (GPTBot, ClaudeBot, PerplexityBot, vistas previas…).
+- **Bloque `<!--seo-->` do `<head>`**: canonical sen `.html` (Firebase `cleanUrls`), Open Graph e Twitter con imaxe 1200×630 (`img/og/`), etiquetas xeográficas (`geo.*`, `ICBM`) e **JSON-LD** schema.org: `Organization`, `WebSite`, `Place` (o monte), `TouristAttraction` con coordenadas, `TouristTrip` (rutas con distancia, desnivel, duración, dificultade e paradas) e `BreadcrumbList`.
+- **`sitemap.xml`**, **`robots.txt`** (permite todos os rastreadores) e **`llms.txt`** (resumo do sitio para asistentes de IA).
+
+Non editar a man o que vai entre `<!--seo-->…<!--/seo-->` nin `<!--pre-->…<!--/pre-->`: sobrescríbese.
