@@ -12,7 +12,7 @@ montesdeviladesuso/
 ├─ js/i18n.js          ← dicionarios ES e EN (+ textos de JS en GL)
 ├─ js/main.js          ← todos os efectos e interaccións, comentado por seccións
 ├─ img/                ← ILUSTRACIÓNS SVG PROVISIONAIS (substituír por fotos)
-├─ fonts/              ← Fraunces, Karla, Caveat (woff2, SIL OFL, autoaloxadas)
+├─ fonts/              ← Fraunces, Karla, Caveat recortadas (woff2, SIL OFL, autoaloxadas; xeradas por tools/fontes.py)
 └─ docs/               ← PDFs descargables (estatutos, actas, plan… pendentes)
 ```
 
@@ -105,7 +105,7 @@ Proba local: `python3 -I tools/irdi.py && python3 -m http.server 8000`.
 - As fotos van en `img/` en formato **WebP** (calidade ~80). As ampliables levan ademais unha versión grande `NOME-xl.webp` para a caixa de ampliación.
 - **Despois de engadir ou substituír unha foto**, executar `python3 tools/xerar-variantes.py`: crea as copias lixeiras `NOME-400.webp`, `NOME-640.webp` e `NOME-800.webp` (só as que aforran polo menos un 25 %; as descartadas quedan anotadas en `img/.variantes-descartadas.json`, que non se sube) e actualiza `js/imgw.js`. Para as fotos de cabeceira verticais crea ademais recortes centrados 4:3 (`NOME-43-480.webp`, `NOME-43-720.webp`, `NOME-43.webp`), que os móbiles usan por medio de `<picture>` porque alí a cabeceira se mostra en 4:3; e para a portada, `hero-m-720.webp` e `hero-m.webp` (recorte 10:9 de `hero.webp`); se o recorte corta algo importante, abondaría con editar ou substituír eses tres ficheiros. Os JS engaden `srcset`/`sizes` con `imgSet()` e o navegador descarga a copia máis pequena que se vexa ben (miniaturas e tarxetas, móbiles, portátiles); en pantallas de alta densidade segue baixando o orixinal. Se non se executa, a web funciona igual pero coa foto orixinal.
 - Na galería da portada, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`).
-- Orde completa de publicación: subir `?v=` → `xerar-variantes.py` → `xerar-espazos.py` → `xerar-rutas.py` → `seo.py` → commit → deploy → `indexnow.py`.
+- Orde completa de publicación: subir `?v=` → `fontes.py` (se cambiaron textos) → `xerar-variantes.py` → `xerar-espazos.py` → `xerar-rutas.py` → `seo.py` → commit → deploy → `indexnow.py`.
 
 ## Idiomas (GL / ES / EN)
 
@@ -128,7 +128,9 @@ Foco visible propio, «saltar ao contido», pastillas como `tablist` con frechas
 
 ## Créditos
 
-Textos: CMVMC de Viladesuso. Tipografías: Fraunces (Undercase Type), Karla (Jonny Pinhorn), Caveat (Impallari Type) — SIL Open Font License, vía Fontsource. Fraunces vai recortada (`fraunces-latin-lite-*`: peso 300–600, cursiva 300–400, SOFT 0–60) cos pesos que usa a web, para que pese menos; se o CSS pide un peso fóra dese rango, vese co máis próximo. Para refacela desde a fonte orixinal: `fontTools.varLib.instancer` con eses límites.
+Textos: CMVMC de Viladesuso. Tipografías: Fraunces (Undercase Type), Karla (Jonny Pinhorn), Caveat (Impallari Type) — SIL Open Font License, vía Fontsource.
+
+**Fontes lixeiras.** As fontes de `fonts/` son versións recortadas das orixinais, que se gardan en `tools/fontes-orixinais/` (non se publican). `python3 tools/fontes.py` (precisa `pip install fonttools brotli`) refaias: deixa só os caracteres que aparecen nos textos da web máis ASCII, as letras con til de galego, castelán e portugués e a puntuación habitual, e en Fraunces só os pesos 300–600 (cursiva 300–400) e SOFT 0–60, que son os que usa o CSS. O trazado é idéntico. Cada ficheiro leva no nome un resumo do contido (p. ex. `karla-1c12d699.woff2`) porque se gardan un ano na caché, e o script actualiza as referencias en `css/styles.css`, `index.html` e os modelos. **Se un texto novo trae un carácter raro** (p. ex. ß, ø) vese coa fonte de reserva ata que se executa `fontes.py`; se o CSS pide un peso fóra dos rangos de Fraunces, vese co máis próximo.
 
 ## Patrimonio natural
 

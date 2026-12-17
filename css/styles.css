@@ -9,10 +9,10 @@
    ================================================================= */
 
 /* ---------- 0. Fontes (autoaloxadas, SIL OFL) ---------- */
-@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces-latin-lite-normal.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces-latin-lite-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Karla"; src: url(../fonts/karla-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
-@font-face { font-family: "Caveat"; src: url(../fonts/caveat-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces-normal-ce3a285e.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(../fonts/fraunces-italic-40330a44.woff2) format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Karla"; src: url(../fonts/karla-1c12d699.woff2) format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(../fonts/caveat-a07cf387.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 
 /* ---------- 1. Tokens ---------- */
 :root {
