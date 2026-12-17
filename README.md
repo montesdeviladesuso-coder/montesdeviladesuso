@@ -102,17 +102,10 @@ Proba local: `python3 -I tools/irdi.py && python3 -m http.server 8000`.
 
 ## Substituír as imaxes
 
-As imaxes de `img/` son **ilustracións SVG provisionais** (o ZIP non incluía fotografías). Para cada unha, usar `<picture>`:
-
-```html
-<picture>
-  <source type="image/avif" srcset="img/hero-800.avif 800w, img/hero-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 50vw">
-  <source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw">
-  <img src="img/hero-1600.jpg" alt="…" width="1600" height="1100" loading="lazy">
-</picture>
-```
-
-Na galería, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`).
+- As fotos van en `img/` en formato **WebP** (calidade ~80). As ampliables levan ademais unha versión grande `NOME-xl.webp` para a caixa de ampliación.
+- **Despois de engadir ou substituír unha foto**, executar `python3 tools/xerar-variantes.py`: crea as copias lixeiras `NOME-400.webp` e `NOME-800.webp` e actualiza `js/imgw.js`. Os JS engaden `srcset`/`sizes` con `imgSet()` e o navegador descarga a copia máis pequena que se vexa ben (miniaturas e tarxetas, móbiles, portátiles); en pantallas de alta densidade segue baixando o orixinal. Se non se executa, a web funciona igual pero coa foto orixinal.
+- Na galería da portada, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`).
+- Orde completa de publicación: subir `?v=` → `xerar-variantes.py` → `xerar-espazos.py` → `xerar-rutas.py` → `seo.py` → commit → deploy → `indexnow.py`.
 
 ## Idiomas (GL / ES / EN)
 

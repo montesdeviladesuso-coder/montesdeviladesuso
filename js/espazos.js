@@ -716,8 +716,10 @@
   var isHub = pid === 'index';
   if (!page && !isHub) return;
 
+  /* srcset coa copia lixeira de 640 px (js/imgw.js, tools/xerar-variantes.py) */
+  var SS = function (d, f, s) { return window.imgSet ? window.imgSet(d, f, s) : ''; };
   function hero(p) {
-    var img = p.img ? '<figure class="r-hero__img"><img src="' + AR + '../img/' + p.img + '" alt="" width="900" height="990" fetchpriority="high"></figure>'
+    var img = p.img ? '<figure class="r-hero__img"><img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, '(max-width: 860px) 92vw, 560px') + ' alt="" width="900" height="990" fetchpriority="high"></figure>'
       : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
       '<nav class="e-crumb" aria-label="Breadcrumb" data-rise>' + (p.crumb ?
@@ -735,7 +737,7 @@
   }
   function cards(list) {
     return '<div class="e-cards">' + list.map(function (p, i) {
-      var media = p.img ? '<img src="' + AR + '../img/' + p.img + '" alt="" loading="lazy" width="900" height="990"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
+      var media = p.img ? '<img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, '(max-width: 700px) 92vw, 400px') + ' alt="" loading="lazy" width="900" height="990"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
       return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + DIR + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
         '<div><h3>' + esc(L(p.n)) + '</h3><span class="sci">' + esc(L(p.s)) + '</span><p>' + esc(L(p.card)) + '</p>' +
         '<span class="meta">' + esc(p.soon ? u('soon') : u('open')) + ' <span class="arrow-i">→</span></span></div></a>';
@@ -774,7 +776,7 @@
     return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal' + (g.length <= 2 ? ' e-gal--row' : g.length === 3 ? (g[0][1] > g[0][2] * 1.2 ? ' e-gal--row e-gal--lead' : ' e-gal--row') : '') + '">' +
       g.map(function (x, i) {
         return '<figure class="e-gal__it" data-reveal style="--i:' + (i % 3) + ';--r:' + (x[1] / x[2]).toFixed(3) + '"><a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + i + '" aria-label="' + esc(u('enlarge')) + ': ' + esc(L(x[3])) + '">' +
-          '<img src="' + AR + '../img/' + x[0] + '.webp" alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
+          '<img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', '(max-width: 700px) 92vw, 400px') + ' alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
       }).join('') + '</div></div></section>';
   }
   function vidHtml(v) {
@@ -877,9 +879,9 @@
         '<figcaption>' + esc(u('fMapN')) + '</figcaption></figure>';
     }
     var items = FINDS.map(function (f, i) {
-      var ph = (FIMG[f.id] || []).map(function (x) {
+      var ph = (FIMG[f.id] || []).map(function (x, i) {
         var cap = f.n + ' · ' + u(x[3] ? 'f3d' : 'fPh'), k = lbg.length; lbg.push([x[0], x[1], x[2], cap]);
-        return '<a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '"' + (x[3] ? ' class="is-3d"' : '') + ' aria-label="' + esc(u('enlarge')) + ': ' + esc(cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '">' + (x[3] ? '<span>3D</span>' : '') + '</a>';
+        return '<a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '"' + (x[3] ? ' class="is-3d"' : '') + ' aria-label="' + esc(u('enlarge')) + ': ' + esc(cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', i ? '(max-width: 700px) 46vw, 260px' : '(max-width: 700px) 92vw, 520px') + ' alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '">' + (x[3] ? '<span>3D</span>' : '') + '</a>';
       }).join('');
       var ll = f.ll[0].toFixed(6) + ', ' + f.ll[1].toFixed(6);
       return '<article class="e-find" id="f-' + f.id + '" data-reveal style="--i:' + (i % 2) + '"><div class="e-find__ph">' + ph + '</div><div class="e-find__b">' +
@@ -899,7 +901,7 @@
     var lbs = []; page.edLb = lbs;
     function thumb(x, cap, cls) {
       var k = lbs.length; lbs.push([x[0], x[1], x[2], cap]);
-      return '<a class="e-ed__c' + (cls || '') + '" href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '" data-lbs="ed" aria-label="' + esc(u('enlarge') + ': ' + cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp" alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a>';
+      return '<a class="e-ed__c' + (cls || '') + '" href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '" data-lbs="ed" aria-label="' + esc(u('enlarge') + ': ' + cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', '150px') + ' alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a>';
     }
     return '<section class="section section--alt"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('edT')) + '</h2><ol class="e-eds">' +
       ed.map(function (e, i) {
@@ -979,7 +981,7 @@
       if (page.ed) out += edHtml(page.ed);
       if (page.lists) out += listsHtml(page.lists, page.outro);
       if (page.outroImg) { var oi = page.outroImg; page.oiLb = [oi];
-        out += '<section class="section e-sec-oi"><div class="wrap"><figure class="e-oi" data-reveal><a href="' + AR + '../img/' + oi[0] + '-xl.webp" data-lb="0" data-lbs="oi" aria-label="' + esc(u('enlarge') + ': ' + L(oi[3])) + '"><img src="' + AR + '../img/' + oi[0] + '-xl.webp" alt="' + esc(L(oi[3])) + '" loading="lazy" width="' + oi[1] + '" height="' + oi[2] + '"></a><figcaption>' + esc(L(oi[3])) + '</figcaption></figure></div></section>'; }
+        out += '<section class="section e-sec-oi"><div class="wrap"><figure class="e-oi" data-reveal><a href="' + AR + '../img/' + oi[0] + '-xl.webp" data-lb="0" data-lbs="oi" aria-label="' + esc(u('enlarge') + ': ' + L(oi[3])) + '"><img src="' + AR + '../img/' + oi[0] + '-xl.webp"' + SS(AR + '../img/', oi[0] + '-xl.webp', '(max-width: 1320px) 92vw, 1240px') + ' alt="' + esc(L(oi[3])) + '" loading="lazy" width="' + oi[1] + '" height="' + oi[2] + '"></a><figcaption>' + esc(L(oi[3])) + '</figcaption></figure></div></section>'; }
       if (page.gal) out += galHtml(page.gal);
       if (page.video) out += vidHtml(page.video);
       if (page.links) out += linksHtml(page.links);

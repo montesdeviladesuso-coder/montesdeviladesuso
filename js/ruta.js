@@ -18,10 +18,12 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   // Imaxes: nome sen extensión = ilustración .svg; con extensión (p. ex. .webp) = fotografía
   /* Fotos (.webp): recorte apaisado propio rv-*.webp para «Que verás»; ilustracións SVG: a de sempre */
+  /* srcset coa copia lixeira de 640 px (js/imgw.js, tools/xerar-variantes.py) */
+  var SS = function (d, f, s) { return window.imgSet ? window.imgSet(d, f, s) : ''; };
   var seeImg = function (n) {
     var m = /^g-(.+)\.webp$/.exec(n);
-    return m ? '<img class="is-photo" src="' + AR + '../img/rv-' + m[1] + '.webp" alt="" loading="lazy" width="900" height="562">'
-      : '<img src="' + AR + '../img/' + imgFile(n) + '" alt="" loading="lazy" width="900" height="1100">';
+    return m ? '<img class="is-photo" src="' + AR + '../img/rv-' + m[1] + '.webp"' + SS(AR + '../img/', 'rv-' + m[1] + '.webp', '(max-width: 700px) 92vw, 400px') + ' alt="" loading="lazy" width="900" height="562">'
+      : '<img src="' + AR + '../img/' + imgFile(n) + '"' + SS(AR + '../img/', imgFile(n), '(max-width: 700px) 92vw, 400px') + ' alt="" loading="lazy" width="900" height="1100">';
   };
   var imgFile = function (n) { return /\.[a-z0-9]+$/i.test(n) ? n : n + '.svg'; };
   var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
@@ -84,7 +86,7 @@
           '<button class="btn btn--ghost" data-toast="toastPdf"><span>' + esc(u('pdf')) + '</span></button>' +
         '</div>' +
       '</div>' +
-      '<figure class="r-hero__img"><img src="' + AR + '../img/' + imgFile(route.img) + '" alt="" width="900" height="1100" fetchpriority="high"></figure>';
+      '<figure class="r-hero__img"><img src="' + AR + '../img/' + imgFile(route.img) + '"' + SS(AR + '../img/', imgFile(route.img), '(max-width: 860px) 92vw, 560px') + ' alt="" width="900" height="1100" fetchpriority="high"></figure>';
 
     $('#r-ficha').innerHTML = ficha.map(function (f, i) {
       return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(u(f[0])) + '</span><strong>' + f[1] + '</strong></div>';

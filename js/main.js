@@ -396,12 +396,14 @@
   }
 
   /* ---------- 8. Galería horizontal + tarxetas con tilt 3D ---------- */
+  /* srcset coa copia lixeira de 640 px (js/imgw.js, tools/xerar-variantes.py) */
+  var SS = function (d, f, s) { return window.imgSet ? window.imgSet(d, f, s) : ''; };
   function renderGallery() {
     var tr_ = $('#g-track');
     tr_.innerHTML = D.gallery.map(function (g, i) {
       var name = L(g.n), more = L(g.m);
       return '<figure class="gcard" data-i="' + i + '">' +
-        '<img src="' + AR + 'img/' + imgFile(g.img) + '" alt="" loading="lazy" width="900" height="1100">' +
+        '<img src="' + AR + 'img/' + imgFile(g.img) + '"' + SS(AR + 'img/', imgFile(g.img), '(max-width: 1000px) 260px, 360px') + ' alt="" loading="lazy" width="900" height="1100">' +
         '<span class="gcard__badge">' + esc(L(g.b)) + '</span>' +
         '<figcaption class="gcard__panel"><h3>' + esc(name) + '</h3>' + (L(g.sci) ? '<span class="sci">' + esc(L(g.sci)) + '</span>' : '') +
         '<p>' + esc(L(g.d)) + '</p><div class="gcard__more" id="gm-' + i + '"><p>' + esc(more) + '</p>' + (g.h ? '<p><a class="link" href="' + g.h + '">' + esc(tr('ui.know')) + ' →</a></p>' : '') + '</div>' +
