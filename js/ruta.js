@@ -20,6 +20,7 @@
   /* Fotos (.webp): recorte apaisado propio rv-*.webp para «Que verás»; ilustracións SVG: a de sempre */
   /* srcset coa copia lixeira de 640 px (js/imgw.js, tools/xerar-variantes.py) */
   var SS = function (d, f, s) { return window.imgSet ? window.imgSet(d, f, s) : ''; };
+  var S43 = function (d, f) { return window.imgSrc43 ? window.imgSrc43(d, f) : ''; };
   var seeImg = function (n) {
     var m = /^g-(.+)\.webp$/.exec(n);
     return m ? '<img class="is-photo" src="' + AR + '../img/rv-' + m[1] + '.webp"' + SS(AR + '../img/', 'rv-' + m[1] + '.webp', '(max-width: 700px) 92vw, 400px') + ' alt="" loading="lazy" width="900" height="562">'
@@ -86,7 +87,7 @@
           '<button class="btn btn--ghost" data-toast="toastPdf"><span>' + esc(u('pdf')) + '</span></button>' +
         '</div>' +
       '</div>' +
-      '<figure class="r-hero__img"><img src="' + AR + '../img/' + imgFile(route.img) + '"' + SS(AR + '../img/', imgFile(route.img), '(max-width: 860px) 92vw, 560px') + ' alt="" width="900" height="1100" fetchpriority="high"></figure>';
+      '<figure class="r-hero__img"><picture>' + S43(AR + '../img/', imgFile(route.img)) + '<img src="' + AR + '../img/' + imgFile(route.img) + '"' + SS(AR + '../img/', imgFile(route.img), '(max-width: 860px) 90vw, (max-width: 1380px) 38vw, 524px') + ' alt="" width="900" height="1100" fetchpriority="high"></picture></figure>';
 
     $('#r-ficha').innerHTML = ficha.map(function (f, i) {
       return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(u(f[0])) + '</span><strong>' + f[1] + '</strong></div>';

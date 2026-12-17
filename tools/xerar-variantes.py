@@ -6,11 +6,12 @@ substitúa unha foto en img/ (antes de xerar-espazos.py):
     python3 tools/xerar-variantes.py
 
 Para cada foto img/NOME.webp crea copias reducidas img/NOME-400.webp e
-img/NOME-800.webp (mesma proporción). Os orixinais non se tocan. Unha copia
+img/NOME-640.webp e img/NOME-800.webp (mesma proporción). Os orixinais non se tocan. Unha copia
 só se fai se a foto é bastante máis ancha (×1,15) e se aforra polo menos un
 25 % do peso; se non, non paga a pena.
   · 400 px: miniaturas, tarxetas e galerías.
-  · 800 px: fotos a todo o ancho no móbil e tarxetas en pantallas retina.
+  · 640 px: fotos a todo o ancho en móbiles de densidade media.
+  · 800 px: móbiles de alta densidade e tarxetas en pantallas retina.
 As fotos NOME-xl.webp (as da caixa de ampliación) só se reducen se non hai
 un NOME.webp: hai páxinas que as amosan directamente.
 Escribe tamén js/imgw.js (anchos das copias e a función imgSet(), que os JS
@@ -22,12 +23,11 @@ from PIL import Image
 
 base = pathlib.Path(__file__).resolve().parent.parent
 img = base / 'img'
-SIZES = (400, 800)
-VARIANT = re.compile(r'-(m|\d{3,4})$')            # copias e recortes xa existentes
+SIZES = (400, 640, 800)
+VARIANT = re.compile(r'-(m|\d{3,4}|43)$')            # copias e recortes xa existentes
 manifest, made, kept = {}, 0, 0
-
-for old in img.glob('*-640.webp'):                # copias da primeira versión (640 px)
-    old.unlink()
+SKIPF = img / '.variantes-descartadas.json'          # copias que non aforraban: non refacelas
+skip = json.loads(SKIPF.read_text()) if SKIPF.exists() else {}
 
 for f in sorted(img.glob('*.webp')):
     stem = f.stem
@@ -43,27 +43,73 @@ for f in sorted(img.glob('*.webp')):
             if w < W * 1.15:
                 out.unlink(missing_ok=True)
                 continue
+            key = f'{stem}-{W}'
+            if skip.get(key) == f.stat().st_mtime:
+                continue
             if not out.exists() or out.stat().st_mtime < f.stat().st_mtime:
                 im.convert('RGB').resize((W, round(h * W / w)), Image.LANCZOS).save(out, 'WEBP', quality=80, method=6)
                 made += 1
             if out.stat().st_size > 0.75 * f.stat().st_size:
                 out.unlink()
+                skip[key] = f.stat().st_mtime
                 continue
+            skip.pop(key, None)
             ws.append(W)
         if ws:
             manifest[stem] = [w] + ws
             kept += len(ws)
 
+# --------------------------------------------- recortes 4:3 para as cabeceiras no móbil
+# No móbil (≤860 px) a foto de cabeceira das subpáxinas vese nunha caixa 4:3 centrada
+# (object-fit: cover). Se a foto é vertical, descargala enteira para recortala despois
+# é tirar ancho de banda: créase NOME-43.webp (recorte 4:3 centrado, ancho orixinal)
+# e NOME-43-480/720.webp. Só para as fotos que se usan como cabeceira (campos img:).
+HERO_SRC = [base / 'js' / 'espazos.js', base / 'js' / 'data.js']
+heroes = sorted({m for f in HERO_SRC for m in re.findall(r"\bimg: '([\w-]+)\.webp'", f.read_text(encoding='utf-8'))})
+crops = {}
+for stem in heroes:
+    f = img / f'{stem}.webp'
+    if not f.exists() or VARIANT.search(stem):
+        continue
+    with Image.open(f) as im:
+        w, h = im.size
+        ch = round(w * 3 / 4)
+        if h < ch * 1.1:                          # xa é apaisada: non hai nada que aforrar
+            continue
+        top = (h - ch) // 2
+        c = None
+        ws = []
+        for W in (480, 720, w):
+            out = img / (f'{stem}-43.webp' if W == w else f'{stem}-43-{W}.webp')
+            if W != w and w < W * 1.15:
+                continue
+            if not out.exists() or out.stat().st_mtime < f.stat().st_mtime:
+                c = c or im.convert('RGB').crop((0, top, w, top + ch))
+                (c if W == w else c.resize((W, round(ch * W / w)), Image.LANCZOS)).save(out, 'WEBP', quality=80, method=6)
+                made += 1
+            ws.append(W)
+        crops[stem] = ws                          # o último é o ancho do recorte completo (NOME-43.webp)
+
 js = ('/* Xerado por tools/xerar-variantes.py: non editar a man. */\n'
-      '/* NOME: [ancho do orixinal, anchos das copias NOME-400.webp / NOME-800.webp] */\n'
+      '/* NOME: [ancho do orixinal, anchos das copias NOME-400/640/800.webp] */\n'
       'window.IMGW = ' + json.dumps(manifest, separators=(',', ':')) + ';\n'
       '/* Atributos srcset/sizes para img/NOME.webp se ten copias; se non, nada. */\n'
+      '/* NOME: anchos dos recortes 4:3 para a cabeceira no móbil (o último = NOME-43.webp) */\n'
+      'window.IMGW43 = ' + json.dumps(crops, separators=(',', ':')) + ';\n'
       'window.imgSet = function (dir, file, sizes) {\n'
       "  var k = String(file).replace(/\\.webp$/, ''), m = window.IMGW[k];\n"
       "  if (!m || k === file) return '';\n"
       "  var s = m.slice(1).map(function (w) { return dir + k + '-' + w + '.webp ' + w + 'w'; });\n"
       "  s.push(dir + file + ' ' + m[0] + 'w');\n"
       "  return ' srcset=\"' + s.join(', ') + '\" sizes=\"' + sizes + '\"';\n"
+      '};\n'
+      '/* <source> co recorte 4:3 para a cabeceira no móbil (≤860 px), ou nada. */\n'
+      'window.imgSrc43 = function (dir, file) {\n'
+      "  var k = String(file).replace(/\\.webp$/, ''), m = window.IMGW43 && window.IMGW43[k];\n"
+      "  if (!m) return '';\n"
+      "  var s = m.map(function (w, i) { return dir + k + (i === m.length - 1 ? '-43' : '-43-' + w) + '.webp ' + w + 'w'; });\n"
+      "  return '<source media=\"(max-width: 860px)\" srcset=\"' + s.join(', ') + '\" sizes=\"90vw\">';\n"
       '};\n')
 (base / 'js' / 'imgw.js').write_text(js, encoding='utf-8')
+SKIPF.write_text(json.dumps(skip, indent=0, sort_keys=True), encoding='utf-8')
 print(f'{len(manifest)} fotos con {kept} copias ({made} xeradas agora) · js/imgw.js')

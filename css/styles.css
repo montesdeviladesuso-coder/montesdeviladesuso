@@ -608,6 +608,7 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .r-hero__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.18); transition: transform 2.2s var(--ease) .2s; }
 .ready .r-hero__img { clip-path: inset(0 round var(--r-l)); }
 .ready .r-hero__img img { transform: none; }
+.r-hero__img picture { display: contents; }   /* <picture> co recorte 4:3 do móbil */
 .r-ficha { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; background: rgba(31, 59, 51, .1); border-radius: var(--r-m); overflow: hidden; box-shadow: var(--shadow); }
 .r-fact { background: var(--surface); padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
 .r-fact span { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }

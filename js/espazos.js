@@ -718,8 +718,9 @@
 
   /* srcset coa copia lixeira de 640 px (js/imgw.js, tools/xerar-variantes.py) */
   var SS = function (d, f, s) { return window.imgSet ? window.imgSet(d, f, s) : ''; };
+  var S43 = function (d, f) { return window.imgSrc43 ? window.imgSrc43(d, f) : ''; };
   function hero(p) {
-    var img = p.img ? '<figure class="r-hero__img"><img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, '(max-width: 860px) 92vw, 560px') + ' alt="" width="900" height="990" fetchpriority="high"></figure>'
+    var img = p.img ? '<figure class="r-hero__img"><picture>' + S43(AR + '../img/', p.img) + '<img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, '(max-width: 860px) 90vw, (max-width: 1380px) 38vw, 524px') + ' alt="" width="900" height="990" fetchpriority="high"></picture></figure>'
       : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
       '<nav class="e-crumb" aria-label="Breadcrumb" data-rise>' + (p.crumb ?
@@ -881,7 +882,7 @@
     var items = FINDS.map(function (f, i) {
       var ph = (FIMG[f.id] || []).map(function (x, i) {
         var cap = f.n + ' · ' + u(x[3] ? 'f3d' : 'fPh'), k = lbg.length; lbg.push([x[0], x[1], x[2], cap]);
-        return '<a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '"' + (x[3] ? ' class="is-3d"' : '') + ' aria-label="' + esc(u('enlarge')) + ': ' + esc(cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', i ? '(max-width: 700px) 46vw, 260px' : '(max-width: 700px) 92vw, 520px') + ' alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '">' + (x[3] ? '<span>3D</span>' : '') + '</a>';
+        return '<a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '"' + (x[3] ? ' class="is-3d"' : '') + ' aria-label="' + esc(u('enlarge')) + ': ' + esc(cap) + '"><img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', i ? '(max-width: 860px) calc(45vw - 23px), (max-width: 1366px) 21.5vw, 296px' : '(max-width: 860px) calc(90vw - 36px), (max-width: 1366px) 44vw, 602px') + ' alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '">' + (x[3] ? '<span>3D</span>' : '') + '</a>';
       }).join('');
       var ll = f.ll[0].toFixed(6) + ', ' + f.ll[1].toFixed(6);
       return '<article class="e-find" id="f-' + f.id + '" data-reveal style="--i:' + (i % 2) + '"><div class="e-find__ph">' + ph + '</div><div class="e-find__b">' +
