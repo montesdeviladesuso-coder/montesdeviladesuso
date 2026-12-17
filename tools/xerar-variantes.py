@@ -26,7 +26,7 @@ from PIL import Image
 base = pathlib.Path(__file__).resolve().parent.parent
 img = base / 'img'
 SIZES = (400, 640, 720, 800)
-VARIANT = re.compile(r'-(m|\d{3,4}|43)$')            # copias e recortes xa existentes
+VARIANT = re.compile(r'-(m|\d{3,4}|43|c)$')            # copias e recortes xa existentes
 manifest, made, kept = {}, 0, 0
 SKIPF = img / '.variantes-descartadas.json'          # copias que non aforraban: non refacelas
 skip = json.loads(SKIPF.read_text()) if SKIPF.exists() else {}
@@ -92,6 +92,37 @@ for stem in heroes:
             ws.append(W)
         crops[stem] = ws                          # o último é o ancho do recorte completo (NOME-43.webp)
 
+# --------------------------------------------- recortes 16:10 para as tarxetas (.r-card)
+# As tarxetas de espazos, social e cultura amosan a foto da cabeceira nunha caixa 16:10
+# con object-position 50 % 40 % (.e-card img) ou o pos: da páxina. Se a foto é máis alta ca iso,
+# créase NOME-c.webp (recorte 16:10 nesa mesma posición: o encadre non cambia) e
+# NOME-c-480/720.webp; espazos.js úsaos coa función imgCard().
+card_src = (base / 'js' / 'espazos.js').read_text(encoding='utf-8')
+cards = {}
+for stem, posy in re.findall(r"\{ id: '[\w-]+', img: '([\w-]+)\.webp'(?:, pos: '[\d.]+% ([\d.]+)%')?", card_src):
+    f = img / f'{stem}.webp'
+    if stem in cards or not f.exists():
+        continue
+    y = float(posy or 40) / 100                    # .e-card img { object-position: 50% 40% }
+    with Image.open(f) as im:
+        w, h = im.size
+        ch = round(w * 10 / 16)
+        if h < ch * 1.1:                          # xa é apaisada: non hai nada que aforrar
+            continue
+        top = round((h - ch) * y)
+        c = None
+        ws = []
+        for W in (480, 720, w):
+            if W != w and w < W * 1.15:
+                continue
+            out = img / (f'{stem}-c.webp' if W == w else f'{stem}-c-{W}.webp')
+            if not out.exists() or out.stat().st_mtime < f.stat().st_mtime or (base / 'js' / 'espazos.js').stat().st_mtime > out.stat().st_mtime:
+                c = c or im.convert('RGB').crop((0, top, w, top + ch))
+                (c if W == w else c.resize((W, round(ch * W / w)), Image.LANCZOS)).save(out, 'WEBP', quality=80, method=6)
+                made += 1
+            ws.append(W)
+        cards[stem] = ws + [ch]                   # anchos (o último ancho = NOME-c.webp) e, ao final, o alto do recorte completo
+
 # --------------------------------------------- portada: recorte 10:9 para o móbil en vertical
 # Na portada a foto (hero.webp, 3:2) vese no móbil nunha caixa 4 / 3,6 (object-fit: cover,
 # object-position 52 %), así que se descartan uns 400 px de ancho. index.html usa
@@ -123,6 +154,16 @@ js = ('/* Xerado por tools/xerar-variantes.py: non editar a man. */\n'
       "  var s = m.slice(1).map(function (w) { return dir + k + '-' + w + '.webp ' + w + 'w'; });\n"
       "  s.push(dir + file + ' ' + m[0] + 'w');\n"
       "  return ' srcset=\"' + s.join(', ') + '\" sizes=\"' + sizes + '\"';\n"
+      '};\n'
+      '/* NOME: anchos dos recortes 16:10 das tarxetas (o último ancho = NOME-c.webp) e alto dese recorte */\n'
+      'window.IMGWC = ' + json.dumps(cards, separators=(',', ':')) + ';\n'
+      '/* Atributos src/srcset/sizes/width/height do recorte 16:10 para unha tarxeta, ou nada. */\n'
+      'window.imgCard = function (dir, file, sizes) {\n'
+      "  var k = String(file).replace(/\\.webp$/, ''), m = window.IMGWC && window.IMGWC[k];\n"
+      "  if (!m) return '';\n"
+      "  var ws = m.slice(0, -1), W = ws[ws.length - 1];\n"
+      "  var s = ws.map(function (w, i) { return dir + k + (i === ws.length - 1 ? '-c' : '-c-' + w) + '.webp ' + w + 'w'; });\n"
+      "  return ' src=\"' + dir + k + '-c.webp\" srcset=\"' + s.join(', ') + '\" sizes=\"' + sizes + '\" width=\"' + W + '\" height=\"' + m[m.length - 1] + '\"';\n"
       '};\n'
       '/* <source> co recorte 4:3 para a cabeceira no móbil (≤860 px), ou nada. */\n'
       'window.imgSrc43 = function (dir, file) {\n'

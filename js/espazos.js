@@ -736,9 +736,14 @@
       return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(L(x[0])) + '</span><strong>' + esc(L(x[1])) + '</strong></div>';
     }).join('') + '</div>';
   }
+  var CARD_SIZES = '(max-width: 700px) 92vw, 400px';
   function cards(list) {
     return '<div class="e-cards">' + list.map(function (p, i) {
-      var media = p.img ? '<img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, '(max-width: 700px) 92vw, 400px') + ' alt="" loading="lazy" width="900" height="990"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>' : '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>';
+      /* recorte 16:10 xa feito na posición da tarxeta (tools/xerar-variantes.py) ou, se non hai, a foto enteira */
+      var crop = p.img && window.imgCard ? window.imgCard(AR + '../img/', p.img, CARD_SIZES) : '';
+      var media = !p.img ? '<div class="e-ph e-ph--card"><span>' + esc(u(p.ph || 'soon')) + '</span></div>'
+        : crop ? '<img' + crop + ' alt="" loading="lazy">'
+        : '<img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, CARD_SIZES) + ' alt="" loading="lazy" width="900" height="990"' + (p.pos ? ' style="object-position:' + p.pos + '"' : '') + '>';
       return '<a class="r-card e-card' + (p.soon ? ' is-soon' : '') + '" href="' + DIR + p.id + '.html" data-reveal style="--i:' + i + '">' + media +
         '<div><h3>' + esc(L(p.n)) + '</h3><span class="sci">' + esc(L(p.s)) + '</span><p>' + esc(L(p.card)) + '</p>' +
         '<span class="meta">' + esc(p.soon ? u('soon') : u('open')) + ' <span class="arrow-i">→</span></span></div></a>';

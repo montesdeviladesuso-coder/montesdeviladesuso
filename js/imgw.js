@@ -11,6 +11,16 @@ window.imgSet = function (dir, file, sizes) {
   s.push(dir + file + ' ' + m[0] + 'w');
   return ' srcset="' + s.join(', ') + '" sizes="' + sizes + '"';
 };
+/* NOME: anchos dos recortes 16:10 das tarxetas (o último ancho = NOME-c.webp) e alto dese recorte */
+window.IMGWC = {"g-turbeiras":[480,720,1100,688],"e-sobreiras":[480,720,900,562],"e-burras":[480,720,900,562],"s-centro-cultural":[480,720,900,562],"s-cabezo":[480,720,900,562],"s-preans":[480,720,900,562],"r-acordo":[480,720,900,562],"r-mamoa":[480,720,900,562],"r-castro":[480,720,1000,625],"pc-hero-lobado":[480,720,900,562],"pc-hero-achados":[480,720,900,562],"f-festival":[480,720,900,562]};
+/* Atributos src/srcset/sizes/width/height do recorte 16:10 para unha tarxeta, ou nada. */
+window.imgCard = function (dir, file, sizes) {
+  var k = String(file).replace(/\.webp$/, ''), m = window.IMGWC && window.IMGWC[k];
+  if (!m) return '';
+  var ws = m.slice(0, -1), W = ws[ws.length - 1];
+  var s = ws.map(function (w, i) { return dir + k + (i === ws.length - 1 ? '-c' : '-c-' + w) + '.webp ' + w + 'w'; });
+  return ' src="' + dir + k + '-c.webp" srcset="' + s.join(', ') + '" sizes="' + sizes + '" width="' + W + '" height="' + m[m.length - 1] + '"';
+};
 /* <source> co recorte 4:3 para a cabeceira no móbil (≤860 px), ou nada. */
 window.imgSrc43 = function (dir, file) {
   var k = String(file).replace(/\.webp$/, ''), m = window.IMGW43 && window.IMGW43[k];
