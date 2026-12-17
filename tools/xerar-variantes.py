@@ -142,6 +142,19 @@ if f.exists():
                 made += 1
         print(f'portada: hero-m.webp {cw}×{h} e hero-m-720.webp (lembra o ancho {cw}w en index.html)')
 
+# --------------------------------------------- proporción das cabeceiras apaisadas
+# A caixa da cabeceira é 4/4,4 (escritorio) ou 4/3 (móbil) con object-fit: cover. Se a foto
+# é máis apaisada ca a caixa, vese só unha parte do ancho e o sizes ten que pedir máis
+# píxeles (imgHeroSizes) para que non quede borrosa.
+ratios = {}
+for stem in heroes:
+    f = img / f'{stem}.webp'
+    if f.exists():
+        with Image.open(f) as im:
+            r = im.size[0] / im.size[1]
+        if r > 4 / 4.4 * 1.02:
+            ratios[stem] = round(r, 3)
+
 js = ('/* Xerado por tools/xerar-variantes.py: non editar a man. */\n'
       '/* NOME: [ancho do orixinal, anchos das copias NOME-400/640/720/800.webp] */\n'
       'window.IMGW = ' + json.dumps(manifest, separators=(',', ':')) + ';\n'
@@ -164,6 +177,16 @@ js = ('/* Xerado por tools/xerar-variantes.py: non editar a man. */\n'
       "  var ws = m.slice(0, -1), W = ws[ws.length - 1];\n"
       "  var s = ws.map(function (w, i) { return dir + k + (i === ws.length - 1 ? '-c' : '-c-' + w) + '.webp ' + w + 'w'; });\n"
       "  return ' src=\"' + dir + k + '-c.webp\" srcset=\"' + s.join(', ') + '\" sizes=\"' + sizes + '\" width=\"' + W + '\" height=\"' + m[m.length - 1] + '\"';\n"
+      '};\n'
+      '/* NOME: ancho/alto das fotos de cabeceira máis apaisadas ca a súa caixa */\n'
+      'window.IMGR = ' + json.dumps(ratios, separators=(',', ':')) + ';\n'
+      '/* sizes da cabeceira (.r-hero__img): 88vw no móbil (ver CARD_SIZES en espazos.js), 38vw/524px\n'
+      '   no escritorio, multiplicado polo que recorta object-fit: cover se a foto é máis apaisada. */\n'
+      'window.imgHeroSizes = function (file) {\n'
+      "  var r = (window.IMGR || {})[String(file).replace(/\\.webp$/, '')] || 0;\n"
+      '  var m = Math.max(1, r / (4 / 3)), d = Math.max(1, r / (4 / 4.4));\n'
+      "  var f = function (k, v) { return k > 1.01 ? 'calc(' + v + ' * ' + k.toFixed(2) + ')' : v; };\n"
+      "  return '(max-width: 860px) ' + f(m, '88vw') + ', (max-width: 1380px) ' + f(d, '38vw') + ', ' + Math.round(524 * d) + 'px';\n"
       '};\n'
       '/* <source> co recorte 4:3 para a cabeceira no móbil (≤860 px), ou nada. */\n'
       'window.imgSrc43 = function (dir, file) {\n'

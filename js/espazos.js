@@ -718,9 +718,11 @@
 
   /* srcset coa copia lixeira de 640 px (js/imgw.js, tools/xerar-variantes.py) */
   var SS = function (d, f, s) { return window.imgSet ? window.imgSet(d, f, s) : ''; };
+  /* sizes da cabeceira, tendo en conta o recorte das fotos apaisadas (js/imgw.js) */
+  var HERO_SIZES = function (f) { return window.imgHeroSizes ? window.imgHeroSizes(f) : '(max-width: 860px) 88vw, (max-width: 1380px) 38vw, 524px'; };
   var S43 = function (d, f) { return window.imgSrc43 ? window.imgSrc43(d, f) : ''; };
   function hero(p) {
-    var img = p.img ? '<figure class="r-hero__img"><picture>' + S43(AR + '../img/', p.img) + '<img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, '(max-width: 860px) 90vw, (max-width: 1380px) 38vw, 524px') + ' alt="" width="900" height="990" fetchpriority="high"></picture></figure>'
+    var img = p.img ? '<figure class="r-hero__img"><picture>' + S43(AR + '../img/', p.img) + '<img src="' + AR + '../img/' + p.img + '"' + SS(AR + '../img/', p.img, HERO_SIZES(p.img)) + ' alt="" width="900" height="990" fetchpriority="high"></picture></figure>'
       : '<figure class="r-hero__img e-ph"><span>' + esc(u(p.ph || 'soon')) + '</span></figure>';
     return '<div class="r-hero__copy">' +
       '<nav class="e-crumb" aria-label="Breadcrumb" data-rise>' + (p.crumb ?

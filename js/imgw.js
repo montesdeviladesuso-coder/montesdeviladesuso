@@ -21,6 +21,16 @@ window.imgCard = function (dir, file, sizes) {
   var s = ws.map(function (w, i) { return dir + k + (i === ws.length - 1 ? '-c' : '-c-' + w) + '.webp ' + w + 'w'; });
   return ' src="' + dir + k + '-c.webp" srcset="' + s.join(', ') + '" sizes="' + sizes + '" width="' + W + '" height="' + m[m.length - 1] + '"';
 };
+/* NOME: ancho/alto das fotos de cabeceira máis apaisadas ca a súa caixa */
+window.IMGR = {"aldea":1.333,"g-uceiras":2.22,"monte-1200":1.333};
+/* sizes da cabeceira (.r-hero__img): 88vw no móbil (ver CARD_SIZES en espazos.js), 38vw/524px
+   no escritorio, multiplicado polo que recorta object-fit: cover se a foto é máis apaisada. */
+window.imgHeroSizes = function (file) {
+  var r = (window.IMGR || {})[String(file).replace(/\.webp$/, '')] || 0;
+  var m = Math.max(1, r / (4 / 3)), d = Math.max(1, r / (4 / 4.4));
+  var f = function (k, v) { return k > 1.01 ? 'calc(' + v + ' * ' + k.toFixed(2) + ')' : v; };
+  return '(max-width: 860px) ' + f(m, '88vw') + ', (max-width: 1380px) ' + f(d, '38vw') + ', ' + Math.round(524 * d) + 'px';
+};
 /* <source> co recorte 4:3 para a cabeceira no móbil (≤860 px), ou nada. */
 window.imgSrc43 = function (dir, file) {
   var k = String(file).replace(/\.webp$/, ''), m = window.IMGW43 && window.IMGW43[k];
