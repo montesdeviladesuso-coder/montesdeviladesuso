@@ -103,7 +103,7 @@ Proba local: `python3 -I tools/irdi.py && python3 -m http.server 8000`.
 ## Substituír as imaxes
 
 - As fotos van en `img/` en formato **WebP** (calidade ~80). As ampliables levan ademais unha versión grande `NOME-xl.webp` para a caixa de ampliación.
-- **Despois de engadir ou substituír unha foto**, executar `python3 tools/xerar-variantes.py`: crea as copias lixeiras `NOME-400.webp`, `NOME-640.webp` e `NOME-800.webp` (só as que aforran polo menos un 25 %; as descartadas quedan anotadas en `img/.variantes-descartadas.json`, que non se sube) e actualiza `js/imgw.js`. Para as fotos de cabeceira verticais crea ademais recortes centrados 4:3 (`NOME-43-480.webp`, `NOME-43-720.webp`, `NOME-43.webp`), que os móbiles usan por medio de `<picture>` porque alí a cabeceira se mostra en 4:3; se o recorte corta algo importante, abondaría con editar ou substituír eses tres ficheiros. Os JS engaden `srcset`/`sizes` con `imgSet()` e o navegador descarga a copia máis pequena que se vexa ben (miniaturas e tarxetas, móbiles, portátiles); en pantallas de alta densidade segue baixando o orixinal. Se non se executa, a web funciona igual pero coa foto orixinal.
+- **Despois de engadir ou substituír unha foto**, executar `python3 tools/xerar-variantes.py`: crea as copias lixeiras `NOME-400.webp`, `NOME-640.webp` e `NOME-800.webp` (só as que aforran polo menos un 25 %; as descartadas quedan anotadas en `img/.variantes-descartadas.json`, que non se sube) e actualiza `js/imgw.js`. Para as fotos de cabeceira verticais crea ademais recortes centrados 4:3 (`NOME-43-480.webp`, `NOME-43-720.webp`, `NOME-43.webp`), que os móbiles usan por medio de `<picture>` porque alí a cabeceira se mostra en 4:3; e para a portada, `hero-m-720.webp` e `hero-m.webp` (recorte 10:9 de `hero.webp`); se o recorte corta algo importante, abondaría con editar ou substituír eses tres ficheiros. Os JS engaden `srcset`/`sizes` con `imgSet()` e o navegador descarga a copia máis pequena que se vexa ben (miniaturas e tarxetas, móbiles, portátiles); en pantallas de alta densidade segue baixando o orixinal. Se non se executa, a web funciona igual pero coa foto orixinal.
 - Na galería da portada, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`).
 - Orde completa de publicación: subir `?v=` → `xerar-variantes.py` → `xerar-espazos.py` → `xerar-rutas.py` → `seo.py` → commit → deploy → `indexnow.py`.
 
@@ -128,7 +128,7 @@ Foco visible propio, «saltar ao contido», pastillas como `tablist` con frechas
 
 ## Créditos
 
-Textos: CMVMC de Viladesuso. Tipografías: Fraunces (Undercase Type), Karla (Jonny Pinhorn), Caveat (Impallari Type) — SIL Open Font License, vía Fontsource.
+Textos: CMVMC de Viladesuso. Tipografías: Fraunces (Undercase Type), Karla (Jonny Pinhorn), Caveat (Impallari Type) — SIL Open Font License, vía Fontsource. Fraunces vai recortada (`fraunces-latin-lite-*`: peso 300–600, cursiva 300–400, SOFT 0–60) cos pesos que usa a web, para que pese menos; se o CSS pide un peso fóra dese rango, vese co máis próximo. Para refacela desde a fonte orixinal: `fontTools.varLib.instancer` con eses límites.
 
 ## Patrimonio natural
 

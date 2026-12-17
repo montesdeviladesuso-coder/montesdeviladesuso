@@ -90,6 +90,25 @@ for stem in heroes:
             ws.append(W)
         crops[stem] = ws                          # o último é o ancho do recorte completo (NOME-43.webp)
 
+# --------------------------------------------- portada: recorte 10:9 para o móbil en vertical
+# Na portada a foto (hero.webp, 3:2) vese no móbil nunha caixa 4 / 3,6 (object-fit: cover,
+# object-position 52 %), así que se descartan uns 400 px de ancho. index.html usa
+# hero-m-720.webp e hero-m.webp nun <picture> só para (max-width: 860px) en vertical.
+f = img / 'hero.webp'
+if f.exists():
+    with Image.open(f) as im:
+        w, h = im.size
+        cw = min(w, round(h * 10 / 9))
+        left = round((w - cw) * .52)
+        c = None
+        for W in (720, cw):
+            out = img / ('hero-m.webp' if W == cw else f'hero-m-{W}.webp')
+            if not out.exists() or out.stat().st_mtime < f.stat().st_mtime:
+                c = c or im.convert('RGB').crop((left, 0, left + cw, h))
+                (c if W == cw else c.resize((W, round(h * W / cw)), Image.LANCZOS)).save(out, 'WEBP', quality=70, method=6)
+                made += 1
+        print(f'portada: hero-m.webp {cw}×{h} e hero-m-720.webp (lembra o ancho {cw}w en index.html)')
+
 js = ('/* Xerado por tools/xerar-variantes.py: non editar a man. */\n'
       '/* NOME: [ancho do orixinal, anchos das copias NOME-400/640/800.webp] */\n'
       'window.IMGW = ' + json.dumps(manifest, separators=(',', ':')) + ';\n'

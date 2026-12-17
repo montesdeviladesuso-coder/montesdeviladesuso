@@ -33,11 +33,10 @@
 <!--/seo-->
 <link rel="icon" href="../img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
-<link rel="preload" href="../fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="../fonts/fraunces-latin-lite-normal.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="../fonts/karla-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" as="image" href="../img/logo-320.webp">
-<link rel="preload" as="image" href="../img/hero.webp" imagesrcset="../img/hero-960.webp 960w, ../img/hero.webp 1600w" imagesizes="(max-width: 900px) 100vw, 50vw">
-<link rel="stylesheet" href="../css/styles.css?v=20261217l">
+<link rel="stylesheet" href="../css/styles.css?v=20261217m">
 <!-- Marca de "JS activo" + decisión da intro antes do primeiro pintado (evita parpadeo) -->
 <script>
   (function () {
@@ -159,7 +158,7 @@
 
     <div class="hero__media">
       <figure class="hero__img" data-speed=".92">
-        <img src="../img/hero.webp" srcset="../img/hero-960.webp 960w, ../img/hero.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="Caballos garranos pastando entre pinos con la luz de la tarde en el monte de Viladesuso" width="1600" height="1060" fetchpriority="high" data-i18n-alt="hero.alt">
+        <picture><source media="(max-width: 860px) and (max-aspect-ratio: 9/10)" srcset="../img/hero-m-720.webp 720w, ../img/hero-m.webp 1178w" sizes="90vw"><img src="../img/hero.webp" srcset="../img/hero-960.webp 960w, ../img/hero.webp 1600w" sizes="(max-width: 860px) 100vw, 50vw" alt="Caballos garranos pastando entre pinos con la luz de la tarde en el monte de Viladesuso" width="1600" height="1060" fetchpriority="high" data-i18n-alt="hero.alt"></picture>
       </figure>
 
       <ul class="tags" data-speed="1.06" aria-label="Datos del monte" data-i18n-aria="hero.tagsAria">
@@ -597,12 +596,12 @@
 
 <svg class="grain" aria-hidden="true"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"></feTurbulence></filter><rect width="100%" height="100%" filter="url(#grainF)"></rect></svg>
 
-<script src="../js/config.js?v=20261217l"></script>
-<script src="../js/imgw.js?v=20261217l"></script>
-<script src="../js/data.js?v=20261217l"></script>
-<script src="../js/tracks.js?v=20261217l"></script>
-<script src="../js/i18n.js?v=20261217l"></script>
-<script src="../js/main.js?v=20261217l"></script>
+<script src="../js/config.js?v=20261217m"></script>
+<script src="../js/imgw.js?v=20261217m"></script>
+<script src="../js/data.js?v=20261217m"></script>
+<script src="../js/tracks.js?v=20261217m"></script>
+<script src="../js/i18n.js?v=20261217m"></script>
+<script src="../js/main.js?v=20261217m"></script>
 
 
 </body></html>

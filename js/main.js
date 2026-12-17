@@ -81,7 +81,8 @@
   }
 
   /* ---------- 2. Intro "a néboa que se abre" ---------- */
-  function ready() { root.classList.add('ready'); }
+  var windGo = function () {};
+  function ready() { root.classList.add('ready'); windGo(); }
   function startIntro() {
     var intro = $('#intro');
     if (!root.classList.contains('intro-on') || !on('intro')) { root.classList.remove('intro-on'); requestAnimationFrame(ready); return; }
@@ -203,11 +204,15 @@
     var hero = $('.hero');
     hero.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     hero.addEventListener('pointerleave', function () { mouse.x = mouse.y = -9999; });
-    new IntersectionObserver(function (en) {
-      var vis = en[0].isIntersecting;
-      if (vis && !run) { run = true; raf = requestAnimationFrame(tick); }
-      else if (!vis && run) { run = false; cancelAnimationFrame(raf); }
-    }).observe(hero);
+    /* Só se anima co hero á vista e xa sen a intro por riba (antes non se ve e
+       rouba tempo ao primeiro pintado nos móbiles) */
+    var vis = false;
+    windGo = function () {
+      var want = vis && root.classList.contains('ready');
+      if (want && !run) { run = true; raf = requestAnimationFrame(tick); }
+      else if (!want && run) { run = false; cancelAnimationFrame(raf); }
+    };
+    new IntersectionObserver(function (en) { vis = en[0].isIntersecting; windGo(); }).observe(hero);
   }
 
   /* ---------- 6. Que facemos: filtro con pastilla ---------- */
