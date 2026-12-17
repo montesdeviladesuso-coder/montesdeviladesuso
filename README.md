@@ -174,3 +174,14 @@ Fai, sen inventar datos (todo sae do propio sitio):
 - **`sitemap.xml`**, **`robots.txt`** (permite todos os rastreadores) e **`llms.txt`** (resumo do sitio para asistentes de IA).
 
 Non editar a man o que vai entre `<!--seo-->…<!--/seo-->` nin `<!--pre-->…<!--/pre-->`: sobrescríbese.
+
+### IndexNow
+
+Despois de cada despregue, avisar a Bing e demais buscadores das páxinas cambiadas:
+
+```
+python3 tools/indexnow.py          # URL do sitemap con lastmod de hoxe
+python3 tools/indexnow.py --all    # todas
+```
+
+A clave é o ficheiro `<clave>.txt` da raíz (non borralo nin cambialo).
