@@ -382,7 +382,8 @@
         [T('Inventario', 'Inventario', 'Record no.'), 'GA36036008']
       ],
       body: [
-        { h: T('Dous recintos sobre a rocha', 'Dos recintos sobre la roca', 'Two enclosures on the rock'),
+        { f: [['pc-castro-plano', 916, 830, T('Estruturas visibles: recinto principal (verde), murallas (vermello), terrazas (azul), foxos (gris) e posible acceso orixinal (liña de puntos)', 'Estructuras visibles: recinto principal (verde), murallas (rojo), terrazas (azul), fosos (gris) y posible acceso original (línea de puntos)', 'Visible features: main enclosure (green), walls (red), terraces (blue), ditches (grey) and possible original entrance (dotted line)')], ['pc-castro-muralla', 916, 611, T('Restos da muralla do recinto principal no seu tramo norte', 'Restos de la muralla del recinto principal en su tramo norte', 'Remains of the main enclosure wall on its north side')]],
+          h: T('Dous recintos sobre a rocha', 'Dos recintos sobre la roca', 'Two enclosures on the rock'),
           p: [T('O castro aproveita dous afloramentos rochosos. Apoiado no máis alto está o recinto principal, con forma de ril, defendido ao oeste e ao norte por unha muralla de pedra seca que por dentro chega en algún punto aos 3 metros de altura. Ao leste basta a forte pendente da ladeira.',
                 'El castro aprovecha dos afloramientos rocosos. Apoyado en el más alto está el recinto principal, con forma de riñón, defendido al oeste y al norte por una muralla de piedra seca que por dentro llega en algún punto a los 3 metros de altura. Al este basta la fuerte pendiente de la ladera.',
                 'The hillfort makes use of two rock outcrops. Against the higher one sits the kidney-shaped main enclosure, defended to the west and north by a dry-stone wall that reaches 3 metres high on the inside at one point. To the east, the steep slope is defence enough.'),
@@ -392,14 +393,16 @@
               T('A estrada local do lado norte cortou o perímetro exterior das murallas e o extremo do foxo. Hoxe o recinto principal é pasto do gando en semiliberdade, que o mantén limpo.',
                 'La carretera local del lado norte cortó el perímetro exterior de las murallas y el extremo del foso. Hoy el recinto principal es pasto del ganado en semilibertad, que lo mantiene limpio.',
                 'The local road on the north side cut through the outer edge of the walls and the end of the ditch. Today the main enclosure is grazed by free-roaming livestock, which keep it clear.')] },
-        { h: T('Unha atalaia sobre a costa', 'Una atalaya sobre la costa', 'A lookout over the coast'),
+        { f: [['pc-castro-visibilidade', 909, 960, T('O que se ve dende o Cano dos Mouros (en vermello, o que queda fóra da vista)', 'Lo que se ve desde el Cano dos Mouros (en rojo, lo que queda fuera de la vista)', 'What can be seen from Cano dos Mouros (red areas are out of sight)')], ['pc-castro-val', 916, 611, T('O val de Viladesuso dende o castro', 'El valle de Viladesuso desde el castro', 'The Viladesuso valley from the hillfort')]],
+          h: T('Unha atalaia sobre a costa', 'Una atalaya sobre la costa', 'A lookout over the coast'),
           p: [T('A costa de Oia foi na Antigüidade a principal vía de chegada a Galicia por mar dende o sur, e controlar os seus poucos portos era clave. Entre o Cano dos Mouros e os outros dous castros de altura da serra da Groba, Cabeciña e Chavella, vixíanse os 15 km de costa de Oia e os vales que soben cara ao interior.',
                 'La costa de Oia fue en la Antigüedad la principal vía de llegada a Galicia por mar desde el sur, y controlar sus pocos puertos era clave. Entre el Cano dos Mouros y los otros dos castros de altura de la sierra de A Groba, Cabeciña y Chavella, se vigilaban los 15 km de costa de Oia y los valles que suben hacia el interior.',
                 'In ancient times the Oia coast was the main sea route into Galicia from the south, and controlling its few harbours was vital. Together with the other two hilltop forts of the Serra da Groba, Cabeciña and Chavella, Cano dos Mouros kept watch over Oia’s 15 km of coastline and the valleys leading inland.'),
               T('O Cano dos Mouros pecha ese sistema: domina o val de Viladesuso e o curso medio e alto do río Mougás, e ten o porto de Senín a 1 km. Dende alí o horizonte do océano vese ata 66 km.',
                 'El Cano dos Mouros cierra ese sistema: domina el valle de Viladesuso y el curso medio y alto del río Mougás, y tiene el puerto de Senín a 1 km. Desde allí el horizonte del océano se ve hasta 66 km.',
                 'Cano dos Mouros completes that network: it overlooks the Viladesuso valley and the middle and upper Mougás river, with Porto Senín just 1 km away. From there the ocean horizon is visible up to 66 km out.')] },
-        { h: T('A campaña de 2023', 'La campaña de 2023', 'The 2023 fieldwork'),
+        { f: [['pc-castro-ortofoto', 587, 960, T('Foto aérea de detalle tomada co dron', 'Foto aérea de detalle tomada con el dron', 'Detailed aerial photo taken by drone')], ['pc-castro-foxo-lidar', 914, 960, T('O LiDAR: as frechas sinalan o posible foxo que prolonga o do castro', 'El LiDAR: las flechas señalan el posible foso que prolonga el del castro', 'The LiDAR model: arrows mark the possible ditch extending the hillfort’s own')]],
+          h: T('A campaña de 2023', 'La campaña de 2023', 'The 2023 fieldwork'),
           p: [T('A única intervención anterior fora unha limpeza de vexetación baixo control arqueolóxico en 2015. En setembro e outubro de 2023, e en febreiro de 2024, unha equipa dirixida por Carlos Otero Vilariño, con César Parcero Oubiña, traballou no castro grazas a un convenio entre a Deputación de Pontevedra e o CSIC.',
                 'La única intervención anterior había sido una limpieza de vegetación bajo control arqueológico en 2015. En septiembre y octubre de 2023, y en febrero de 2024, un equipo dirigido por Carlos Otero Vilariño, con César Parcero Oubiña, trabajó en el castro gracias a un convenio entre la Diputación de Pontevedra y el CSIC.',
                 'The only earlier work had been vegetation clearance under archaeological supervision in 2015. In September and October 2023, and February 2024, a team led by Carlos Otero Vilariño, with César Parcero Oubiña, worked on the site under an agreement between Pontevedra Provincial Council and the CSIC.'),
@@ -409,21 +412,24 @@
               T('O LiDAR revelou ademais un posible foxo descoñecido de ata 3 metros de ancho, que prolonga o xa coñecido uns 250 metros cara ao noroeste, ladeira arriba, polo lado máis vulnerable do castro.',
                 'El LiDAR reveló además un posible foso desconocido de hasta 3 metros de ancho, que prolonga el ya conocido unos 250 metros hacia el noroeste, ladera arriba, por el lado más vulnerable del castro.',
                 'The LiDAR also revealed a possible, previously unknown ditch up to 3 metres wide, extending the known one some 250 metres to the north-west, uphill, along the hillfort’s most vulnerable side.')] },
-        { h: T('Dezaseis cabanas baixo a herba', 'Dieciséis cabañas bajo la hierba', 'Sixteen huts beneath the grass'),
+        { f: [['pc-castro-xeofisica', 750, 620, T('Interpretación da xeofísica: muros das cabanas (vermello), áreas de actividade (azul) e contaminación moderna (amarelo)', 'Interpretación de la geofísica: muros de las cabañas (rojo), áreas de actividad (azul) y contaminación moderna (amarillo)', 'Geophysics interpreted: hut walls (red), activity areas (blue) and modern interference (yellow)')], ['pc-castro-sondaxe-xeofisica', 960, 480, T('A sondaxe sobre a xeofísica: os muros aparecen onde se agardaban', 'El sondeo sobre la geofísica: los muros aparecen donde se esperaban', 'The test pit over the geophysics: the walls appear exactly where expected')]],
+          h: T('Dezaseis cabanas baixo a herba', 'Dieciséis cabañas bajo la hierba', 'Sixteen huts beneath the grass'),
           p: [T('A xeofísica deu un resultado pouco común: o equipo cre que pode ser a máis detallada obtida ata agora nun castro do noroeste peninsular. Sen escavar, debuxou a planta de polo menos 16 cabanas circulares e ovais de entre 3,25 e 5 metros de diámetro, moi xuntas pero sen superpoñerse, e varias áreas de actividade dentro e arredor delas.',
                 'La geofísica dio un resultado poco común: el equipo cree que puede ser la más detallada obtenida hasta ahora en un castro del noroeste peninsular. Sin excavar, dibujó la planta de al menos 16 cabañas circulares y ovaladas de entre 3,25 y 5 metros de diámetro, muy juntas pero sin superponerse, y varias áreas de actividad dentro y alrededor de ellas.',
                 'The geophysical survey gave unusual results: the team thinks it may be the most detailed yet obtained at an Iron Age hillfort in north-west Iberia. Without digging, it revealed the outlines of at least 16 round and oval huts between 3.25 and 5 metres across, tightly packed but never overlapping, plus several activity areas inside and around them.'),
               T('A sondaxe confirmouno: apareceron os muros de dúas cabanas veciñas, de dobre fiada de bloques de granito asentados sobre alicerces, a menos de 15 centímetros unha da outra. O muro dunha delas fora reparado de xeito tosco.',
                 'El sondeo lo confirmó: aparecieron los muros de dos cabañas vecinas, de doble hilada de bloques de granito asentados sobre cimientos, a menos de 15 centímetros una de otra. El muro de una de ellas había sido reparado de forma tosca.',
                 'The test pit confirmed it, uncovering the walls of two neighbouring huts, built of double rows of granite blocks on footings, less than 15 centimetres apart. One of the walls had been crudely repaired.')] },
-        { h: T('Unha casa varrida e unha machadiña', 'Una casa barrida y un hacha', 'A swept house and a stone axe'),
+        { f: [['pc-castro-machadinha-insitu', 960, 639, T('A machadiña tal e como apareceu, deitada no chan contra o muro', 'El hacha tal y como apareció, tumbada en el suelo contra el muro', 'The stone axe as it was found, lying on the floor against the wall')], ['pc-castro-machadinha', 642, 477, T('Machadiña de granito CDM23/B001', 'Hacha de granito CDM23/B001', 'Granite axe CDM23/B001')]],
+          h: T('Unha casa varrida e unha machadiña', 'Una casa barrida y un hacha', 'A swept house and a stone axe'),
           p: [T('No interior das dúas cabanas apenas apareceron 17 obxectos: pequenos fragmentos de cerámica sen decorar, de tradición local, e unha machadiña de granito con marcas de uso. Estaba deitada sobre o chan e apoiada na cara interna do muro, coma se alguén a deixase alí con coidado.',
                 'En el interior de las dos cabañas apenas aparecieron 17 objetos: pequeños fragmentos de cerámica sin decorar, de tradición local, y un hacha de granito con marcas de uso. Estaba tumbada sobre el suelo y apoyada en la cara interna del muro, como si alguien la hubiera dejado allí con cuidado.',
                 'Inside the two huts only 17 objects turned up: small plain sherds of local pottery and a small granite axe showing signs of use. It lay flat on the floor against the inside of the wall, as if someone had placed it there with care.'),
               T('Tan poucos restos fan pensar que o poboado se limpou a conciencia antes de abandonalo, por razóns prácticas ou rituais. A cultura material é modesta e doméstica, e a semellanza das cabanas suxire unha comunidade que valoraba a igualdade e a tradición.',
                 'Tan pocos restos hacen pensar que el poblado se limpió a conciencia antes de abandonarlo, por razones prácticas o rituales. La cultura material es modesta y doméstica, y la semejanza de las cabañas sugiere una comunidad que valoraba la igualdad y la tradición.',
                 'So few finds suggest the village was carefully cleared before it was abandoned, for practical or ritual reasons. The material culture is modest and domestic, and the similarity of the huts suggests a community that valued equality and tradition.')] },
-        { h: T('Cando se habitou', 'Cuándo se habitó', 'When it was lived in'),
+        { f: [['pc-castro-sondaxe', 960, 640, T('A sondaxe escavada, cos muros das dúas cabanas', 'El sondeo excavado, con los muros de las dos cabañas', 'The excavated test pit, with the walls of both huts')], ['pc-castro-reparacion', 960, 466, T('Modelo 3D do muro da cabana do oeste, que foi reparado de xeito tosco', 'Modelo 3D del muro de la cabaña del oeste, que fue reparado de forma tosca', '3D model of the western hut wall, which had been crudely repaired')]],
+          h: T('Cando se habitou', 'Cuándo se habitó', 'When it was lived in'),
           p: [T('Un carbón da cabana do leste datou o seu uso, cunha probabilidade do 76 %, entre finais do século VIII e mediados do VI a. C., na primeira Idade do Ferro (Ferro I). Todo indica unha única ocupación, non moi longa.',
                 'Un carbón de la cabaña del este dató su uso, con una probabilidad del 76 %, entre finales del siglo VIII y mediados del VI a. C., en la primera Edad del Hierro (Hierro I). Todo indica una única ocupación, no muy larga.',
                 'Charcoal from the eastern hut dated its use, with 76% probability, to between the late 8th and mid-6th centuries BC, in the Early Iron Age (Iron Age I). Everything points to a single, fairly short period of occupation.'),
@@ -433,9 +439,9 @@
               T('Queda descartado que fose unha fortificación tardía, posterior á época castrexa, e non hai rastro de uso medieval. Falta saber se a terraza do suroeste tamén estivo habitada: o seguinte paso é estender alí a limpeza e a xeofísica.',
                 'Queda descartado que fuera una fortificación tardía, posterior a la época castreña, y no hay rastro de uso medieval. Falta saber si la terraza del suroeste también estuvo habitada: el siguiente paso es extender allí la limpieza y la geofísica.',
                 'The idea that it was a later, post-Iron Age fortification has been ruled out, and there is no trace of medieval use. It remains to be seen whether the south-west terrace was also inhabited; the next step is to clear it and extend the geophysical survey there.'),
-              T('Fonte: informe valorativo e memoria técnica das intervencións arqueolóxicas en Cano dos Mouros (Carlos Otero Vilariño, convenio Incipit-CSIC e Deputación de Pontevedra, 2024).',
-                'Fuente: informe valorativo y memoria técnica de las intervenciones arqueológicas en Cano dos Mouros (Carlos Otero Vilariño, convenio Incipit-CSIC y Diputación de Pontevedra, 2024).',
-                'Source: assessment report and technical report on the archaeological work at Cano dos Mouros (Carlos Otero Vilariño, Incipit-CSIC and Pontevedra Provincial Council agreement, 2024). Both in Galician.')] },
+              T('Fonte: informe valorativo e memoria técnica das intervencións arqueolóxicas en Cano dos Mouros (Carlos Otero Vilariño, convenio Incipit-CSIC e Deputación de Pontevedra, 2024), de onde proceden tamén as imaxes.',
+                'Fuente: informe valorativo y memoria técnica de las intervenciones arqueológicas en Cano dos Mouros (Carlos Otero Vilariño, convenio Incipit-CSIC y Diputación de Pontevedra, 2024), de donde proceden también las imágenes.',
+                'Source: assessment report and technical report on the archaeological work at Cano dos Mouros (Carlos Otero Vilariño, Incipit-CSIC and Pontevedra Provincial Council agreement, 2024), which are also the source of the images. Both in Galician.')] },
         { h: T('A lenda do Rei Sol', 'La leyenda del Rey Sol', 'The legend of the Sun King'),
           p: [T('Un rei mouro —antigos seres mitolóxicos e grandes construtores de castros, dolmens e outras grandes formacións de pedra— tiña en Viladesuso o seu reino, o seu fogar e o seu tesouro. Tamén edificou unha gran cadeira de granito na que sentar a ver o solpor, e ía alí cada noite despedir a luz do día. Por iso a veciñanza chamoulle o Rei Sol.',
                 'Un rey mouro —antiguos seres mitológicos y grandes constructores de castros, dólmenes y otras grandes formaciones de piedra— tenía en Viladesuso su reino, su hogar y su tesoro. También edificó una gran silla granítica en la que sentarse a ver la puesta de sol, e iba allí cada noche para despedir la luz del día. Por eso, los vecinos lo llamaron el Rey Sol.',
@@ -833,6 +839,14 @@
       '</div></section>';
   }
 
+  /* figuras dentro dun bloque de texto (ampliables, grupo 'bd' da caixa de ampliación) */
+  function bfigHtml(f) {
+    return '<div class="e-bfig">' + f.map(function (x) {
+      var k = page.bdLb.length, cap = L(x[3]); page.bdLb.push([x[0], x[1], x[2], cap]);
+      return '<figure><a href="' + AR + '../img/' + x[0] + '-xl.webp" data-lb="' + k + '" data-lbs="bd" aria-label="' + esc(u('enlarge') + ': ' + cap) + '">' +
+        '<img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', '(max-width: 860px) 44vw, 260px') + ' alt="' + esc(cap) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(cap) + '</figcaption></figure>';
+    }).join('') + '</div>';
+  }
   function galHtml(g) {
     return '<section class="section e-sec-gal"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('galT')) + '</h2><div class="e-gal' + (g.length <= 2 ? ' e-gal--row' : g.length === 3 ? (g[0][1] > g[0][2] * 1.2 ? ' e-gal--row e-gal--lead' : ' e-gal--row') : '') + '">' +
       g.map(function (x, i) {
@@ -1007,7 +1021,7 @@
     if (!a || !lb && typeof HTMLDialogElement !== 'function') return;
     e.preventDefault();
     var k = +a.dataset.lb;
-    lbL = a.dataset.lbs === 'ed' ? page.edLb : a.dataset.lbs === 'oi' ? page.oiLb : (page.lbg || page.gal);
+    lbL = a.dataset.lbs === 'bd' ? page.bdLb : a.dataset.lbs === 'ed' ? page.edLb : a.dataset.lbs === 'oi' ? page.oiLb : (page.lbg || page.gal);
     lbOpen(k);
   });
 
@@ -1027,8 +1041,9 @@
       if (page.topo && TK) page.facts = topoFacts();
       if (page.facts) out += factsHtml(page.facts);
       if (page.body) {
+        page.bdLb = [];
         out += '<section class="section"><div class="wrap e-prose">' + page.body.map(function (b, i) {
-          return '<div class="e-block" data-reveal style="--i:' + (i % 2) + '"><h2 class="h3">' + esc(L(b.h)) + '</h2>' + b.p.map(function (t) { return '<p>' + esc(L(t)) + '</p>'; }).join('') + '</div>';
+          return '<div class="e-block" data-reveal style="--i:' + (i % 2) + '"><h2 class="h3">' + esc(L(b.h)) + '</h2>' + b.p.map(function (t) { return '<p>' + esc(L(t)) + '</p>'; }).join('') + (b.f ? bfigHtml(b.f) : '') + '</div>';
         }).join('') + '</div></section>';
       } else if (!page.hab && !page.finds) {
         out += '<section class="section"><div class="wrap e-prose"><p class="e-pending" data-reveal>{{texto_' + page.id.replace(/-/g, '_') + '}} · ' + esc(u('pending')) + '</p></div></section>';
