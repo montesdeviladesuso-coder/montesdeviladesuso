@@ -191,6 +191,7 @@ window.MV_DATA = (function () {
     'A Foz': { k: 'a-foz', alt: T('A costa da Foz: coios, rochas e o mar Atlántico', 'La costa de A Foz: cantos rodados, rocas y el océano Atlántico', 'The coast at A Foz: pebbles, rocks and the Atlantic') },
     'Escaleiras de Serraseca': { k: 'escaleiras-de-serraseca', alt: T('As Escaleiras de Serraseca: chanzos de pedra entre rochas e vexetación', 'Las Escaleiras de Serraseca: peldaños de piedra entre rocas y vegetación', 'The Escaleiras de Serraseca: stone steps between rocks and greenery') },
     'Sartaxes': { k: 'sartaxes', alt: T('A costa de Sartaxes ao solpor: rochas, pozas e o Atlántico', 'La costa de Sartaxes al atardecer: rocas, pozas y el Atlántico', 'The Sartaxes coast at sunset: rocks, tide pools and the Atlantic') },
+    'Costa': { k: 'costa', alt: T('A costa de Viladesuso vista dende o monte: casas, leiras e o mar Atlántico', 'La costa de Viladesuso vista desde el monte: casas, fincas y el océano Atlántico', 'The Viladesuso coast seen from the hill: houses, fields and the Atlantic') },
     'O Cabezo': { k: 'cabezo', alt: T('A área de lecer O Cabezo, co mar ao fondo', 'El área de ocio O Cabezo, con el mar al fondo', 'O Cabezo leisure area, with the sea behind') },
     'Cabalos da Groba': { k: 'burras', alt: T('Cabalos pacendo ceibes no monte', 'Caballos pastando en libertad en el monte', 'Horses grazing freely on the hill') },
     'Sobreiras do Faro': { k: 'sobreiras', alt: T('O bosque das Sobreiras do Faro', 'El bosque de las Sobreiras do Faro', 'The Sobreiras do Faro cork oak wood') },
