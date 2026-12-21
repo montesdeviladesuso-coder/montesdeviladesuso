@@ -68,7 +68,9 @@ Todo o que vai entre `{{chaves}}` é un **marcador**: non se inventou ningunha c
 grep -rn "{{" index.html js/
 ```
 
-Principais: `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{{orde_do_dia}}`, `{{data_xornada}}`, `{{titulo_aviso}}`, PDFs (`{{plan_ordenacion}}`, `{{acta}}`, `{{memoria}}`, `{{formulario_alta}}`, `{{ruta_r1…r4}}`), `{{lat, lon}}` das paraxes, `{{km}}`/`{{dificultade}}` das rutas, descricións de petróglifos, Silla do Rei Sol, Festival do Rei Sol, emprego e certificación, e enlaces legais do footer. Os PDFs e enlaces legais sen URL están comentados (`<!-- PENDENTE … -->`) en index.html para non dar 404: ao ter a URL, descomentar a liña e substituír o marcador.
+Principais: `{{data_asemblea}}`, `{{hora}}`, `{{lugar}}`, `{{orde_do_dia}}`, `{{data_xornada}}`, `{{titulo_aviso}}`, PDFs (`{{plan_ordenacion}}`, `{{acta}}`, `{{memoria}}`, `{{formulario_alta}}`, `{{ruta_r1…r4}}`), `{{lat, lon}}` das paraxes, `{{km}}`/`{{dificultade}}` das rutas, descricións de petróglifos, Silla do Rei Sol, Festival do Rei Sol, emprego e certificación, e o NIF no aviso legal. Os PDFs sen ficheiro están comentados (`<!-- PENDENTE … -->`) en index.html para non dar 404: ao telo, descomentar a liña e substituír o marcador.
+
+**Páxina legal** (`/legal`, `/es/legal`, `/en/legal`): aviso legal, privacidade, cookies e accesibilidade. O texto está en `tools/xerar-legal.py` (executar despois de cambiar o `?v=`, antes de seo.py; seo.py sáltaa: noindex, fóra do sitemap). Pendente: o NIF da comunidade (`NIF = None` no script).
 
 ### Datos a revisar pola comunidade
 
@@ -105,7 +107,7 @@ Proba local: `python3 -I tools/irdi.py && python3 -m http.server 8000`.
 - As fotos van en `img/` en formato **WebP** (calidade ~80). As ampliables levan ademais unha versión grande `NOME-xl.webp` para a caixa de ampliación.
 - **Despois de engadir ou substituír unha foto**, executar `python3 tools/xerar-variantes.py`: crea as copias lixeiras `NOME-400.webp`, `NOME-640.webp` e `NOME-800.webp` (ou `NOME-720.webp` se a foto mide menos de 920 px) (só as que aforran polo menos un 25 %; as descartadas quedan anotadas en `img/.variantes-descartadas.json`, que non se sube) e actualiza `js/imgw.js`. Para as fotos de cabeceira verticais crea ademais recortes centrados 4:3 (`NOME-43-480.webp`, `NOME-43-720.webp`, `NOME-43.webp`), que os móbiles usan por medio de `<picture>` porque alí a cabeceira se mostra en 4:3; e para a portada, `hero-m-720.webp` e `hero-m.webp` (recorte 10:9 de `hero.webp`); e para as tarxetas de espazos, social e cultura, `NOME-c-480/720.webp` e `NOME-c.webp` (recorte 16:10 na mesma posición que amosa a tarxeta: 40 % en vertical ou o `pos:` da páxina; se se cambia ese `pos:`, borrar os `NOME-c*.webp` e volver executar); se o recorte corta algo importante, abondaría con editar ou substituír eses tres ficheiros. Os JS engaden `srcset`/`sizes` con `imgSet()` e o navegador descarga a copia máis pequena que se vexa ben (miniaturas e tarxetas, móbiles, portátiles); en pantallas de alta densidade segue baixando o orixinal. Se non se executa, a web funciona igual pero coa foto orixinal.
 - Na galería da portada, cambiar o campo `img` de cada elemento en `js/data.js` (`gallery[]`).
-- Orde completa de publicación: subir `?v=` → `fontes.py` (se cambiaron textos) → `xerar-variantes.py` → `xerar-espazos.py` → `xerar-rutas.py` → `seo.py` → commit → deploy → `indexnow.py`.
+- Orde completa de publicación: subir `?v=` → `fontes.py` (se cambiaron textos) → `xerar-variantes.py` → `xerar-espazos.py` → `xerar-rutas.py` → `xerar-legal.py` → `seo.py` → commit → deploy → `indexnow.py`.
 
 ## Idiomas (GL / ES / EN)
 

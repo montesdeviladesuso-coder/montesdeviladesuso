@@ -855,3 +855,19 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
   .alta__b .btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .alta[open] { animation: none; } }
+
+/* ---------- Páxina legal (tools/xerar-legal.py) ---------- */
+.lang a { display: inline-block; padding: .3em .7em; border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .05em; text-decoration: none; color: inherit; }
+.lang a[aria-current="true"] { background: var(--green-soft); }
+.lg { padding-bottom: 70px; }
+.lg h1 { margin: 0 0 .3em; }
+.lg-upd { color: var(--ink-soft); font-size: .9rem; margin: 0 0 24px; }
+.lg-toc ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-weight: 600; }
+.lg-sec { padding-top: 34px; scroll-margin-top: calc(var(--nav-h) + 12px); }
+.lg-sec h2 { margin: 0 0 .5em; }
+.lg-sec h3 { font-size: 1.05rem; margin: 1.4em 0 .4em; }
+.lg-sec p, .lg-sec li { max-width: 68ch; }
+.lg-sec ul { padding-left: 1.2em; }
+.lg-sec ul.lg-dl { list-style: none; padding: 0; }
+.lg-sec li + li { margin-top: .35em; }
+.legal-page .footer { padding: 40px 0 30px; }

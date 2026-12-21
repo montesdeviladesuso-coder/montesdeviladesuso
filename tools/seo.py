@@ -171,8 +171,8 @@ def lang_hrefs(s, glrel, lang):
 gl_pages = []
 for f in sorted(base.glob('*.html')) + sorted(base.glob('*/*.html')):
     rel = f.relative_to(base).as_posix()
-    if rel.startswith(('tools/', 'es/', 'en/')) or rel == '404.html' or re.match(r'google[0-9a-f]+\.html$', rel):
-        continue  # 404, copias xeradas e ficheiro de verificación de Google Search Console (non son páxinas)
+    if rel.startswith(('tools/', 'es/', 'en/')) or rel in ('404.html', 'legal.html') or re.match(r'google[0-9a-f]+\.html$', rel):
+        continue  # 404, legal (tools/xerar-legal.py), copias xeradas e ficheiro de verificación de Google Search Console (non son páxinas)
     s = f.read_text(encoding='utf-8')
     kind = 'index' if rel == 'index.html' else ('ruta' if 'data-route=' in s else 'espazo')
     gl_pages.append({'glrel': rel, 'kind': kind})
