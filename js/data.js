@@ -165,5 +165,14 @@ window.MV_DATA = (function () {
 
   var aldea = ['Eirado', 'Igrexa', 'Fonte do Xardín', 'Costa', 'Panorámicas', 'Barrio de Serraseca', 'Escaleiras de Serraseca', 'O Cabezo', 'Muíño de Salero', 'Cabalos da Groba', 'Danzantes', 'A Foz', 'Sartaxes', 'Tenda do Serrallo', 'Porto dos Barcos', 'O Lugar', 'Sobreiras do Faro', 'Cano dos Mouros', 'Porto Senín', 'Fonte de Colón', 'Finca Moreiras', 'Miradores do canón do Broi'];
 
-  return { timeline: timeline, cuarteis: cuarteis, especies: especies, cats: cats, icons: ICON, works: works, layers: layers, places: places, routes: routes, gallery: gallery, aldea: aldea };
+  /* Chips de «Recunchos da parroquia» con foto (img/ald-<clave>.webp, tools/xerar-aldea.py):
+     ao premelos cámbiase a foto da aldea. Os demais seguen sendo etiquetas. */
+  var aldeaImg = {
+    'Igrexa': { k: 'igrexa', alt: T('A igrexa de San Miguel de Viladesuso, co campanario de pedra', 'La iglesia de San Miguel de Viladesuso, con el campanario de piedra', 'The church of San Miguel de Viladesuso, with its stone bell tower') },
+    'O Cabezo': { k: 'cabezo', alt: T('A área de lecer O Cabezo, co mar ao fondo', 'El área de ocio O Cabezo, con el mar al fondo', 'O Cabezo leisure area, with the sea behind') },
+    'Cabalos da Groba': { k: 'burras', alt: T('Cabalos pacendo ceibes no monte', 'Caballos pastando en libertad en el monte', 'Horses grazing freely on the hill') },
+    'Sobreiras do Faro': { k: 'sobreiras', alt: T('O bosque das Sobreiras do Faro', 'El bosque de las Sobreiras do Faro', 'The Sobreiras do Faro cork oak wood') },
+    'Cano dos Mouros': { k: 'castro', alt: T('Escavación arqueolóxica no castro do Cano dos Mouros', 'Excavación arqueológica en el castro de Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort') }
+  };
+  return { timeline: timeline, cuarteis: cuarteis, especies: especies, cats: cats, icons: ICON, works: works, layers: layers, places: places, routes: routes, gallery: gallery, aldea: aldea, aldeaImg: aldeaImg };
 })();

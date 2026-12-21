@@ -189,3 +189,5 @@ python3 tools/indexnow.py --all    # todas
 ```
 
 A clave é o ficheiro `<clave>.txt` da raíz (non borralo nin cambialo).
+
+**Recunchos da parroquia (fotos dos chips):** os chips con foto cambian a foto da aldea. Para engadir un lugar: gardar o orixinal en `tools/fotos-aldea/`, engadilo a `FOTOS` en `tools/xerar-aldea.py` e a `aldeaImg` en `js/data.js` (co texto alternativo en GL/ES/EN), e executar `python3 tools/xerar-aldea.py && python3 tools/xerar-variantes.py` antes do resto da orde de publicación.

@@ -424,6 +424,17 @@ body:has(.mobile-menu.open) .nav { background: var(--bg-alt); -webkit-backdrop-f
 .chips { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { padding: .4em .9em; border-radius: 999px; background: var(--surface); border: 1px solid rgba(31, 59, 51, .08); font-size: .9rem; transition: background .3s, transform .3s var(--ease); }
 .chips li:hover { background: var(--green-soft); transform: translateY(-2px); }
+.chips li:has(> .chip-b) { padding: 0; border-color: rgba(31, 59, 51, .22); }
+.chip-b { font: inherit; color: inherit; background: none; border: 0; border-radius: 999px; padding: .4em .9em; cursor: pointer; display: inline-flex; align-items: center; gap: .4em; }
+.chip-b::before { content: ""; width: .8em; height: .62em; flex: none; border: 1.5px solid currentColor; border-radius: 2px; opacity: .55; }
+.chip-b[aria-pressed="true"] { background: var(--ink); color: #F5F9F6; }
+.chip-b[aria-pressed="true"]::before { opacity: .9; }
+.chip-b:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.aldea__img { position: relative; }
+.aldea__img img { transition: opacity .35s ease; }
+.aldea__img.is-swap img { opacity: 0; }
+.aldea__cap { position: absolute; left: 14px; bottom: 14px; padding: .35em .8em; border-radius: 999px; background: rgba(20, 38, 33, .72); color: #F5F9F6; font-size: .85rem; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .aldea__img img { transition: none; } }
 .routes { margin-top: clamp(60px, 9vw, 120px); }
 .route-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 1.2rem; }
 .rcard { padding: 22px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; transition: transform .5s var(--ease); }
