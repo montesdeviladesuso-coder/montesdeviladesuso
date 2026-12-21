@@ -23,7 +23,7 @@ FOTOS = {   # clave: (orixinal, fx, fy)
     'cabezo': ('img/g-cabezo-03-xl.webp', 0.5, 0.5),
     'burras': ('img/e-burras-01-xl.webp', 0.5, 0.5),
     'sobreiras': ('img/es-bosque-xl.webp', 0.5, 0.5),
-    'castro': ('img/pc-castro-escavacion-1-xl.webp', 0.5, 0.5),
+    'castro': ('tools/fotos-aldea/cano-dos-mouros.jpg', 0.5, 0.5),
 }
 for k, (src, fx, fy) in FOTOS.items():
     out = base / 'img' / f'ald-{k}.webp'

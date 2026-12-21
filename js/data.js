@@ -174,7 +174,7 @@ window.MV_DATA = (function () {
     'O Cabezo': { k: 'cabezo', alt: T('A área de lecer O Cabezo, co mar ao fondo', 'El área de ocio O Cabezo, con el mar al fondo', 'O Cabezo leisure area, with the sea behind') },
     'Cabalos da Groba': { k: 'burras', alt: T('Cabalos pacendo ceibes no monte', 'Caballos pastando en libertad en el monte', 'Horses grazing freely on the hill') },
     'Sobreiras do Faro': { k: 'sobreiras', alt: T('O bosque das Sobreiras do Faro', 'El bosque de las Sobreiras do Faro', 'The Sobreiras do Faro cork oak wood') },
-    'Cano dos Mouros': { k: 'castro', alt: T('Escavación arqueolóxica no castro do Cano dos Mouros', 'Excavación arqueológica en el castro de Cano dos Mouros', 'Archaeological dig at the Cano dos Mouros hillfort') }
+    'Cano dos Mouros': { k: 'castro', alt: T('Veciñanza reunida no outeiro do castro do Cano dos Mouros', 'Vecinos reunidos en el cerro del castro de Cano dos Mouros', 'Neighbours gathered on the Cano dos Mouros hillfort') }
   };
   return { timeline: timeline, cuarteis: cuarteis, especies: especies, cats: cats, icons: ICON, works: works, layers: layers, places: places, routes: routes, gallery: gallery, aldea: aldea, aldeaImg: aldeaImg };
 })();
