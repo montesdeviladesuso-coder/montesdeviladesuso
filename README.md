@@ -160,7 +160,7 @@ Os KMZ da Comunidade («Coñécenos camiñando») gárdanse en `data/roteiros/<s
 ## Patrimonio cultural (`cultura/`)
 
 - `cultura/index.html`: portada da sección (tarxetas + inventario do monte e da aldea, en `HUB_C.groups` de `js/espazos.js`).
-- Páxinas: Castro do Cano dos Mouros, Mámoa da Cruz do Pau, Pedra do Acordo, Outeiro Lobado (memoria das sondaxes de 2021), Novos achados (fichas do Instituto de Estudos Miñoráns, 2023), Toponimia e Festival do Rei Sol.
+- Páxinas: Castro do Cano dos Mouros, Mámoa da Cruz de Pau, Pedra do Acordo, Outeiro Lobado (memoria das sondaxes de 2021), Novos achados (fichas do Instituto de Estudos Miñoráns, 2023), Toponimia e Festival do Rei Sol.
 - Novos achados: datos en `FINDS` e fotos en `FIMG` (`img/pc-<id>-N.webp`, miniatura 800 px e `-xl` 1800 px; o 4.º valor 1 marca captura de modelo 3D). O mapa reutiliza `js/tracks.js`.
 - Fóra por agora: a Caseta de Cazadores (pendente de debate) e os elementos marcados con «?» no inventario veciñal.
 

@@ -32,12 +32,12 @@ SEC = {  # cartafol → (nome da sección, URL da sección)
     'rutas': ('Rutas', '/#rutas'),
 }
 # Páxina → lugar do mapa (para as coordenadas) cando o lugar non ten ligazón h
-PLACE_OF = {'cultura/castro-cano-dos-mouros': 'cano', 'cultura/mamoa-da-cruz-do-pau': 'mamoa',
+PLACE_OF = {'cultura/castro-cano-dos-mouros': 'cano', 'cultura/mamoa-da-cruz-de-pau': 'mamoa',
             'cultura/pedra-do-acordo': 'acordo', 'espazos/sobreiras-do-faro': 'sobreiras'}
 # Tipo schema.org de cada páxina de contido (por defecto WebPage)
 TYPE = {'espazos/humidal-da-groba': 'TouristAttraction', 'espazos/sobreiras-do-faro': 'TouristAttraction',
         'cultura/castro-cano-dos-mouros': ['TouristAttraction', 'LandmarksOrHistoricalBuildings'],
-        'cultura/mamoa-da-cruz-do-pau': ['TouristAttraction', 'LandmarksOrHistoricalBuildings'],
+        'cultura/mamoa-da-cruz-de-pau': ['TouristAttraction', 'LandmarksOrHistoricalBuildings'],
         'cultura/pedra-do-acordo': ['TouristAttraction', 'LandmarksOrHistoricalBuildings'],
         'cultura/outeiro-lobado': ['TouristAttraction', 'LandmarksOrHistoricalBuildings'],
         'cultura/toponimia-do-monte': 'Map',

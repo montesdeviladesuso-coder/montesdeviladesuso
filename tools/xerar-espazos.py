@@ -22,7 +22,7 @@ SOCIAL = [
 CULTURA = [
     ('index', 'Patrimonio cultural', 'Patrimonio cultural do monte veciñal de Viladesuso (Oia): castros, mámoas, petróglifos, o Outeiro Lobado, novos achados e inventario do patrimonio.'),
     ('castro-cano-dos-mouros', 'Castro do Cano dos Mouros', 'Castro do Cano dos Mouros en Viladesuso (Oia): asentamento castrexo con foxo e muralla, e a lenda do Rei Sol.'),
-    ('mamoa-da-cruz-do-pau', 'Mámoa da Cruz do Pau', 'Mámoa da Cruz do Pau en Viladesuso (Oia): túmulo funerario neolítico e a súa protección na xestión forestal.'),
+    ('mamoa-da-cruz-de-pau', 'Mámoa da Cruz de Pau', 'Mámoa da Cruz de Pau en Viladesuso (Oia): túmulo funerario neolítico e a súa protección na xestión forestal.'),
     ('pedra-do-acordo', 'Pedra do Acordo', 'Pedra do Acordo: lugar de reunión no lindeiro de Baiona e Oia, onde se xuntan Viladesuso, Burgueira e Belesar.'),
     ('outeiro-lobado', 'Outeiro Lobado', 'Outeiro Lobado (Oia): abrigos e muíño rupestre; sondaxes arqueolóxicas de 2021 que confirman un xacemento da Prehistoria Recente.'),
     ('novos-achados', 'Novos achados', 'Novos petróglifos, unha mámoa e un muíño de man documentados en 2023 polo Instituto de Estudos Miñoráns no monte de Viladesuso.'),

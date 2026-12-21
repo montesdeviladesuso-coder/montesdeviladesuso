@@ -330,13 +330,13 @@
                 'La Pedra do Acordo es un lugar situado en el límite de los concellos de Baiona y Oia, en el que se juntan las parroquias de Viladesuso, Burgueira y Belesar, con la de Mougás muy cerca.',
                 'The Pedra do Acordo lies on the boundary between the Baiona and Oia municipalities, where the parishes of Viladesuso, Burgueira and Belesar meet, with Mougás close by.')] },
         { h: T('Arredor da pedra', 'Alrededor de la piedra', 'Around the stone'),
-          p: [T('Ten a uns metros ao leste o monte Foral da Groba e A Cruz de Pao polo sur; polo noroeste, A Chan da Acibiñeira, e polo poñente, Os Campos da Pedra.',
-                'Tiene a unos metros al este el monte Foral da Groba y A Cruz de Pao por el sur; por el noroeste, A Chan da Acibiñeira, y por el poniente, Os Campos da Pedra.',
-                'A few metres to the east lies the Foral da Groba forest, with A Cruz de Pao to the south; to the north-west, A Chan da Acibiñeira, and to the west, Os Campos da Pedra.')] }
+          p: [T('Ten a uns metros ao leste o monte Foral da Groba e A Cruz de Pau polo sur; polo noroeste, A Chan da Acibiñeira, e polo poñente, Os Campos da Pedra.',
+                'Tiene a unos metros al este el monte Foral da Groba y A Cruz de Pau por el sur; por el noroeste, A Chan da Acibiñeira, y por el poniente, Os Campos da Pedra.',
+                'A few metres to the east lies the Foral da Groba forest, with A Cruz de Pau to the south; to the north-west, A Chan da Acibiñeira, and to the west, Os Campos da Pedra.')] }
       ],
       links: [[T('Ruta na Groba', 'Ruta en A Groba', 'A Groba trail'), '../rutas/ruta-na-groba.html'], [T('Toponimia do monte', 'Toponimia del monte', 'Forest place names'), 'toponimia-do-monte.html']] },
-    { id: 'mamoa-da-cruz-do-pau', img: 'r-mamoa.webp',
-      n: T('Mámoa da Cruz do Pau', 'Mámoa da Cruz do Pau', 'Cruz do Pau burial mound'),
+    { id: 'mamoa-da-cruz-de-pau', img: 'r-mamoa.webp',
+      n: T('Mámoa da Cruz de Pau', 'Mámoa da Cruz de Pau', 'Cruz de Pau burial mound'),
       s: T('Túmulo funerario neolítico', 'Túmulo funerario neolítico', 'A Neolithic burial mound'),
       card: T('Túmulo neolítico de 13,90 × 15,60 m, con cinco ortostatos visibles e unha pedra con coviñas.', 'Túmulo neolítico de 13,90 × 15,60 m, con cinco ortostatos visibles y una piedra con cazoletas.', 'Neolithic mound 13.90 × 15.60 m, with five visible orthostats and a cup-marked stone.'),
       i: T('Segundo a documentación do servizo de patrimonio cultural de Pontevedra, trátase dun túmulo funerario que se atopa no alto dun pequeno outeiro, case no inicio da caída.',
@@ -686,10 +686,10 @@
         note: T('Inventario de patrimonio elaborado pola Comunidade de Montes. Os nomes escríbense como figuran nel.', 'Inventario de patrimonio elaborado por la Comunidad de Montes. Los nombres se escriben en gallego tal como figuran en él.', 'Heritage inventory compiled by the Comunidade de Montes. Names are given in Galician as they appear there.'),
         lists: [
           { h: T('Castros', 'Castros', 'Hillforts'), items: ['Curucha', 'Cividá', 'Cano dos Mouros'] },
-          { h: T('Mámoas', 'Mámoas', 'Burial mounds'), items: ['Cruz do Pau', 'Lourido'] },
+          { h: T('Mámoas', 'Mámoas', 'Burial mounds'), items: ['Cruz de Pau', 'Lourido'] },
           { h: T('Petróglifos', 'Petroglifos', 'Rock carvings'), items: ['Cruz do Arieiro', 'Chan da Perdiz', 'Fonte da Lama', 'Campo da Maceira', 'Campo das Abrutias', 'Os Outeiros da Bosta', 'Outeiros da Perdiz', 'Piñeirón', 'A Secreta', 'Cerro das Aradelas', 'Ladeira das Aradelas', 'Fonte de Campo de Bras', 'O Arieiro', 'Regueiro do Arieiro', 'Fonte de Estirpeiro', 'O Capiado 01', 'O Capiado 02', 'Lourido 01', 'Lourido 03'] },
           { h: T('Outros xacementos (non catalogados)', 'Otros yacimientos (no catalogados)', 'Other sites (not catalogued)'), items: ['Refuxio do Outeiro da Chan do Lobado', 'Pedra do Acordo', 'Silla do Rei Sol'] },
-          { h: T('Edificacións destacadas', 'Edificaciones destacadas', 'Notable buildings'), items: ['Refuxio da Fonte do Toxo', 'Caseta das Veigas', 'Caseta do Niño do Corvo', 'Caseta do Corroubel', 'Caseta de Pardapicota', 'Curro de Torroña', 'Caseta da Serriña'] },
+          { h: T('Edificacións destacadas', 'Edificaciones destacadas', 'Notable buildings'), items: ['Refuxio da Fonte do Toxo', 'Caseta das Veigas', 'Caseta do Niño do Corvo', 'Caseta do Corroubelo', 'Caseta de Pardapicota', 'Curro de Torroña', 'Caseta da Serriña'] },
           { h: T('Patrimonio etnográfico', 'Patrimonio etnográfico', 'Ethnographic heritage'), items: [T('Muíños: Villela, Queimado, Sucamiño, Salero, Mavia…', 'Molinos: Villela, Queimado, Sucamiño, Salero, Mavia…', 'Mills: Villela, Queimado, Sucamiño, Salero, Mavia…'), 'As Cortes das Ovellas'] },
           { h: T('Lugares de interese', 'Lugares de interés', 'Places of interest'), items: ['Outeiro de Piñeirón', 'Outeiro do Carballo', 'Outeiro dos Pintos', 'Os Outeiros da Abilleira', 'As Laxes do Corno', 'A Buraca'] }
         ] },

@@ -81,6 +81,38 @@
           }
         ]
       }
+    ],
+    "redirects": [
+      {
+        "source": "/cultura/mamoa-da-cruz-do-pau",
+        "destination": "/cultura/mamoa-da-cruz-de-pau",
+        "type": 301
+      },
+      {
+        "source": "/cultura/mamoa-da-cruz-do-pau.html",
+        "destination": "/cultura/mamoa-da-cruz-de-pau",
+        "type": 301
+      },
+      {
+        "source": "/es/cultura/mamoa-da-cruz-do-pau",
+        "destination": "/es/cultura/mamoa-da-cruz-de-pau",
+        "type": 301
+      },
+      {
+        "source": "/es/cultura/mamoa-da-cruz-do-pau.html",
+        "destination": "/es/cultura/mamoa-da-cruz-de-pau",
+        "type": 301
+      },
+      {
+        "source": "/en/cultura/mamoa-da-cruz-do-pau",
+        "destination": "/en/cultura/mamoa-da-cruz-de-pau",
+        "type": 301
+      },
+      {
+        "source": "/en/cultura/mamoa-da-cruz-do-pau.html",
+        "destination": "/en/cultura/mamoa-da-cruz-de-pau",
+        "type": 301
+      }
     ]
   }
 }

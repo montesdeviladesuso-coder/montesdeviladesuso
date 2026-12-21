@@ -317,7 +317,7 @@
       '<g font-family="Karla, sans-serif" fill="#4A665C" font-size="13">' +
       '<text x="30" y="320" fill="#5F93AE" font-style="italic" font-size="18" font-family="Fraunces, serif">Atlántico</text>' +
       '<text x="250" y="425" fill="#5F93AE" font-style="italic">río Broi</text>' +
-      '<text x="800" y="200" font-weight="700">▲ A Groba</text><text x="860" y="510" font-weight="700">▲ Alto de Corroubel</text>' +
+      '<text x="800" y="200" font-weight="700">▲ A Groba</text><text x="860" y="510" font-weight="700">▲ Alto de Corroubelo</text>' +
       '<text x="210" y="40">Baiona ↑</text><text x="200" y="625">A Guarda ↓</text></g>';
     var routes = D.routes.map(function (r) {
       var pts = r.via.map(function (id) { return placeById[id]; });

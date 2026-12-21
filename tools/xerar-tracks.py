@@ -52,6 +52,7 @@ def placemarks(x):
     out = []
     for pm in re.findall(r'<Placemark.*?</Placemark>', x, re.S):
         n = re.search(r'<name>(.*?)</name>', pm, re.S).group(1).strip()
+        n = re.sub(r'Cruz d[oe] Pa[uo]', 'Cruz de Pau', n)   # topónimo correcto (a comunidade): «Cruz de Pau»
         d = re.search(r'<description>(.*?)</description>', pm, re.S)
         cs = [tuple(map(float, t.split(',')[:2])) for t in re.search(r'<coordinates>(.*?)</coordinates>', pm, re.S).group(1).split()]
         out.append({'n': n, 'd': d.group(1).strip() if d else '', 'line': '<LineString' in pm, 'c': [(round(la, 6), round(lo, 6)) for lo, la in cs]})

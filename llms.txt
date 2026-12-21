@@ -36,7 +36,7 @@ Idiomas: galego (principal, na raíz), castelán (https://montesdeviladesuso.gal
 - [Patrimonio cultural](https://montesdeviladesuso.gal/cultura): Patrimonio cultural do monte veciñal de Viladesuso (Oia): castros, mámoas, petróglifos, o Outeiro Lobado, novos achados e inventario do patrimonio.
 - [Castro do Cano dos Mouros](https://montesdeviladesuso.gal/cultura/castro-cano-dos-mouros): Castro do Cano dos Mouros en Viladesuso (Oia): asentamento castrexo con foxo e muralla, e a lenda do Rei Sol.
 - [Festival do Rei Sol](https://montesdeviladesuso.gal/cultura/festival-do-rei-sol): Festival do Rei Sol en Viladesuso (Oia): historia e edicións dende 2016 dunha festa veciñal para poñer en valor o Castro do Cano dos Mouros.
-- [Mámoa da Cruz do Pau](https://montesdeviladesuso.gal/cultura/mamoa-da-cruz-do-pau): Mámoa da Cruz do Pau en Viladesuso (Oia): túmulo funerario neolítico e a súa protección na xestión forestal.
+- [Mámoa da Cruz de Pau](https://montesdeviladesuso.gal/cultura/mamoa-da-cruz-de-pau): Mámoa da Cruz de Pau en Viladesuso (Oia): túmulo funerario neolítico e a súa protección na xestión forestal.
 - [Novos achados](https://montesdeviladesuso.gal/cultura/novos-achados): Novos petróglifos, unha mámoa e un muíño de man documentados en 2023 polo Instituto de Estudos Miñoráns no monte de Viladesuso.
 - [Outeiro Lobado](https://montesdeviladesuso.gal/cultura/outeiro-lobado): Outeiro Lobado (Oia): abrigos e muíño rupestre; sondaxes arqueolóxicas de 2021 que confirman un xacemento da Prehistoria Recente.
 - [Pedra do Acordo](https://montesdeviladesuso.gal/cultura/pedra-do-acordo): Pedra do Acordo: lugar de reunión no lindeiro de Baiona e Oia, onde se xuntan Viladesuso, Burgueira e Belesar.
@@ -56,14 +56,14 @@ Idiomas: galego (principal, na raíz), castelán (https://montesdeviladesuso.gal
 - [Roteiro no Pousiño](https://montesdeviladesuso.gal/rutas/roteiro-no-pousino): Circular polo monte do Pousiño. 7 km · desnivel +340 / −340 m · ≈ 2 h 30 min · dificultade Media. Paradas: Caseta do Pousiño, Petróglifos (Arieiro, Danzantes). Unha volta circular de 7 km polo Pousiño: o Outeiro do Carballo, O Corno, a Mámoa Lourido, a Caseta do Pousiño, os petróglifos do Arieiro e o Outeiro dos Pintos.
 - [Ruta Sobreiras do Faro](https://montesdeviladesuso.gal/rutas/sobreiras-do-faro): Dende a aldea. 4,5 km · desnivel +210 / −210 m · ≈ 1 h 35 min · dificultade Baixa. Paradas: Centro Cultural de Viladesuso, Miradores do canón do Broi, Sobreiras do Faro. Saímos da aldea e subimos ao monte a pé, como se fixo sempre, ata o sobreiral do Faro: o bosque de carácter mediterráneo máis occidental de Europa, no canón do río Broi.
 - [Ruta Sobreiras do Faro II](https://montesdeviladesuso.gal/rutas/sobreiras-do-faro-ii): Dende Cano dos Mouros. 5,5 km · desnivel +260 / −260 m · ≈ 1 h 55 min · dificultade Baixa. Paradas: Cano dos Mouros, Sobreiras do Faro. A variante curta: comeza no castro de Cano dos Mouros, sobre o seu outeiro rochoso, e baixa cara ao sobreiral polo monte.
-- [Ruta na Groba](https://montesdeviladesuso.gal/rutas/ruta-na-groba): Polas chairas altas. 3,8 km · desnivel +80 / −80 m · ≈ 1 h 05 min · dificultade Baixa. Paradas: Casetas das Veigas e do Niño do Corvo, Refuxio Outeiro do Lobado, Turbeiras da Groba, Pedra do Acordo, Mámoa da Cruz do Pau. Arriba, preto dos cumios da Groba e do Alto de Corroubel, o monte ábrese en chairas de turbeiras e uceiras. Unha ruta de horizonte, refuxios e casetas do monte.
+- [Ruta na Groba](https://montesdeviladesuso.gal/rutas/ruta-na-groba): Polas chairas altas. 3,8 km · desnivel +80 / −80 m · ≈ 1 h 05 min · dificultade Baixa. Paradas: Casetas das Veigas e do Niño do Corvo, Refuxio Outeiro do Lobado, Turbeiras da Groba, Pedra do Acordo, Mámoa da Cruz de Pau. Arriba, preto dos cumios da Groba e do Alto de Corroubelo, o monte ábrese en chairas de turbeiras e uceiras. Unha ruta de horizonte, refuxios e casetas do monte.
 
 ## Lugares con coordenadas
 
 - Sobreiras do Faro (42.044181, -8.854209): Sobreiral de ~7 ha nos montes do Faro e Pousiño, no canón do Broi. EPIN e Formación Senlleira.
 - Turbeiras da Groba (42.053958, -8.838475): Zonas húmidas e brezais húmidos nas chairas altas.
 - Pedra do Acordo (42.054357, -8.834084): Onde se xuntan Viladesuso, Burgueira e Belesar, no lindeiro de Baiona e Oia. Aquí a xente reuníase para decidir.
-- Mámoa da Cruz do Pau (42.051958, -8.837694): Túmulo neolítico de 13,9 × 15,6 m, con 5 ortostatos visibles e unha pedra con 5 coviñas.
+- Mámoa da Cruz de Pau (42.051958, -8.837694): Túmulo neolítico de 13,9 × 15,6 m, con 5 ortostatos visibles e unha pedra con 5 coviñas.
 - Cano dos Mouros (42.044311, -8.868917): Castro sobre un outeiro rochoso, con foxo e parapeto con muralla. Bo estado de conservación. Segundo a lenda, o Rei Sol escondeu aquí un gran tesouro ao que se accedía por un túnel.
 - Petróglifos (Arieiro, Danzantes) (42.036456, -8.855931): Gravados rupestres. Agrupación de cazoletas con liñas. Sucos moi anchos.
 - Silla do Rei Sol (42.044150, -8.870535): Cadeira de granito onde, segundo a lenda, un rei mouro se sentaba cada noite a ver o solpor; por iso a veciñanza chamoulle o Rei Sol.

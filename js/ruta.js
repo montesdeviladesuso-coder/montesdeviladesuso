@@ -160,7 +160,7 @@
       [1, 2, 3].map(function (k) { return '<ellipse cx="900" cy="540" rx="' + 36 * k + '" ry="' + 24 * k + '"/>'; }).join('') + '</g>' +
       '<path d="M790 300C690 320 600 350 520 385S330 420 128 400" fill="none" stroke="#A6CBE0" stroke-width="5" stroke-linecap="round"/>' +
       '<g font-family="Karla, sans-serif" fill="#4A665C" font-size="13"><text x="30" y="320" fill="#5F93AE" font-style="italic" font-size="18" font-family="Fraunces, serif">Atlántico</text>' +
-      '<text x="250" y="425" fill="#5F93AE" font-style="italic">río Broi</text><text x="800" y="200" font-weight="700">▲ A Groba</text><text x="860" y="510" font-weight="700">▲ Alto de Corroubel</text></g>' +
+      '<text x="250" y="425" fill="#5F93AE" font-style="italic">río Broi</text><text x="800" y="200" font-weight="700">▲ A Groba</text><text x="860" y="510" font-weight="700">▲ Alto de Corroubelo</text></g>' +
       others.map(function (p) { return '<circle cx="' + p.x + '" cy="' + p.y + '" r="4" fill="#BCC9C3"/>'; }).join('') +
       '<path class="r-trace-bg" d="' + path(stops) + '" stroke="' + route.c + '"/>' +
       '<path class="r-trace" pathLength="1" d="' + path(stops) + '" stroke="' + route.c + '"/>' +
