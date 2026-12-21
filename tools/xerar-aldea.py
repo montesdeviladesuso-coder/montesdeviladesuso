@@ -20,6 +20,7 @@ FOTOS = {   # clave: (orixinal, fx, fy)
     'igrexa': ('tools/fotos-aldea/igrexa.jpg', 0.36, 0.5),
     'fonte-do-xardin': ('tools/fotos-aldea/fonte-do-xardin.jpg', 0.5, 0.42),
     'escaleiras-de-serraseca': ('tools/fotos-aldea/escaleiras-de-serraseca.jpg', 0.5, 0.36),
+    'sartaxes': ('tools/fotos-aldea/sartaxes.jpg', 0.56, 0.5),
     'a-foz': ('tools/fotos-aldea/a-foz.jpg', 0.5, 0.5),
     'cabezo': ('img/g-cabezo-03-xl.webp', 0.5, 0.5),
     'burras': ('img/e-burras-01-xl.webp', 0.5, 0.5),
