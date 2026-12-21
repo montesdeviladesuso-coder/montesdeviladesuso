@@ -169,6 +169,8 @@ window.MV_DATA = (function () {
      ao premelos cámbiase a foto da aldea. Os demais seguen sendo etiquetas. */
   var aldeaImg = {
     'Igrexa': { k: 'igrexa', alt: T('A igrexa de San Miguel de Viladesuso, co campanario de pedra', 'La iglesia de San Miguel de Viladesuso, con el campanario de piedra', 'The church of San Miguel de Viladesuso, with its stone bell tower') },
+    'Fonte do Xardín': { k: 'fonte-do-xardin', alt: T('A Fonte do Xardín, de pedra, co seu cano de auga', 'La Fonte do Xardín, de piedra, con su caño de agua', 'The stone Fonte do Xardín spring, with its water spout') },
+    'A Foz': { k: 'a-foz', alt: T('A costa da Foz: coios, rochas e o mar Atlántico', 'La costa de A Foz: cantos rodados, rocas y el océano Atlántico', 'The coast at A Foz: pebbles, rocks and the Atlantic') },
     'O Cabezo': { k: 'cabezo', alt: T('A área de lecer O Cabezo, co mar ao fondo', 'El área de ocio O Cabezo, con el mar al fondo', 'O Cabezo leisure area, with the sea behind') },
     'Cabalos da Groba': { k: 'burras', alt: T('Cabalos pacendo ceibes no monte', 'Caballos pastando en libertad en el monte', 'Horses grazing freely on the hill') },
     'Sobreiras do Faro': { k: 'sobreiras', alt: T('O bosque das Sobreiras do Faro', 'El bosque de las Sobreiras do Faro', 'The Sobreiras do Faro cork oak wood') },

@@ -12,12 +12,14 @@ foto de img/), engádeo a FOTOS con onde centrar o recorte (fx, fy entre 0 e 1)
 e a data.js, e executa:
     python3 tools/xerar-aldea.py && python3 tools/xerar-variantes.py"""
 import pathlib
-from PIL import Image
+from PIL import Image, ImageOps
 
 base = pathlib.Path(__file__).resolve().parent.parent
 R = 4 / 3.4
 FOTOS = {   # clave: (orixinal, fx, fy)
     'igrexa': ('tools/fotos-aldea/igrexa.jpg', 0.36, 0.5),
+    'fonte-do-xardin': ('tools/fotos-aldea/fonte-do-xardin.jpg', 0.5, 0.42),
+    'a-foz': ('tools/fotos-aldea/a-foz.jpg', 0.5, 0.5),
     'cabezo': ('img/g-cabezo-03-xl.webp', 0.5, 0.5),
     'burras': ('img/e-burras-01-xl.webp', 0.5, 0.5),
     'sobreiras': ('img/es-bosque-xl.webp', 0.5, 0.5),
@@ -29,7 +31,7 @@ for k, (src, fx, fy) in FOTOS.items():
     if out.exists() and out.stat().st_mtime >= s.stat().st_mtime and out.stat().st_mtime >= pathlib.Path(__file__).stat().st_mtime:
         continue
     with Image.open(s) as im:
-        im = im.convert('RGB')
+        im = ImageOps.exif_transpose(im).convert('RGB')
         w, h = im.size
         cw, ch = (round(h * R), h) if w / h > R else (w, round(w / R))
         x0 = min(max(round(fx * w - cw / 2), 0), w - cw)
