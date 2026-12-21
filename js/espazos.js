@@ -600,7 +600,7 @@
           T('O Castro do Cano dos Mouros como escenario principal', 'El Castro do Cano dos Mouros como escenario principal', 'The Cano dos Mouros hillfort as the main venue'),
           T('A andaina guiada para coñecer o territorio', 'La caminata guiada para conocer el territorio', 'A guided walk to get to know the land'),
           T('O xantar popular como espazo de convivencia', 'La comida popular como espacio de convivencia', 'A community lunch to share'),
-          T('Arqueoloxía experimental, música, danza e teatro', 'Arqueología experimental, música, danza y teatro', 'Experimental archaeology, music, dance and theatre'),
+          T('Actividades infantís, música, danza e teatro', 'Actividades infantiles, música, danza y teatro', 'Children’s activities, music, dance and theatre'),
           T('O concerto folk ao atardecer', 'El concierto folk al atardecer', 'A folk concert at sunset'),
           T('A implicación da veciñanza e das entidades locais', 'La implicación del vecindario y de las entidades locales', 'Local people and organisations getting involved')] },
         { h: T('Por que importa', 'Por qué importa', 'Why it matters'), ol: true, items: [
