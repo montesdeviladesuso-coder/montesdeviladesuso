@@ -5,7 +5,7 @@ cookies e accesibilidade nunha soa páxina por idioma (ancoras #aviso-legal,
 O texto está aquí. seo.py non toca estas páxinas (noindex, fóra do sitemap).
 Uso: python3 tools/xerar-legal.py   (dende o cartafol montesdeviladesuso/)
 
-Datos pendentes: o NIF da comunidade (NIF = None). Cando se saiba, pólo aquí
+NIF da comunidade: constante NIF; se cambia, edítao aquí
 e volve xerar: aparece no aviso legal."""
 import html
 import pathlib
@@ -13,7 +13,7 @@ import re
 
 base = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://montesdeviladesuso.gal'
-NIF = None          # p. ex. 'V36000000' (non inventar: preguntar á comunidade)
+NIF = 'V36053734'
 DATA = {'gl': '21/12/2026', 'es': '21/12/2026', 'en': '21 December 2026'}
 VER = re.search(r'styles\.css\?v=(\w+)', (base / 'index.html').read_text(encoding='utf-8')).group(1)
 
