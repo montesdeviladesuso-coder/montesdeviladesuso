@@ -15,9 +15,9 @@ base = pathlib.Path(__file__).resolve().parent.parent
 # parada = (nome no KMZ, nome a mostrar ou None, id de place en data.js ou None)
 ROUTES = {
     'sobreiras-do-faro': {'km': '4,5', 'start': 'Centro Cultural de Viladesuso', 'it': False, 'stops': [
-        ('Os Sobreiros do Faro', None, None), ('Ponte da Aciviñeira', None, None), ('O Rio de Broi', None, None), ('O Xogo dos Bolos', None, None)]},
+        ('Os Sobreiros do Faro', None, None), ('Ponte da Aciviñeira', None, None), ('O Río de Broi', None, None), ('O Xogo dos Bolos', None, None)]},
     'sobreiras-do-faro-ii': {'km': '5,5', 'start': 'Cano dos Mouros', 'it': False, 'stops': [
-        ('Cano dos Mouros', None, None), ('Os Sobreiros do Faro', None, None), ('Ponte da Aciviñeira', None, None), ('O Rio de Broi', None, None)]},
+        ('Cano dos Mouros', None, None), ('Os Sobreiros do Faro', None, None), ('Ponte da Aciviñeira', None, None), ('O Río de Broi', None, None)]},
     'ruta-na-groba': {'km': '3,8', 'start': 'C. Cazadores', 'it': True, 'stops': [
         ('Caseta das Veigas', None, 'casetas'), ('Refuxio Prehistórico', None, None), ('Turbeira', None, 'turbeiras'),
         ('Pedra do Acordo', None, 'acordo'), ('Mámoa da Cruz de Pau', None, 'mamoa')]},
@@ -38,7 +38,7 @@ DESC = {'Elemento de Interese Culltural': 'Elemento de Interese Cultural', 'Xace
         'Construccións': 'Construcións', 'Árbores Senlleiras': 'Árbores senlleiras', 'Muiño': 'Muíño'}
 CULT = {'Castro', 'Petróglifos', 'Xacemento arqueolóxico', 'Xacementos arqueolóxicos', 'Elemento de Interese Cultural',
         'Lugar de Interese Cultural', 'Árbores senlleiras'}
-HEAD = [('auga', r'^(Fonte|Regueir\w*|Rio)\b'), ('relevo', r'^(Outeiro|Outeiros|Alto|Altiño|Cerro|Pedra|Laxes|Seixo|Seixal|Costa|Cabeciña|Corno|Boca|Calzote|Calán)\b'),
+HEAD = [('auga', r'^(Fonte|Regueir\w*|R[ií]o)\b'), ('relevo', r'^(Outeiro|Outeiros|Alto|Altiño|Cerro|Pedra|Laxes|Seixo|Seixal|Costa|Cabeciña|Corno|Boca|Calzote|Calán)\b'),
         ('campo', r'^(Campo|Campos|Chan|Leiras|Cachadas|Pinal|Pinales|Viveiro|Viña|Cerrada|Cavadas|Ortigales|Barriños|Xestal)\b'),
         ('const', r'^(Camiño|pista|Presa|Ponte|Cortes|Xogo|Porteliña|Casela)\b')]
 
@@ -53,6 +53,7 @@ def placemarks(x):
     for pm in re.findall(r'<Placemark.*?</Placemark>', x, re.S):
         n = re.search(r'<name>(.*?)</name>', pm, re.S).group(1).strip()
         n = re.sub(r'Cruz d[oe] Pa[uo]', 'Cruz de Pau', n)   # topónimo correcto (a comunidade): «Cruz de Pau»
+        n = re.sub(r'\b([Rr])io\b', r'\1ío', n)              # «río» con til
         d = re.search(r'<description>(.*?)</description>', pm, re.S)
         cs = [tuple(map(float, t.split(',')[:2])) for t in re.search(r'<coordinates>(.*?)</coordinates>', pm, re.S).group(1).split()]
         out.append({'n': n, 'd': d.group(1).strip() if d else '', 'line': '<LineString' in pm, 'c': [(round(la, 6), round(lo, 6)) for lo, la in cs]})
