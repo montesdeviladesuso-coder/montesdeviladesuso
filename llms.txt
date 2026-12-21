@@ -34,7 +34,7 @@ Idiomas: galego (principal, na raíz), castelán (https://montesdeviladesuso.gal
 ## Patrimonio cultural
 
 - [Patrimonio cultural](https://montesdeviladesuso.gal/cultura): Patrimonio cultural do monte veciñal de Viladesuso (Oia): castros, mámoas, petróglifos, o Outeiro Lobado, novos achados e inventario do patrimonio.
-- [Castro do Cano dos Mouros](https://montesdeviladesuso.gal/cultura/castro-cano-dos-mouros): Castro do Cano dos Mouros en Viladesuso (Oia): asentamento castrexo con foxo e muralla, e a lenda do Rei Sol.
+- [Castro do Cano dos Mouros](https://montesdeviladesuso.gal/cultura/castro-cano-dos-mouros): Castro do Cano dos Mouros en Viladesuso (Oia): poboado da Idade do Ferro con polo menos 16 cabanas, escavado en 2023, e a lenda do Rei Sol.
 - [Festival do Rei Sol](https://montesdeviladesuso.gal/cultura/festival-do-rei-sol): Festival do Rei Sol en Viladesuso (Oia): historia e edicións dende 2016 dunha festa veciñal para poñer en valor o Castro do Cano dos Mouros.
 - [Mámoa da Cruz de Pau](https://montesdeviladesuso.gal/cultura/mamoa-da-cruz-de-pau): Mámoa da Cruz de Pau en Viladesuso (Oia): túmulo funerario neolítico e a súa protección na xestión forestal.
 - [Novos achados](https://montesdeviladesuso.gal/cultura/novos-achados): Novos petróglifos, unha mámoa e un muíño de man documentados en 2023 polo Instituto de Estudos Miñoráns no monte de Viladesuso.
@@ -64,7 +64,7 @@ Idiomas: galego (principal, na raíz), castelán (https://montesdeviladesuso.gal
 - Turbeiras da Groba (42.053958, -8.838475): Zonas húmidas e brezais húmidos nas chairas altas.
 - Pedra do Acordo (42.054357, -8.834084): Onde se xuntan Viladesuso, Burgueira e Belesar, no lindeiro de Baiona e Oia. Aquí a xente reuníase para decidir.
 - Mámoa da Cruz de Pau (42.051958, -8.837694): Túmulo neolítico de 13,9 × 15,6 m, con 5 ortostatos visibles e unha pedra con 5 coviñas.
-- Cano dos Mouros (42.044311, -8.868917): Castro sobre un outeiro rochoso, con foxo e parapeto con muralla. Bo estado de conservación. Segundo a lenda, o Rei Sol escondeu aquí un gran tesouro ao que se accedía por un túnel.
+- Cano dos Mouros (42.044311, -8.868917): Poboado fortificado da Idade do Ferro, con polo menos 16 cabanas detectadas en 2023. Segundo a lenda, o Rei Sol escondeu aquí un gran tesouro ao que se accedía por un túnel.
 - Petróglifos (Arieiro, Danzantes) (42.036456, -8.855931): Gravados rupestres. Agrupación de cazoletas con liñas. Sucos moi anchos.
 - Silla do Rei Sol (42.044150, -8.870535): Cadeira de granito onde, segundo a lenda, un rei mouro se sentaba cada noite a ver o solpor; por iso a veciñanza chamoulle o Rei Sol.
 - Refuxio Outeiro do Lobado (42.052011, -8.844405): Refuxio de monte.
