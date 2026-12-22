@@ -891,3 +891,6 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 .e-bfig a:hover img { transform: scale(1.04); }
 .e-bfig figcaption { font-size: .8rem; line-height: 1.4; color: var(--ink-soft, #5d6f67); margin-top: 7px; }
 @media (prefers-reduced-motion: reduce) { .e-bfig img { transition: none; } .e-bfig a:hover img { transform: none; } }
+
+/* seccións enfocadas dende o menú móbil */
+section[tabindex="-1"]:focus { outline: none; }

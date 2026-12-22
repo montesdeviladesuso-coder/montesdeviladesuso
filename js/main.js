@@ -750,7 +750,23 @@
       else { m.classList.remove('open'); document.body.style.overflow = ''; setTimeout(function () { if (!m.classList.contains('open')) m.hidden = true; }, motion ? 700 : 0); }
     }
     b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
-    m.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); var l = e.target.closest('[data-lang]'); if (l) applyLang(l.dataset.lang, true); });
+    m.addEventListener('click', function (e) {
+      var a = e.target.closest('a'), h = a && a.getAttribute('href'), t = h && h.charAt(0) === '#' && document.getElementById(h.slice(1));
+      if (t) {
+        /* Ligazóns internas: pechar o menú e desprazar nós mesmos. Safari en iOS non sempre fai
+           o salto ao ancla mentres o menú (fixo, con body overflow:hidden) se está pechando. */
+        e.preventDefault(); set(false);
+        requestAnimationFrame(function () { requestAnimationFrame(function () {
+          t.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+          if (history.pushState) history.pushState(null, '', h); else location.hash = h;
+          if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+          t.focus({ preventScroll: true });
+        }); });
+        return;
+      }
+      if (a) set(false);
+      var l = e.target.closest('[data-lang]'); if (l) applyLang(l.dataset.lang, true);
+    });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { set(false); b.focus(); } });
   }
   var toastT;
