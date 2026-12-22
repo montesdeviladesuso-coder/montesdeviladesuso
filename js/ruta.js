@@ -103,6 +103,15 @@
     $('#r-map-note').textContent = TR ? u(TR.it ? 'mapNoteT' : 'mapNoteT2') : u('mapNote');
     if (TR) drawTrack(); else drawMap(stops);
 
+    var vs = $('#r-vid-sec');
+    if (vs && route.vid) {
+      vs.hidden = false;
+      $('#r-vid-title').textContent = { gl: 'Vídeo da ruta', es: 'Vídeo de la ruta', en: 'Route video' }[lang] || 'Vídeo da ruta';
+      if (!$('#r-vid iframe')) {
+        $('#r-vid').innerHTML = '<div class="e-video" data-reveal><iframe src="https://www.youtube-nocookie.com/embed/' + route.vid + '" title="' + esc(L(route.n)) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
+          '<p class="e-links" data-reveal><a class="link" href="https://www.youtube.com/watch?v=' + route.vid + '" target="_blank" rel="noopener">YouTube ↗</a></p>';
+      }
+    }
     $('#r-it-title').textContent = u('it');
     $('#r-it').innerHTML = stops.map(function (p, i) {
       return '<li class="r-stop" data-reveal style="--i:' + i + '"><span class="r-stop__n" aria-hidden="true">' + (i + 1) + '</span>' +
