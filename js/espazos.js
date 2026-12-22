@@ -490,6 +490,7 @@
                 'Memoria del proyecto de investigación «Sondaxes arqueolóxicas manuais no xacemento de Outeiro Lobado (Oia, Pontevedra)», 2021. Dirección: Xurxo Pereira Martínez; asesoramiento: Eduardo Méndez Quintas y M. Pilar Prieto Martínez. Grupo de investigación EcoPast GI-1553, Universidade de Santiago de Compostela.',
                 'Research project report “Sondaxes arqueolóxicas manuais no xacemento de Outeiro Lobado (Oia, Pontevedra)”, 2021. Director: Xurxo Pereira Martínez; advisers: Eduardo Méndez Quintas and M. Pilar Prieto Martínez. EcoPast research group GI-1553, University of Santiago de Compostela.')] }
       ],
+      m3d: { id: '5547d6d44d694d298eb701cf3e0ec0f3', t: 'Abrigos de Outeiro Lobado', url: 'https://sketchfab.com/3d-models/abrigos-de-outeiro-lobado-5547d6d44d694d298eb701cf3e0ec0f3', by: 'Pereira-Martinez', byUrl: 'https://sketchfab.com/Pereira-Martinez' },
       gal: [
         ['pc-outeiro-lobado-1', 800, 534, T('Entrada do abrigo onde apareceu o muíño', 'Entrada del abrigo donde apareció el molino', 'Shelter entrance where the quern was found')],
         ['pc-outeiro-lobado-2', 800, 533, T('O muíño rupestre fracturado', 'El molino rupestre fracturado', 'The broken rock-cut quern')],
@@ -854,6 +855,13 @@
           '<img src="' + AR + '../img/' + x[0] + '.webp"' + SS(AR + '../img/', x[0] + '.webp', CARD_SIZES) + ' alt="' + esc(L(x[3])) + '" loading="lazy" width="' + x[1] + '" height="' + x[2] + '"></a><figcaption>' + esc(L(x[3])) + '</figcaption></figure>';
       }).join('') + '</div></div></section>';
   }
+  /* modelo 3D de Sketchfab (o iframe só carga ao chegar a el) */
+  function m3dHtml(m) {
+    var h = L(T('Modelo 3D', 'Modelo 3D', '3D model')), by = L(T('de', 'de', 'by')), on = L(T('en', 'en', 'on'));
+    return '<section class="section section--alt e-sec-vid"><div class="wrap"><h2 class="h2" data-reveal>' + esc(h) + '</h2>' +
+      '<div class="e-video e-3d" data-reveal><iframe title="' + esc(m.t) + '" src="https://sketchfab.com/models/' + m.id + '/embed" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>' +
+      '<p class="e-3d__cred" data-reveal><a class="link" href="' + m.url + '" target="_blank" rel="noopener">' + esc(m.t) + '</a> ' + by + ' <a class="link" href="' + m.byUrl + '" target="_blank" rel="noopener">' + esc(m.by) + '</a> ' + on + ' <a class="link" href="https://sketchfab.com" target="_blank" rel="noopener">Sketchfab ↗</a></p></div></section>';
+  }
   function vidHtml(v) {
     return '<section class="section section--alt e-sec-vid"><div class="wrap"><h2 class="h2" data-reveal>' + esc(u('vidT')) + '</h2>' +
       '<div class="e-video" data-reveal><iframe src="https://www.youtube-nocookie.com/embed/' + v.id + '" title="' + esc(L(v.t)) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
@@ -1058,6 +1066,7 @@
       if (page.lists) out += listsHtml(page.lists, page.outro);
       if (page.outroImg) { var oi = page.outroImg; page.oiLb = [oi];
         out += '<section class="section e-sec-oi"><div class="wrap"><figure class="e-oi" data-reveal><a href="' + AR + '../img/' + oi[0] + '-xl.webp" data-lb="0" data-lbs="oi" aria-label="' + esc(u('enlarge') + ': ' + L(oi[3])) + '"><img src="' + AR + '../img/' + oi[0] + '-xl.webp"' + SS(AR + '../img/', oi[0] + '-xl.webp', '(max-width: 1320px) 92vw, 1240px') + ' alt="' + esc(L(oi[3])) + '" loading="lazy" width="' + oi[1] + '" height="' + oi[2] + '"></a><figcaption>' + esc(L(oi[3])) + '</figcaption></figure></div></section>'; }
+      if (page.m3d) out += m3dHtml(page.m3d);
       if (page.gal) out += galHtml(page.gal);
       if (page.video) out += vidHtml(page.video);
       if (page.links) out += linksHtml(page.links);

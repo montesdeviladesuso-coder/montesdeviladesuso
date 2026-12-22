@@ -901,3 +901,8 @@ section[tabindex="-1"]:focus { outline: none; }
   .footer__grid ul a { overflow-wrap: normal; white-space: nowrap; }
 }
 @media (max-width: 360px) { .footer__grid ul a { font-size: .92em; } }
+
+/* modelo 3D (Sketchfab) */
+.e-3d { aspect-ratio: 4 / 3; max-height: 78vh; }
+@media (min-width: 861px) { .e-3d { aspect-ratio: 16 / 9; } }
+.e-3d__cred { margin-top: 10px; font-size: .86rem; color: var(--ink-soft, #5d6f67); }
