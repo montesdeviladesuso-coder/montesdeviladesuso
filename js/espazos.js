@@ -26,6 +26,8 @@
   }, true);
   var L = function (v) { return v == null ? '' : (typeof v === 'string' ? v : (v[lang] || v.gl)); };
   var T = function (gl, es, en) { return { gl: gl, es: es, en: en }; };
+  /* «Vila de Suso» é só o nome do inventario de humidais (o topónimo oficial é Viladesuso): sempre entre comiñas e en cursiva */
+  var vds = function (h) { return h.replace(/[«“"]?Vila de Suso[»”"]?/g, function (m) { return '<em>' + (m.charAt(0) === '“' ? '“Vila de Suso”' : '«Vila de Suso»') + '</em>'; }); };
   var pid = document.body.dataset.espazo;
   if (!motion) root.classList.add('no-motion');
 
@@ -48,7 +50,7 @@
            'High up in the community forest, in the heart of the Serra da Groba, the Viladesuso peat bogs, such as Campo do Feno, form a wetland of high ecological value. The wetland is listed in the Galician Wetlands Inventory as “Vila de Suso”.'),
       facts: [
         [T('Hábitats UE', 'Hábitats UE', 'EU habitats'), '7110* · 4020*'],
-        [T('Nome no inventario', 'Nombre en el inventario', 'Inventory name'), 'Vila de Suso'],
+        [T('Nome no inventario', 'Nombre en el inventario', 'Inventory name'), T('«Vila de Suso»', '«Vila de Suso»', '“Vila de Suso”')],
         [T('Código IZHG', 'Código IZHG', 'IZHG code'), '114041 · 114041.01'],
         [T('Superficie', 'Superficie', 'Area'), '2,36 ha'],
         [T('Coordenadas UTM 29N', 'Coordenadas UTM 29N', 'UTM 29N coords'), '513.274 · 4.655.552'],
@@ -826,12 +828,12 @@
         (isHub ? '<span aria-current="page">' + esc(u('crumb2')) + '</span>' : '<a class="link" href="' + DIR + 'index.html">' + esc(u('crumb2')) + '</a>')) + '</nav>' +
       '<h1 class="r-title" data-rise style="--i:1">' + esc(L(p.n)) + '</h1>' +
       '<p class="r-sub" data-rise style="--i:2">' + esc(L(p.s)) + '</p>' +
-      '<p class="r-intro" data-rise style="--i:3">' + esc(L(p.i)) + '</p>' +
+      '<p class="r-intro" data-rise style="--i:3">' + vds(esc(L(p.i))) + '</p>' +
       (p.i2 ? '<p class="r-intro" data-rise style="--i:4">' + esc(L(p.i2)) + '</p>' : '') + '</div>' + img;
   }
   function factsHtml(f) {
     return '<div class="wrap r-ficha e-ficha" style="--n:' + f.length + '">' + f.map(function (x, i) {
-      return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(L(x[0])) + '</span><strong>' + esc(L(x[1])) + '</strong></div>';
+      return '<div class="r-fact" data-reveal style="--i:' + i + '"><span>' + esc(L(x[0])) + '</span><strong>' + vds(esc(L(x[1]))) + '</strong></div>';
     }).join('') + '</div>';
   }
   /* sizes do móbil: 88vw e non os 90vw reais a propósito. Nos Android habituais (412 px a 1,75×)
@@ -864,13 +866,13 @@
     var bar = Math.round(100 * MAP.s);
     return '<section class="section section--alt" aria-labelledby="e-map-t"><div class="wrap">' +
       '<h2 class="h2" id="e-map-t" data-reveal>' + esc(u('mapT')) + '</h2>' +
-      '<figure class="r-mapbox e-map" data-reveal><svg viewBox="0 0 1000 640" role="img" aria-label="' + esc(u('mapT')) + ': Vila de Suso, 2,36 ha">' +
+      '<figure class="r-mapbox e-map" data-reveal><svg viewBox="0 0 1000 640" role="img" aria-label="' + esc(u('mapT')) + ': «Vila de Suso», 2,36 ha">' +
         '<defs><pattern id="e-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="10" stroke="#5F93AE" stroke-width="2" opacity=".35"/></pattern></defs>' +
         '<rect width="1000" height="640" fill="#F1F7F3"/><g stroke="#BCE0C9" stroke-width="1" opacity=".8">' + g + '</g>' +
         '<path class="e-poly-halo" d="' + MAP.d + '"/><path class="e-poly" d="' + MAP.d + '"/><path d="' + MAP.d + '" fill="url(#e-hatch)"/>' +
         '<g font-family="Karla, sans-serif" fill="#1F3B33"><g transform="translate(940 60)"><path d="M0 -26 L10 8 L0 2 L-10 8Z" fill="#1F3B33"/><text y="28" text-anchor="middle" font-size="15" font-weight="700">N</text></g>' +
         '<g transform="translate(40 600)"><rect width="' + bar + '" height="8" fill="#1F3B33"/><rect width="' + (bar / 2) + '" height="8" fill="#fff" stroke="#1F3B33"/><text y="-8" font-size="14">0</text><text x="' + bar + '" y="-8" font-size="14" text-anchor="middle">100 m</text></g>' +
-        '<text x="40" y="52" font-family="Fraunces, serif" font-size="24">Vila de Suso</text><text x="40" y="78" font-size="14" fill="#4A665C">IZHG 114041 · 2,36 ha</text></g>' +
+        '<text x="40" y="52" font-family="Fraunces, serif" font-size="24" font-style="italic">«Vila de Suso»</text><text x="40" y="78" font-size="14" fill="#4A665C">IZHG 114041 · 2,36 ha</text></g>' +
       '</svg><figcaption>' + esc(u('mapNote')) + '</figcaption></figure>' +
       '<p class="e-links" data-reveal><a class="link" href="' + AR + '../data/humidal-vila-de-suso.geojson" download>' + esc(u('geo')) + ' ↓</a>' +
       '<a class="link" href="https://mapas.xunta.gal/visores/conservaciondanatureza/" target="_blank" rel="noopener">' + esc(u('visor')) + ' ↗</a>' +
