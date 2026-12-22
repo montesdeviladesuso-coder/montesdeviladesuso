@@ -894,3 +894,10 @@ address { font-style: normal; color: var(--ink-soft); margin-top: 1.4em; line-he
 
 /* seccións enfocadas dende o menú móbil */
 section[tabindex="-1"]:focus { outline: none; }
+
+/* pé: no móbil, dominio e correo nunha soa liña (unha columna) */
+@media (max-width: 700px) {
+  .footer__grid:has(a[href^="mailto:"]) { grid-template-columns: minmax(0, 1fr); }
+  .footer__grid ul a { overflow-wrap: normal; white-space: nowrap; }
+}
+@media (max-width: 360px) { .footer__grid ul a { font-size: .92em; } }
