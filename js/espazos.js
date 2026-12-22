@@ -791,7 +791,7 @@
           { h: T('Patrimonio etnográfico', 'Patrimonio etnográfico', 'Ethnographic heritage'), items: [T('Muíños: Villela, Queimado, Sucamiño, Salero, Mavia…', 'Molinos: Villela, Queimado, Sucamiño, Salero, Mavia…', 'Mills: Villela, Queimado, Sucamiño, Salero, Mavia…'), 'As Cortes das Ovellas'] },
           { h: T('Lugares de interese', 'Lugares de interés', 'Places of interest'), items: ['Outeiro de Piñeirón', 'Outeiro do Carballo', 'Outeiro dos Pintos', 'Os Outeiros da Abilleira', 'As Laxes do Corno', 'A Buraca'] }
         ] },
-      { h: T('Patrimonio da aldea', 'Patrimonio de la aldea', 'Village heritage'), alt: true,
+      { video: { id: 'OsI9myxQK2s', t: T('Vídeo sobre o patrimonio da aldea de Viladesuso', 'Vídeo sobre el patrimonio de la aldea de Viladesuso', 'Video on the heritage of Viladesuso village') }, h: T('Patrimonio da aldea', 'Patrimonio de la aldea', 'Village heritage'), alt: true,
         note: T('Inventario veciñal en elaboración. Seguimos recollendo nomes e lugares.', 'Inventario vecinal en elaboración. Seguimos recogiendo nombres y lugares.', 'A community inventory in progress. We are still gathering names and places.'),
         lists: [
           { h: T('Barrios', 'Barrios', 'Neighbourhoods'), items: ['Serrallo', 'Os Loureiros', 'Os Pérez', 'A Barroca', 'O Mogollón', 'Os Preáns', 'Serraseca', 'Pagariños', 'O Sobral'] },
@@ -1086,7 +1086,7 @@
     var out = '';
     if (isHub) {
       out += '<section class="section"><div class="wrap">' + cards(PAGES) + '</div></section>';
-      if (HUB.groups) HUB.groups.forEach(function (g) { out += listsHtml(g.lists, null, g); });
+      if (HUB.groups) HUB.groups.forEach(function (g) { if (g.video) out += vidHtml(g.video); out += listsHtml(g.lists, null, g); });
       if (HUB.video) out += vidHtml(HUB.video);
     } else {
       if (page.topo && TK) page.facts = topoFacts();
