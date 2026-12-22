@@ -778,6 +778,7 @@
          'El monte vecinal de Viladesuso guarda milenios de historia: mámoas neolíticas, petroglifos, castros, abrigos prehistóricos y las casetas, molinos y caminos que dejó la vida de la parroquia. Aquí recogemos lo que sabemos de cada lugar y el inventario que la Comunidad va completando.',
          'The Viladesuso community forest holds thousands of years of history: Neolithic burial mounds, rock carvings, hillforts, prehistoric rock shelters, and the huts, mills and paths left by parish life. Here we gather what we know about each place, along with the inventory the community keeps adding to.'),
     img: 'r-petroglifos.webp',
+    video: { id: 'S0975gUjggc', t: T('Vídeo sobre o patrimonio cultural do monte de Viladesuso', 'Vídeo sobre el patrimonio cultural del monte de Viladesuso', 'Video on the cultural heritage of the Viladesuso forest') },
     groups: [
       { h: T('Inventario do monte veciñal', 'Inventario del monte vecinal', 'Community forest inventory'),
         note: T('Inventario de patrimonio elaborado pola Comunidade de Montes. Os nomes escríbense como figuran nel.', 'Inventario de patrimonio elaborado por la Comunidad de Montes. Los nombres se escriben en gallego tal como figuran en él.', 'Heritage inventory compiled by the Comunidade de Montes. Names are given in Galician as they appear there.'),
@@ -1086,6 +1087,7 @@
     if (isHub) {
       out += '<section class="section"><div class="wrap">' + cards(PAGES) + '</div></section>';
       if (HUB.groups) HUB.groups.forEach(function (g) { out += listsHtml(g.lists, null, g); });
+      if (HUB.video) out += vidHtml(HUB.video);
     } else {
       if (page.topo && TK) page.facts = topoFacts();
       if (page.facts) out += factsHtml(page.facts);
