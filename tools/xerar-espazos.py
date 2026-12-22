@@ -8,7 +8,7 @@ base = pathlib.Path(__file__).resolve().parent.parent
 tpl = (base / 'tools/espazo.template.html').read_text(encoding='utf-8')
 PAGES = [
     ('index', 'Patrimonio natural', 'Humidais, bosques e hábitats de interese comunitario do monte veciñal de Viladesuso.'),
-    ('humidal-da-groba', 'Humidal da Groba', 'Zona húmida «Vila de Suso» (IZHG 114041, 2,36 ha) do Inventario de zonas húmidas de Galicia, no monte de Viladesuso.'),
+    ('humidal-da-groba', 'Humidal da Groba', 'Turbeiras da serra da Groba no monte de Viladesuso (Oia): zona húmida «Vila de Suso» (IZHG 114041) e a súa restauración con diques e corta de piñeiros.'),
     ('sobreiras-do-faro', 'As Sobreiras do Faro', 'O bosque de carácter mediterráneo máis occidental de Europa: primeiro EPIN de Galicia (2011) e formación senlleira (2017).'),
     ('habitats-de-interese-comunitario', 'Hábitats naturais de interese comunitario', 'Hábitats da Directiva Hábitats no monte de Viladesuso: 9330, 9230, 8230, 4030, 4020* e 7110*.'),
     ('as-burras', 'As burras', 'Sistema tradicional de cabalos salvaxes da Serra da Groba: as greas de «burras» e o pastoreo libre no monte veciñal de Viladesuso.'),
