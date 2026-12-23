@@ -181,7 +181,7 @@ window.MV_DATA = (function () {
     { img: 'g-preans.webp', h: 'social/presa-de-regadio-dos-preans.html', b: T('Social', 'Social', 'Community'), n: T('Presa de regadío dos Preáns', 'Presa de riego de Os Preáns', 'Os Preáns irrigation dam'), sci: '', d: T('Auga para as terras de cultivo.', 'Agua para las tierras de cultivo.', 'Water for the farmland.'), m: T('A antiga «Presa de rego de auga», reformada pola Comunidade nos anos 90: máis capacidade e mellores conexións e caudal nos regos.', 'La antigua «Presa de rego de auga», reformada por la Comunidad en los años 90: más capacidad y mejores conexiones y caudal en los regueros.', 'The old “Presa de rego de auga”, renovated by the community in the 1990s: more capacity and better connections and flow in the channels.') }
   ];
 
-  var aldea = ['Eirado', 'Igrexa', 'Fonte do Xardín', 'Costa', 'Panorámicas', 'Barrio de Serraseca', 'Escaleiras de Serraseca', 'O Cabezo', 'Muíño de Salero', 'Cabalos da Groba', 'Danzantes', 'A Foz', 'Sartaxes', 'Tenda do Serrallo', 'Porto dos Barcos', 'O Lugar', 'Sobreiras do Faro', 'Cano dos Mouros', 'Porto Senín', 'Fonte de Colón', 'Finca Moreiras', 'Miradores do canón do Broi'];
+  var aldea = ['Eirado', 'Igrexa', 'Fonte do Xardín', 'Costa', 'Panorámicas', 'Barrio de Serraseca', 'Escaleiras de Serraseca', 'O Cabezo', 'Muíño de Salero', 'Cabalos da Groba', 'Danzantes', 'A Foz', 'Sartaxes', 'Tenda do Serrallo', 'Porto dos Barcos', 'O Lugar', 'Sobreiras do Faro', 'Cano dos Mouros', 'Porto Senín', 'Fonte de Colón', 'O Pousiño', 'Finca Moreiras', 'Miradores do canón do Broi'];
 
   /* Chips de «Recunchos da parroquia» con foto (img/ald-<clave>.webp, tools/xerar-aldea.py):
      ao premelos cámbiase a foto da aldea. Os demais seguen sendo etiquetas. */
@@ -199,6 +199,7 @@ window.MV_DATA = (function () {
     'Porto Senín': { k: 'porto-senin', alt: T('Porto Senín ao solpor: coios, rochas e o mar Atlántico', 'Porto Senín al atardecer: cantos rodados, rocas y el océano Atlántico', 'Porto Senín at sunset: pebbles, rocks and the Atlantic') },
     'Eirado': { k: 'eirado', alt: T('O lavadoiro do Eirado: pía de pedra baixo un tellado de madeira', 'El lavadero de O Eirado: pila de piedra bajo un tejado de madera', 'The Eirado wash house: a stone basin under a wooden roof') },
     'Danzantes': { k: 'danzantes', alt: T('Gravados na rocha dos Danzantes, alumeados de noite; destaca unha cruz', 'Grabados en la roca de Danzantes, iluminados de noche; destaca una cruz', 'Carvings on the Danzantes rock, lit at night; a cross stands out') },
+    'O Pousiño': { k: 'pousino', alt: T('A Caseta do Pousiño, de pedra, entre monte baixo e árbores, co mar Atlántico ao fondo', 'La Caseta do Pousiño, de piedra, entre matorral y árboles, con el océano Atlántico al fondo', 'The stone Caseta do Pousiño hut, among scrub and trees, with the Atlantic behind') },
     'Cano dos Mouros': { k: 'castro', alt: T('Veciñanza reunida no outeiro do castro do Cano dos Mouros', 'Vecinos reunidos en el cerro del castro de Cano dos Mouros', 'Neighbours gathered on the Cano dos Mouros hillfort') }
   };
   return { timeline: timeline, cuarteis: cuarteis, especies: especies, cats: cats, icons: ICON, works: works, layers: layers, places: places, routes: routes, gallery: gallery, aldea: aldea, aldeaImg: aldeaImg };
