@@ -29,6 +29,8 @@ FOTOS = {   # clave: (orixinal, fx, fy)
     'castro': ('tools/fotos-aldea/cano-dos-mouros.jpg', 0.5, 0.5),
     'fonte-de-colon': ('tools/fotos-aldea/fonte-de-colon.jpg', 0.46, 0.5),
     'porto-senin': ('tools/fotos-aldea/porto-senin.jpg', 0.45, 0.5),
+    'danzantes': ('tools/fotos-aldea/danzantes.jpg', 0.5, 0.4),
+    'eirado': ('tools/fotos-aldea/eirado.jpg', 0.5, 0.56),
 }
 for k, (src, fx, fy) in FOTOS.items():
     out = base / 'img' / f'ald-{k}.webp'

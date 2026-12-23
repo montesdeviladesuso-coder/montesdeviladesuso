@@ -197,6 +197,8 @@ window.MV_DATA = (function () {
     'Sobreiras do Faro': { k: 'sobreiras', alt: T('O bosque das Sobreiras do Faro', 'El bosque de las Sobreiras do Faro', 'The Sobreiras do Faro cork oak wood') },
     'Fonte de Colón': { k: 'fonte-de-colon', alt: T('A Fonte de Colón: fonte de pedra con dous canos baixo unha lousa, entre muros e herba', 'La Fonte de Colón: fuente de piedra con dos caños bajo una losa, entre muros y hierba', 'The Fonte de Colón: a stone fountain with two spouts under a slab, among walls and grass') },
     'Porto Senín': { k: 'porto-senin', alt: T('Porto Senín ao solpor: coios, rochas e o mar Atlántico', 'Porto Senín al atardecer: cantos rodados, rocas y el océano Atlántico', 'Porto Senín at sunset: pebbles, rocks and the Atlantic') },
+    'Eirado': { k: 'eirado', alt: T('O lavadoiro do Eirado: pía de pedra baixo un tellado de madeira', 'El lavadero de O Eirado: pila de piedra bajo un tejado de madera', 'The Eirado wash house: a stone basin under a wooden roof') },
+    'Danzantes': { k: 'danzantes', alt: T('Gravados na rocha dos Danzantes, alumeados de noite; destaca unha cruz', 'Grabados en la roca de Danzantes, iluminados de noche; destaca una cruz', 'Carvings on the Danzantes rock, lit at night; a cross stands out') },
     'Cano dos Mouros': { k: 'castro', alt: T('Veciñanza reunida no outeiro do castro do Cano dos Mouros', 'Vecinos reunidos en el cerro del castro de Cano dos Mouros', 'Neighbours gathered on the Cano dos Mouros hillfort') }
   };
   return { timeline: timeline, cuarteis: cuarteis, especies: especies, cats: cats, icons: ICON, works: works, layers: layers, places: places, routes: routes, gallery: gallery, aldea: aldea, aldeaImg: aldeaImg };
