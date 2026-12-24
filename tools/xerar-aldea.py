@@ -32,6 +32,7 @@ FOTOS = {   # clave: (orixinal, fx, fy)
     'danzantes': ('tools/fotos-aldea/danzantes.jpg', 0.5, 0.4),
     'eirado': ('tools/fotos-aldea/eirado.jpg', 0.5, 0.56),
     'pousino': ('tools/fotos-aldea/pousino.jpg', 0.45, 0.5),
+    'porto-dos-barcos': ('tools/fotos-aldea/porto-dos-barcos.jpg', 0.5, 0.62),
 }
 for k, (src, fx, fy) in FOTOS.items():
     out = base / 'img' / f'ald-{k}.webp'
