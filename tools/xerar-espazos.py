@@ -26,6 +26,7 @@ CULTURA = [
     ('pedra-do-acordo', 'Pedra do Acordo', 'Pedra do Acordo: lugar de reunión no lindeiro de Baiona e Oia, onde se xuntan Viladesuso, Burgueira e Belesar.'),
     ('outeiro-lobado', 'Outeiro Lobado', 'Outeiro Lobado (Oia): abrigos e muíño rupestre; sondaxes arqueolóxicas de 2021 que confirman un xacemento da Prehistoria Recente.'),
     ('novos-achados', 'Novos achados', 'Novos petróglifos, unha mámoa e un muíño de man documentados en 2023 polo Instituto de Estudos Miñoráns no monte de Viladesuso.'),
+    ('incendios-e-riadas-2006', '2006: incendios e riadas', 'O incendio de agosto de 2006 queimou o 98 % do monte veciñal de Viladesuso (Oia) e 2.320 ha da Serra da Groba; en outubro, as riadas danaron vivendas, camiños, pontes e muíños.'),
     ('festival-do-rei-sol', 'Festival do Rei Sol', 'Festival do Rei Sol en Viladesuso (Oia): historia e edicións dende 2016 dunha festa veciñal para poñer en valor o Castro do Cano dos Mouros.'),
     ('toponimia-do-monte', 'Toponimia do monte', 'Mapa cos topónimos do Monte Veciñal en Man Común de Viladesuso (Oia): fontes, regueiras, outeiros, campos, camiños e patrimonio cultural.'),
 ]
